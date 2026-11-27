@@ -1,0 +1,76 @@
+# Local configuration and secrets. Keep safe examples in version control.
+.env
+.env.*
+!.env.example
+.secrets/
+*.credentials.local.json
+*.secrets.local.json
+/tests/.credentials/
+/backend/tests/.credentials/
+.auth/
+
+# Runtime state, uploaded user images, backups, and private migration reports.
+/runtime/
+/uploads/
+/avatar/
+/backups/
+/logs/
+/backend/uploads/
+/backend/avatar/
+/backend/backups/
+/backend/logs/
+/frontend/public/uploads/
+/reports/private/
+/backend/reports/private/
+/docs/migration/private/
+*.log
+
+# SQLite databases and their sidecar files. SQL migrations and fixtures remain.
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite-journal
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*.sqlite3-journal
+
+# Python environments, packages, and caches. Dependency locks remain tracked.
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+
+# JavaScript dependencies, bundles, and test artifacts.
+node_modules/
+dist/
+build/
+coverage/
+.vite/
+.vitest/
+.eslintcache
+*.tsbuildinfo
+playwright-report/
+test-results/
+blob-report/
+
+# Local editor and operating-system artifacts.
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
