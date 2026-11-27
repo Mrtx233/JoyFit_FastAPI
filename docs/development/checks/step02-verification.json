@@ -1,0 +1,141 @@
+{
+  "step": "02",
+  "recordedAt": "2026-11-27T06:53:28.649235Z",
+  "parentCommit": "9ee7d385a11aa7cabe9cba65578bdcf88facde05",
+  "scope": "工程骨架与健康检查；不含业务、正式SQLite迁移或旧数据导入",
+  "environment": {
+    "python": "3.12.9",
+    "node": "24.16.0",
+    "npm": "11.13.0",
+    "git": "2.54.0.windows.1",
+    "powershell": "7.6.9",
+    "uv": "0.13.10"
+  },
+  "locks": {
+    "backend/uv.lock": {
+      "sha256": "4662504157b24d4c820361d34a09e4d8e8f5c6e2e6e0dd72b9c26d9a0ad1457d"
+    },
+    "frontend/package-lock.json": {
+      "sha256": "de3b804e0f5f4d69825d665efcb2afd38c2b01841d0ca0dc7624e5784b500b9a"
+    }
+  },
+  "backend": {
+    "format": "PASS",
+    "lint": "PASS",
+    "strictTypes": "PASS",
+    "typecheckedFiles": 15,
+    "pytestPassed": 29,
+    "pytestFailed": 0,
+    "testData": "显式合成密钥、临时目录、TestClient；不含业务SQLite库",
+    "warnings": [
+      "Starlette TestClient 对 HTTPX 传输弃用提示，未屏蔽"
+    ]
+  },
+  "frontend": {
+    "format": "PASS",
+    "lint": "PASS",
+    "typecheck": "PASS",
+    "vitestFiles": 2,
+    "vitestPassed": 10,
+    "vitestFailed": 0,
+    "testData": "HTTP Mock 与 Vue Test Utils组件",
+    "productionBuild": "PASS",
+    "transformedModules": 1676
+  },
+  "lockedReinstall": {
+    "command": "scripts/Install-Dev.ps1",
+    "foreignCwd": true,
+    "result": "PASS",
+    "npmPackagesInstalled": 272
+  },
+  "realHttp": {
+    "proxyPrefixes": [
+      "/api",
+      "/avatar",
+      "/uploads/avatar"
+    ],
+    "ready": 503,
+    "backendPort": 18000,
+    "live": 200,
+    "foreignCwd": true,
+    "databaseCreated": false,
+    "frontendPort": 15173,
+    "checkedAt": "2026-11-27T06:51:06.4631513Z"
+  },
+  "realBrowser": {
+    "checkedAt": "2026-11-27T06:47:25.074Z",
+    "tool": "Playwright 1.62.1",
+    "browser": "158.0.8127.88",
+    "headless": true,
+    "httpMock": false,
+    "responses": [
+      {
+        "path": "/api/health/live",
+        "status": 200
+      },
+      {
+        "path": "/api/health/ready",
+        "status": 503
+      },
+      {
+        "path": "/api/health/live",
+        "status": 200
+      },
+      {
+        "path": "/api/health/ready",
+        "status": 503
+      }
+    ],
+    "refreshTriggeredRequests": true,
+    "pageErrors": [],
+    "mobileHorizontalOverflow": false
+  },
+  "processCleanup": {
+    "identityChecks": [
+      "PID",
+      "creationTime",
+      "executablePath",
+      "commandLine",
+      "listener ancestry"
+    ],
+    "afterBrowser": "PASS",
+    "defaultSmokeFinally": "PASS",
+    "portsClosed": [
+      18000,
+      15173
+    ]
+  },
+  "npmAudit": {
+    "full": {
+      "exitCode": 1,
+      "vulnerabilities": {
+        "info": 0,
+        "low": 0,
+        "moderate": 5,
+        "high": 0,
+        "critical": 0,
+        "total": 5
+      }
+    },
+    "production": {
+      "exitCode": 0,
+      "vulnerabilities": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0,
+        "total": 0
+      }
+    },
+    "limitation": "5项moderate均在开发测试链；未以force或跨主版本override冒充修复，详见frontend/README.md"
+  },
+  "notExecuted": [
+    "正式数据库迁移及约束",
+    "登录/权限/业务流程",
+    "旧数据导入",
+    "外部地图",
+    "完整业务Playwright回归",
+    "生产部署/备份恢复"
+  ]
+}

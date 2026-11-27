@@ -1,6 +1,6 @@
 # JoyFit · Vue + FastAPI + SQLite 重构
 
-本仓库用于逐步重构 JoyFit。当前完成步骤 **01：旧源码静态复核及功能、API、权限和架构契约冻结**，尚未建立或运行前后端业务工程。
+本仓库用于逐步重构 JoyFit。当前完成步骤 **02：前后端最小骨架、依赖锁与环境配置**。可运行真实健康检查页面；登录、业务数据与正式数据库迁移尚未实现。
 
 ## 路径与工作方式
 
@@ -12,7 +12,7 @@
 
 ## 技术与范围
 
-计划使用 Vue 3 + TypeScript + Vite + Vue Router + Pinia + Element Plus + Axios，以及 FastAPI + Pydantic 2 + SQLAlchemy 2 + Alembic + SQLite。具体受支持的运行环境、依赖版本及锁文件在步骤 02 实测确定，当前不提供未经验证的安装或启动命令。
+已建立 Vue 3 + TypeScript + Vite + Vue Router + Pinia + Element Plus + Axios 前端，以及 FastAPI + Pydantic 2 后端骨架。SQLAlchemy 2、Alembic、SQLite 的正式模型和迁移留至步骤03。依赖说明见 [后端](backend/README.md) 与 [前端](frontend/README.md)，直接及传递依赖分别通过 `backend/uv.lock` 和唯一的 `frontend/package-lock.json` 固定。
 
 第一版覆盖游客六大模块、四角色入口、资料和头像、收藏、论坛、店长本店业务及排课、管理员账号和八类主数据。单角色编号固定为管理员 1、店长 2、会员 3、教练 4。活动报名、课程预约、支付、签到、消息推送和教练专属课表不在第一版。
 
@@ -33,16 +33,45 @@
 | [开发总日志](docs/development/开发总日志.md) | 各步实际状态与验收入口 |
 | [步骤 00 日志](docs/development/logs/STEP_00.md) | 仓库初始化顺序、实际检查与问题处理 |
 | [步骤 01 日志](docs/development/logs/STEP_01.md) | 当前源码复核、契约差异、静态验收和未验证范围 |
+| [步骤 02 日志](docs/development/logs/STEP_02.md) | 实际依赖、骨架、安全配置及真实服务/前端验收 |
+| [后端](backend/) / [前端](frontend/) | 应用工厂和明确标记阶段的健康页面；非业务完成证明 |
+| [开发安装](scripts/Install-Dev.ps1) | 项目内uv与前后端锁定安装 |
+| [后端检查](scripts/Test-Backend.ps1) / [真实服务冒烟](scripts/Test-Step02.ps1) | 格式/静态/类型/测试，以及独立端口和异地cwd的真实HTTP验证 |
 | [后续日志模板](docs/development/日志模板.md) | 后续每步必须填写的日志字段 |
 | [步骤 00 核验脚本](scripts/Test-Step00.ps1) | 只读检查独立仓库、UTF-8/LF 和忽略/保留边界 |
 
-## 当前验收
+## 开发安装和启动
+
+实测环境为 Windows、PowerShell 7.6.9、Python 3.12.9、Node 24.16.0、npm 11.13.0、Git 2.54.0.windows.1、uv 0.13.10。选择Python 3.12系列和满足所选Vite要求的Node 24；不要仅凭系统自带版本跳过兼容性检查。
+
+在项目根目录执行（脚本也支持从其他cwd用绝对路径执行）：
+
+```powershell
+./scripts/Install-Dev.ps1
+Copy-Item backend/.env.example backend/.env
+python -c "import secrets; print(secrets.token_urlsafe(32))"
+```
+
+将生成值仅填入本地 `backend/.env` 的 `JOYFIT_JWT_SECRET`，不提交、不放前端、不打印到项目日志。缺失/弱密钥会明确拒绝启动。前端 `.env.example` 含可选配置，默认无需复制即可用同源代理。
+
+分别在两个PowerShell终端前台启动：
+
+```powershell
+./scripts/Start-Backend.ps1
+./scripts/Start-Frontend.ps1
+```
+
+默认访问 `http://127.0.0.1:5173`；后端默认8000。页面从真实 `/api/health/live` 和 `/api/health/ready` 读取结果，当前应显示HTTP 200/ok与HTTP 503/notReady。503是尚无必要数据库迁移的真实状态。Ctrl+C停止各自服务。端口可分别通过后端 `JOYFIT_PORT`、前端 `JOYFIT_FRONTEND_PORT` 修改；代理目标使用前端服务端变量 `JOYFIT_BACKEND_PROXY_TARGET`。生产客户端保持同源相对路径，没有硬编码开发主机。
+
+默认运行目录为根 `runtime/`，从代码位置定位，不随cwd漂移；只创建目录，不生成数据库。`.env`、依赖、数据库、日志、上传及构建产物均不提交。正式同源托管和后台运维交付在步骤22。
+
+## 当前验收和复核
 
 步骤 00 验收独立仓库、Git 先于文件创建、忽略/保留及UTF-8/LF规则。步骤 01 只读复核旧提交 `8706dd000d746414b1ecb05ebcc77cb9d6e3acce` 的源码和数据资产，核对106个旧HTTP映射及109个新版待实现端点、24权限和全量迁移去向。合成示例和旧测试声明数量均不是运行通过证明。
 
-当前没有可登录账号、可运行服务或已通过的新业务流程；未运行旧应用/旧测试、未导入MySQL/SQLite、未验证真实浏览器或外部地图。CSV已有重复手机号和作者孤儿，图片也有缺失，详见阅读基线；严格导入在步骤04完成，不能把现有资料当可直接使用的完整快照。实际命令和结果见步骤日志及静态验收报告。
+当前没有可登录账号或已通过的新业务流程。步骤02的验证仅覆盖骨架、安全配置、真实健康服务及页面，不包含业务数据库。未运行旧应用/旧测试、未导入MySQL/SQLite、未验证外部地图。CSV已有重复手机号和作者孤儿，图片也有缺失，详见阅读基线；严格导入在步骤04完成，不能把现有资料当可直接使用的完整快照。实际命令和结果见各步骤日志。
 
-可在 PowerShell 7 中复核本步工程基线（无需安装前后端依赖）：
+可在 PowerShell 7 中复核工程基线（无需安装前后端依赖）：
 
 ```powershell
 & 'D:\C_code\JoyFit_FastAPI\scripts\Test-Step00.ps1'
@@ -50,8 +79,20 @@
 
 脚本按自身位置解析项目根目录，支持从其他工作目录执行；仅检测虚拟路径字符串，不创建 `.env`、数据库或其他敏感运行文件。
 
-后续前端统一 npm，后端优先 uv；运行数据集中在根目录 `runtime/`，不得提交 `.env`、密码/Token、数据库及 WAL/SHM、上传、备份或敏感迁移报告。安全配置示例、依赖锁、迁移、源码、测试及脱敏夹具需纳入版本控制。开发默认端口计划为后端 8000、前端 5173，具体启动步骤在工程建立并验证后补充。
+安装后执行本步质量检查与真实HTTP冒烟：
+
+```powershell
+./scripts/Test-Backend.ps1
+npm --prefix frontend run format:check
+npm --prefix frontend run lint
+npm --prefix frontend run typecheck
+npm --prefix frontend test
+npm --prefix frontend run build
+./scripts/Test-Step02.ps1
+```
+
+HTTP冒烟默认独立端口18000/15173，从带中文和空格的异地cwd启动真实Uvicorn与Vite，检查健康、三代理前缀404和无数据库副作用；正常/异常均按PID与项目命令身份核实后清理本次服务。`-KeepRunning`仅供本次浏览器联调，报告位于忽略的runtime目录，联调结束必须按报告逐一核对PID/identity后停止。脚本不自动结束已占用端口的进程。浏览器与Mock组件测试证据分别记录，不把HTTP请求冒充浏览器验收。
 
 ## 下一步
 
-步骤 02：按已冻结契约搭建可启动的前后端最小骨架，核验实际Python/Node和依赖兼容性、锁定依赖、建立安全配置与真实健康检查。本轮停止在步骤01，不提前创建业务工程。
+步骤 03：按冻结的21张业务/会话表范围建立SQLite正式模型、约束、索引及Alembic迁移，再让ready依据真实数据库与迁移版本判断就绪。本轮停止在步骤02，不提前创建数据库或业务表。

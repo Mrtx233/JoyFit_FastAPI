@@ -1,0 +1,197 @@
+:root {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif;
+  color: #282831;
+  background: #f4f6f9;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --el-color-primary: #ff6b35;
+  --el-color-primary-dark-2: #d95122;
+  --el-color-primary-light-3: #ff986f;
+  --el-color-primary-light-5: #ffb49a;
+  --el-color-primary-light-7: #ffd3c3;
+  --el-color-primary-light-9: #fff1eb;
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-width: 320px;
+}
+a {
+  color: #c64d20;
+  text-underline-offset: 3px;
+}
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid #ffb49a;
+  outline-offset: 4px;
+}
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.brand-header {
+  background: #1e1e24;
+  color: #fff;
+}
+.header-content,
+.page-container {
+  width: min(1120px, calc(100% - 48px));
+  margin-inline: auto;
+}
+.header-content {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: #fff;
+  font-size: 25px;
+  font-weight: 750;
+  text-decoration: none;
+  letter-spacing: 0.2px;
+}
+.brand-mark {
+  width: 15px;
+  height: 26px;
+  display: inline-block;
+  background: #ff6b35;
+  border-radius: 4px;
+  transform: skew(-14deg);
+}
+.stage-label {
+  color: #b9b9c4;
+  font-size: 13px;
+}
+.page-container {
+  flex: 1;
+  padding-block: 48px;
+}
+.page-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+.eyebrow {
+  margin: 0 0 12px;
+  color: #b34b27;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+h1 {
+  margin: 0;
+  font-size: clamp(25px, 4vw, 32px);
+  line-height: 1.35;
+  font-weight: 700;
+}
+.page-description {
+  margin: 12px 0 0;
+  color: #686873;
+  font-size: 15px;
+  line-height: 1.8;
+}
+.health-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 24px;
+}
+.health-card {
+  padding: 26px;
+  background: #fff;
+  border: 1px solid #e6e7ec;
+  border-radius: 10px;
+}
+.card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+.card-heading h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 650;
+}
+.endpoint {
+  display: block;
+  color: #5c5c68;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.health-message {
+  margin: 22px 0 10px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.response-detail {
+  margin: 0;
+  color: #73737f;
+  font-size: 13px;
+}
+.checked-time {
+  display: block;
+  margin-top: 20px;
+  color: #80808b;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.scope-note {
+  margin: 22px 0 0;
+  color: #777783;
+  font-size: 13px;
+  line-height: 1.8;
+}
+.page-footer {
+  padding: 20px 24px 28px;
+  text-align: center;
+  color: #92929b;
+  font-size: 12px;
+}
+.not-found p {
+  line-height: 1.8;
+}
+@media (max-width: 640px) {
+  .header-content,
+  .page-container {
+    width: calc(100% - 32px);
+  }
+  .header-content {
+    min-height: 68px;
+  }
+  .stage-label {
+    font-size: 12px;
+  }
+  .page-container {
+    padding-block: 30px;
+  }
+  .page-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .health-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .health-card {
+    padding: 22px;
+  }
+}
