@@ -1,0 +1,6116 @@
+{
+  "step": "01",
+  "result": "PASS",
+  "scope": "静态源码/契约核验；非应用、数据库、旧测试或浏览器运行结果",
+  "checkedAt": "2026-11-27T14:15:04+08:00",
+  "legacyCommit": "8706dd000d746414b1ecb05ebcc77cb9d6e3acce",
+  "parentCommit": "50b5e71e40c6b35531d04bb51db70805be9fe09f",
+  "summary": {
+    "controllers": 9,
+    "legacyHttpMappings": 106,
+    "newContractEndpoints": 109,
+    "uniqueMigrationTargets": 85,
+    "explicitNewEndpoints": 24,
+    "permissionCodes": 24,
+    "businessTables": 20,
+    "revocationTables": 1,
+    "mapperXmlFiles": 20,
+    "endpointExamples": 109,
+    "checkedTextFiles": 11,
+    "localLinks": 38,
+    "assertions": 952
+  },
+  "methodology": [
+    "独立从Java注解提取，包含无参数@GetMapping及Upload value形式；逐方法/路径/Java方法名/源码行号比对106条JSON和Markdown矩阵",
+    "递归解析全部合成例子JSON Pointer，核对109端点及每条exampleRef、HTTP/code和成功响应敏感字段",
+    "对照V004及四原始码核对24权限，首次授予15/14/9/9；语义经API/权限独立交叉审阅",
+    "对照schema及20Mapper文件名核对文档覆盖，静态计数旧测试而不执行",
+    "检查本步UTF8无BOM/LF/结尾换行/行尾空白和Markdown本地链接；原Test-Step00脚本另行回归"
+  ],
+  "notExecuted": [
+    "旧Java/Vue/迁移器测试",
+    "旧应用启动、MySQL导入或真实图片HTTP/地图",
+    "新SQLite、后端/前端构建及业务测试",
+    "真实前后端/浏览器/E2E与备份恢复"
+  ],
+  "checks": [
+    {
+      "name": "旧源提交保持一致",
+      "result": "PASS",
+      "detail": "8706dd000d746414b1ecb05ebcc77cb9d6e3acce"
+    },
+    {
+      "name": "旧库仅保留原有三份未跟踪设计参考",
+      "result": "PASS",
+      "detail": {
+        "untrackedCount": 3,
+        "trackedChanges": false
+      }
+    },
+    {
+      "name": "旧映射唯一 GET /api/admin/users/role-counts",
+      "result": "PASS",
+      "detail": "getRoleCounts"
+    },
+    {
+      "name": "旧映射唯一 GET /api/admin/users/role/{roleId}",
+      "result": "PASS",
+      "detail": "getUsersByRole"
+    },
+    {
+      "name": "旧映射唯一 GET /api/admin/users/store/{storeId}",
+      "result": "PASS",
+      "detail": "getUsersByStore"
+    },
+    {
+      "name": "旧映射唯一 POST /api/admin/users/with-profile",
+      "result": "PASS",
+      "detail": "createUserWithProfile"
+    },
+    {
+      "name": "旧映射唯一 PUT /api/admin/users/with-profile",
+      "result": "PASS",
+      "detail": "batchSyncUsersWithProfile"
+    },
+    {
+      "name": "旧映射唯一 DELETE /api/admin/users/with-profile/{id}",
+      "result": "PASS",
+      "detail": "deleteUserWithProfile"
+    },
+    {
+      "name": "旧映射唯一 GET /api/admin/slogans",
+      "result": "PASS",
+      "detail": "listSlogans"
+    },
+    {
+      "name": "旧映射唯一 GET /api/admin/slogans/count",
+      "result": "PASS",
+      "detail": "countSlogans"
+    },
+    {
+      "name": "旧映射唯一 POST /api/admin/slogans",
+      "result": "PASS",
+      "detail": "createSlogan"
+    },
+    {
+      "name": "旧映射唯一 PUT /api/admin/slogans/{id}",
+      "result": "PASS",
+      "detail": "updateSlogan"
+    },
+    {
+      "name": "旧映射唯一 DELETE /api/admin/slogans/{id}",
+      "result": "PASS",
+      "detail": "deleteSlogan"
+    },
+    {
+      "name": "旧映射唯一 GET /api/admin/activities",
+      "result": "PASS",
+      "detail": "listActivities"
+    },
+    {
+      "name": "旧映射唯一 GET /api/admin/activities/count",
+      "result": "PASS",
+      "detail": "countActivities"
+    },
+    {
+      "name": "旧映射唯一 POST /api/admin/activities",
+      "result": "PASS",
+      "detail": "createActivity"
+    },
+    {
+      "name": "旧映射唯一 PUT /api/admin/activities/{id}",
+      "result": "PASS",
+      "detail": "updateActivity"
+    },
+    {
+      "name": "旧映射唯一 DELETE /api/admin/activities/{id}",
+      "result": "PASS",
+      "detail": "deleteActivity"
+    },
+    {
+      "name": "旧映射唯一 GET /api/admin/store-provinces",
+      "result": "PASS",
+      "detail": "listStoreProvinces"
+    },
+    {
+      "name": "旧映射唯一 GET /api/admin/store-provinces/count",
+      "result": "PASS",
+      "detail": "countStoreProvinces"
+    },
+    {
+      "name": "旧映射唯一 POST /api/admin/store-provinces",
+      "result": "PASS",
+      "detail": "createStoreProvince"
+    },
+    {
+      "name": "旧映射唯一 PUT /api/admin/store-provinces/{id}",
+      "result": "PASS",
+      "detail": "updateStoreProvince"
+    },
+    {
+      "name": "旧映射唯一 DELETE /api/admin/store-provinces/{id}",
+      "result": "PASS",
+      "detail": "deleteStoreProvince"
+    },
+    {
+      "name": "旧映射唯一 GET /api/admin/stores",
+      "result": "PASS",
+      "detail": "listStores"
+    },
+    {
+      "name": "旧映射唯一 GET /api/admin/stores/count",
+      "result": "PASS",
+      "detail": "countStores"
+    },
+    {
+      "name": "旧映射唯一 POST /api/admin/stores",
+      "result": "PASS",
+      "detail": "createStore"
+    },
+    {
+      "name": "旧映射唯一 PUT /api/admin/stores/{id}",
+      "result": "PASS",
+      "detail": "updateStore"
+    },
+    {
+      "name": "旧映射唯一 DELETE /api/admin/stores/{id}",
+      "result": "PASS",
+      "detail": "deleteStore"
+    },
+    {
+      "name": "旧映射唯一 GET /api/admin/action-categories",
+      "result": "PASS",
+      "detail": "listActionCategories"
+    },
+    {
+      "name": "旧映射唯一 GET /api/admin/action-categories/count",
+      "result": "PASS",
+      "detail": "countActionCategories"
+    },
+    {
+      "name": "旧映射唯一 POST /api/admin/action-categories",
+      "result": "PASS",
+      "detail": "createActionCategory"
+    },
+    {
+      "name": "旧映射唯一 PUT /api/admin/action-categories/{id}",
+      "result": "PASS",
+      "detail": "updateActionCategory"
+    },
+    {
+      "name": "旧映射唯一 DELETE /api/admin/action-categories/{id}",
+      "result": "PASS",
+      "detail": "deleteActionCategory"
+    },
+    {
+      "name": "旧映射唯一 GET /api/admin/actions",
+      "result": "PASS",
+      "detail": "listActions"
+    },
+    {
+      "name": "旧映射唯一 GET /api/admin/actions/count",
+      "result": "PASS",
+      "detail": "countActions"
+    },
+    {
+      "name": "旧映射唯一 POST /api/admin/actions",
+      "result": "PASS",
+      "detail": "createAction"
+    },
+    {
+      "name": "旧映射唯一 PUT /api/admin/actions/{id}",
+      "result": "PASS",
+      "detail": "updateAction"
+    },
+    {
+      "name": "旧映射唯一 DELETE /api/admin/actions/{id}",
+      "result": "PASS",
+      "detail": "deleteAction"
+    },
+    {
+      "name": "旧映射唯一 GET /api/admin/course-categories",
+      "result": "PASS",
+      "detail": "listCourseCategories"
+    },
+    {
+      "name": "旧映射唯一 GET /api/admin/course-categories/count",
+      "result": "PASS",
+      "detail": "countCourseCategories"
+    },
+    {
+      "name": "旧映射唯一 POST /api/admin/course-categories",
+      "result": "PASS",
+      "detail": "createCourseCategory"
+    },
+    {
+      "name": "旧映射唯一 PUT /api/admin/course-categories/{id}",
+      "result": "PASS",
+      "detail": "updateCourseCategory"
+    },
+    {
+      "name": "旧映射唯一 DELETE /api/admin/course-categories/{id}",
+      "result": "PASS",
+      "detail": "deleteCourseCategory"
+    },
+    {
+      "name": "旧映射唯一 GET /api/admin/courses",
+      "result": "PASS",
+      "detail": "listCourses"
+    },
+    {
+      "name": "旧映射唯一 GET /api/admin/courses/count",
+      "result": "PASS",
+      "detail": "countCourses"
+    },
+    {
+      "name": "旧映射唯一 POST /api/admin/courses",
+      "result": "PASS",
+      "detail": "createCourse"
+    },
+    {
+      "name": "旧映射唯一 PUT /api/admin/courses/{id}",
+      "result": "PASS",
+      "detail": "updateCourse"
+    },
+    {
+      "name": "旧映射唯一 DELETE /api/admin/courses/{id}",
+      "result": "PASS",
+      "detail": "deleteCourse"
+    },
+    {
+      "name": "旧映射唯一 PUT /api/admin/users/{id}/store/{storeId}",
+      "result": "PASS",
+      "detail": "assignStore"
+    },
+    {
+      "name": "旧映射唯一 POST /api/auth/register",
+      "result": "PASS",
+      "detail": "register"
+    },
+    {
+      "name": "旧映射唯一 POST /api/auth/login",
+      "result": "PASS",
+      "detail": "login"
+    },
+    {
+      "name": "旧映射唯一 POST /api/auth/refresh",
+      "result": "PASS",
+      "detail": "refreshToken"
+    },
+    {
+      "name": "旧映射唯一 POST /api/auth/logout",
+      "result": "PASS",
+      "detail": "logout"
+    },
+    {
+      "name": "旧映射唯一 GET /api/index/slogans",
+      "result": "PASS",
+      "detail": "getSlogans"
+    },
+    {
+      "name": "旧映射唯一 GET /api/index/provinces",
+      "result": "PASS",
+      "detail": "getProvinces"
+    },
+    {
+      "name": "旧映射唯一 GET /api/index/stores",
+      "result": "PASS",
+      "detail": "getStores"
+    },
+    {
+      "name": "旧映射唯一 GET /api/index/action-categories",
+      "result": "PASS",
+      "detail": "getActionCategories"
+    },
+    {
+      "name": "旧映射唯一 GET /api/index/actions",
+      "result": "PASS",
+      "detail": "getActions"
+    },
+    {
+      "name": "旧映射唯一 GET /api/index/course-categories",
+      "result": "PASS",
+      "detail": "getCourseCategories"
+    },
+    {
+      "name": "旧映射唯一 GET /api/index/courses",
+      "result": "PASS",
+      "detail": "getCourses"
+    },
+    {
+      "name": "旧映射唯一 GET /api/index/forum/posts",
+      "result": "PASS",
+      "detail": "getForumPosts"
+    },
+    {
+      "name": "旧映射唯一 GET /api/index/activities",
+      "result": "PASS",
+      "detail": "getActivities"
+    },
+    {
+      "name": "旧映射唯一 PUT /api/manager/users/{id}/password",
+      "result": "PASS",
+      "detail": "changePassword"
+    },
+    {
+      "name": "旧映射唯一 PUT /api/manager/users/{id}/phone",
+      "result": "PASS",
+      "detail": "changePhone"
+    },
+    {
+      "name": "旧映射唯一 GET /api/manager/users/{id}/action-favorites",
+      "result": "PASS",
+      "detail": "getActionFavorites"
+    },
+    {
+      "name": "旧映射唯一 GET /api/manager/users/{id}/action-favorites/actions",
+      "result": "PASS",
+      "detail": "getActionFavoriteActions"
+    },
+    {
+      "name": "旧映射唯一 GET /api/manager/users/{id}/course-favorites",
+      "result": "PASS",
+      "detail": "getCourseFavorites"
+    },
+    {
+      "name": "旧映射唯一 GET /api/manager/users/{id}/course-favorites/courses",
+      "result": "PASS",
+      "detail": "getCourseFavoriteCourses"
+    },
+    {
+      "name": "旧映射唯一 GET /api/manager/users/{id}/store-role-users",
+      "result": "PASS",
+      "detail": "getStoreRoleUsers"
+    },
+    {
+      "name": "旧映射唯一 GET /api/manager/users/{id}/store",
+      "result": "PASS",
+      "detail": "getUserStore"
+    },
+    {
+      "name": "旧映射唯一 PUT /api/manager/users/{id}/store",
+      "result": "PASS",
+      "detail": "updateUserStore"
+    },
+    {
+      "name": "旧映射唯一 PUT /api/manager/users/{id}/membership",
+      "result": "PASS",
+      "detail": "updateMembership"
+    },
+    {
+      "name": "旧映射唯一 GET /api/manager/users/{id}/forum/likes",
+      "result": "PASS",
+      "detail": "getUserForumLikes"
+    },
+    {
+      "name": "旧映射唯一 GET /api/manager/store-course-schedules/by-store",
+      "result": "PASS",
+      "detail": "getSchedulesByStore"
+    },
+    {
+      "name": "旧映射唯一 POST /api/manager/store-course-schedules",
+      "result": "PASS",
+      "detail": "createStoreCourseSchedule"
+    },
+    {
+      "name": "旧映射唯一 PUT /api/manager/store-course-schedules/{id}",
+      "result": "PASS",
+      "detail": "updateStoreCourseSchedule"
+    },
+    {
+      "name": "旧映射唯一 DELETE /api/manager/store-course-schedules/{id}",
+      "result": "PASS",
+      "detail": "deleteStoreCourseSchedule"
+    },
+    {
+      "name": "旧映射唯一 PUT /api/member/users/{id}/password",
+      "result": "PASS",
+      "detail": "changePassword"
+    },
+    {
+      "name": "旧映射唯一 PUT /api/member/users/{id}/phone",
+      "result": "PASS",
+      "detail": "changePhone"
+    },
+    {
+      "name": "旧映射唯一 GET /api/member/users/{id}/action-favorites",
+      "result": "PASS",
+      "detail": "getActionFavorites"
+    },
+    {
+      "name": "旧映射唯一 GET /api/member/users/{id}/action-favorites/actions",
+      "result": "PASS",
+      "detail": "getActionFavoriteActions"
+    },
+    {
+      "name": "旧映射唯一 GET /api/member/users/{id}/course-favorites",
+      "result": "PASS",
+      "detail": "getCourseFavorites"
+    },
+    {
+      "name": "旧映射唯一 GET /api/member/users/{id}/course-favorites/courses",
+      "result": "PASS",
+      "detail": "getCourseFavoriteCourses"
+    },
+    {
+      "name": "旧映射唯一 GET /api/member/users/{id}/store",
+      "result": "PASS",
+      "detail": "getUserStore"
+    },
+    {
+      "name": "旧映射唯一 GET /api/member/users/{id}/store-course-schedules",
+      "result": "PASS",
+      "detail": "getUserStoreCourseSchedules"
+    },
+    {
+      "name": "旧映射唯一 GET /api/member/users/{id}/forum/likes",
+      "result": "PASS",
+      "detail": "getUserForumLikes"
+    },
+    {
+      "name": "旧映射唯一 POST /upload",
+      "result": "PASS",
+      "detail": "upload"
+    },
+    {
+      "name": "旧映射唯一 GET /api/user/profile",
+      "result": "PASS",
+      "detail": "getByUserId"
+    },
+    {
+      "name": "旧映射唯一 GET /api/user/profile/{userId}",
+      "result": "PASS",
+      "detail": "getByUserIdPath"
+    },
+    {
+      "name": "旧映射唯一 GET /api/user/profile/stores",
+      "result": "PASS",
+      "detail": "getUserStores"
+    },
+    {
+      "name": "旧映射唯一 GET /api/user/profile/course-favorites",
+      "result": "PASS",
+      "detail": "getCourseFavorites"
+    },
+    {
+      "name": "旧映射唯一 GET /api/user/profile/action-favorites",
+      "result": "PASS",
+      "detail": "getActionFavorites"
+    },
+    {
+      "name": "旧映射唯一 GET /api/user/profile/forum-posts",
+      "result": "PASS",
+      "detail": "getForumPosts"
+    },
+    {
+      "name": "旧映射唯一 GET /api/user/profile/forum-comments",
+      "result": "PASS",
+      "detail": "getForumComments"
+    },
+    {
+      "name": "旧映射唯一 GET /api/user/profile/forum-likes",
+      "result": "PASS",
+      "detail": "getForumLikes"
+    },
+    {
+      "name": "旧映射唯一 GET /api/user/profile/all",
+      "result": "PASS",
+      "detail": "getAllUserInfo"
+    },
+    {
+      "name": "旧映射唯一 PUT /api/user/profile/self",
+      "result": "PASS",
+      "detail": "updateSelfProfile"
+    },
+    {
+      "name": "旧映射唯一 POST /api/user/profile/users/{id}/action-favorites",
+      "result": "PASS",
+      "detail": "toggleActionFavorite"
+    },
+    {
+      "name": "旧映射唯一 POST /api/user/profile/users/{id}/course-favorites",
+      "result": "PASS",
+      "detail": "toggleCourseFavorite"
+    },
+    {
+      "name": "旧映射唯一 PUT /api/user/profile/users/{id}/action-favorites",
+      "result": "PASS",
+      "detail": "setActionFavorite"
+    },
+    {
+      "name": "旧映射唯一 DELETE /api/user/profile/users/{id}/action-favorites/{targetId}",
+      "result": "PASS",
+      "detail": "removeActionFavorite"
+    },
+    {
+      "name": "旧映射唯一 PUT /api/user/profile/users/{id}/course-favorites",
+      "result": "PASS",
+      "detail": "setCourseFavorite"
+    },
+    {
+      "name": "旧映射唯一 DELETE /api/user/profile/users/{id}/course-favorites/{targetId}",
+      "result": "PASS",
+      "detail": "removeCourseFavorite"
+    },
+    {
+      "name": "旧映射唯一 POST /api/user/profile/users/{id}/forum/posts",
+      "result": "PASS",
+      "detail": "createForumPost"
+    },
+    {
+      "name": "旧映射唯一 POST /api/user/profile/users/{id}/forum/comments",
+      "result": "PASS",
+      "detail": "createForumComment"
+    },
+    {
+      "name": "旧映射唯一 POST /api/user/profile/users/{id}/forum/posts/{postId}/like",
+      "result": "PASS",
+      "detail": "toggleForumLike"
+    },
+    {
+      "name": "旧映射唯一 PUT /api/user/profile/users/{id}/forum/posts/{postId}/like",
+      "result": "PASS",
+      "detail": "like"
+    },
+    {
+      "name": "旧映射唯一 DELETE /api/user/profile/users/{id}/forum/posts/{postId}/like",
+      "result": "PASS",
+      "detail": "unlike"
+    },
+    {
+      "name": "9控制器106映射逐项覆盖",
+      "result": "PASS",
+      "detail": {
+        "AdminController": 47,
+        "AuthController": 4,
+        "IndexController": 9,
+        "ManagerController": 15,
+        "MemberController": 9,
+        "UploadController": 1,
+        "UserProfileController": 10,
+        "UserProfileFavoriteController": 6,
+        "UserProfileForumController": 5
+      }
+    },
+    {
+      "name": "源位置及Java方法 getRoleCounts /api/admin/users/role-counts",
+      "result": "PASS",
+      "detail": {
+        "controller": "AdminController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+        "sourceLine": 67,
+        "javaMethod": "getRoleCounts"
+      }
+    },
+    {
+      "name": "源位置及Java方法 getUsersByRole /api/admin/users/role/{roleId}",
+      "result": "PASS",
+      "detail": {
+        "controller": "AdminController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+        "sourceLine": 76,
+        "javaMethod": "getUsersByRole"
+      }
+    },
+    {
+      "name": "源位置及Java方法 getUsersByStore /api/admin/users/store/{storeId}",
+      "result": "PASS",
+      "detail": {
+        "controller": "AdminController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+        "sourceLine": 119,
+        "javaMethod": "getUsersByStore"
+      }
+    },
+    {
+      "name": "源位置及Java方法 createUserWithProfile /api/admin/users/with-profile",
+      "result": "PASS",
+      "detail": {
+        "controller": "AdminController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+        "sourceLine": 163,
+        "javaMethod": "createUserWithProfile"
+      }
+    },
+    {
+      "name": "源位置及Java方法 batchSyncUsersWithProfile /api/admin/users/with-profile",
+      "result": "PASS",
+      "detail": {
+        "controller": "AdminController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+        "sourceLine": 213,
+        "javaMethod": "batchSyncUsersWithProfile"
+      }
+    },
+    {
+      "name": "源位置及Java方法 deleteUserWithProfile /api/admin/users/with-profile/{id}",
+      "result": "PASS",
+      "detail": {
+        "controller": "AdminController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+        "sourceLine": 288,
+        "javaMethod": "deleteUserWithProfile"
+      }
+    },
+    {
+      "name": "源位置及Java方法 listSlogans /api/admin/slogans",
+      "result": "PASS",
+      "detail": {
+        "controller": "AdminController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+        "sourceLine": 304,
+        "javaMethod": "listSlogans"
+      }
+    },
+    {
+      "name": "源位置及Java方法 countSlogans /api/admin/slogans/count",
+      "result": "PASS",
+      "detail": {
+        "controller": "AdminController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+        "sourceLine": 315,
+        "javaMethod": "countSlogans"
+      }
+    },
+    {
+      "name": "源位置及Java方法 createSlogan /api/admin/slogans",
+      "result": "PASS",
+      "detail": {
+        "controller": "AdminController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+        "sourceLine": 321,
+        "javaMethod": "createSlogan"
+      }
+    },
+    {
+      "name": "源位置及Java方法 updateSlogan /api/admin/slogans/{id}",
+      "result": "PASS",
+      "detail": {
+        "controller": "AdminController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+        "sourceLine": 331,
+        "javaMethod": "updateSlogan"
+      }
+    },
+    {
+      "name": "源位置及Java方法 deleteSlogan /api/admin/slogans/{id}",
+      "result": "PASS",
+      "detail": {
+        "controller": "AdminController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+        "sourceLine": 346,
+        "javaMethod": "deleteSlogan"
+      }
+    },
+    {
+      "name": "源位置及Java方法 listActivities /api/admin/activities",
+      "result": "PASS",
+      "detail": {
+        "controller": "AdminController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+        "sourceLine": 359,
+        "javaMethod": "listActivities"
+      }
+    },
+    {
+      "name": "源位置及Java方法 countActivities /api/admin/activities/count",
+      "result": "PASS",
+      "detail": {
+        "controller": "AdminController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+        "sourceLine": 370,
+        "javaMethod": "countActivities"
+      }
+    },
+    {
+      "name": "源位置及Java方法 createActivity /api/admin/activities",
+      "result": "PASS",
+      "detail": {
+        "controller": "AdminController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+        "sourceLine": 376,
+        "javaMethod": "createActivity"
+      }
+    },
+    {
+      "name": "源位置及Java方法 updateActivity /api/admin/activities/{id}",
+      "result": "PASS",
+      "detail": {
+        "controller": "AdminController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+        "sourceLine": 392,
+        "javaMethod": "updateActivity"
+      }
+    },
+    {
+      "name": "源位置及Java方法 deleteActivity /api/admin/activities/{id}",
+      "result": "PASS",
+      "detail": {
+        "controller": "AdminController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+        "sourceLine": 410,
+        "javaMethod": "deleteActivity"
+      }
+    },
+    {
+      "name": "源位置及Java方法 listStoreProvinces /api/admin/store-provinces",
+      "result": "PASS",
+      "detail": {
+        "controller": "AdminController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+        "sourceLine": 423,
+        "javaMethod": "listStoreProvinces"
+      }
+    },
+    {
+      "name": "源位置及Java方法 countStoreProvinces /api/admin/store-provinces/count",
+      "result": "PASS",
+      "detail": {
+        "controller": "AdminController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+        "sourceLine": 434,
+        "javaMethod": "countStoreProvinces"
+      }
+    },
+    {
+      "name": "源位置及Java方法 createStoreProvince /api/admin/store-provinces",
+      "result": "PASS",
+      "detail": {
+        "controller": "AdminController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+        "sourceLine": 440,
+        "javaMethod": "createStoreProvince"
+      }
+    },
+    {
+      "name": "源位置及Java方法 updateStoreProvince /api/admin/store-provinces/{id}",
+      "result": "PASS",
+      "detail": {
+        "controller": "AdminController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+        "sourceLine": 450,
+        "javaMethod": "updateStoreProvince"
+      }
+    },
+    {
+      "name": "源位置及Java方法 deleteStoreProvince /api/admin/store-provinces/{id}",
+      "result": "PASS",
+      "detail": {
+        "controller": "AdminController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+        "sourceLine": 465,
+        "javaMethod": "deleteStoreProvince"
+      }
+    },
+    {
+      "name": "源位置及Java方法 listStores /api/admin/stores",
+      "result": "PASS",
+      "detail": {
+        "controller": "AdminController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+        "sourceLine": 478,
+        "javaMethod": "listStores"
+      }
+    },
+    {
+      "name": "源位置及Java方法 countStores /api/admin/stores/count",
+      "result": "PASS",
+      "detail": {
+        "controller": "AdminController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+        "sourceLine": 489,
+        "javaMethod": "countStores"
+      }
+    },
+    {
+      "name": "源位置及Java方法 createStore /api/admin/stores",
+      "result": "PASS",
+      "detail": {
+        "controller": "AdminController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+        "sourceLine": 495,
+        "javaMethod": "createStore"
+      }
+    },
+    {
+      "name": "源位置及Java方法 updateStore /api/admin/stores/{id}",
+      "result": "PASS",
+      "detail": {
+        "controller": "AdminController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+        "sourceLine": 505,
+        "javaMethod": "updateStore"
+      }
+    },
+    {
+      "name": "源位置及Java方法 deleteStore /api/admin/stores/{id}",
+      "result": "PASS",
+      "detail": {
+        "controller": "AdminController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+        "sourceLine": 520,
+        "javaMethod": "deleteStore"
+      }
+    },
+    {
+      "name": "源位置及Java方法 listActionCategories /api/admin/action-categories",
+      "result": "PASS",
+      "detail": {
+        "controller": "AdminController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+        "sourceLine": 533,
+        "javaMethod": "listActionCategories"
+      }
+    },
+    {
+      "name": "源位置及Java方法 countActionCategories /api/admin/action-categories/count",
+      "result": "PASS",
+      "detail": {
+        "controller": "AdminController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+        "sourceLine": 544,
+        "javaMethod": "countActionCategories"
+      }
+    },
+    {
+      "name": "源位置及Java方法 createActionCategory /api/admin/action-categories",
+      "result": "PASS",
+      "detail": {
+        "controller": "AdminController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+        "sourceLine": 550,
+        "javaMethod": "createActionCategory"
+      }
+    },
+    {
+      "name": "源位置及Java方法 updateActionCategory /api/admin/action-categories/{id}",
+      "result": "PASS",
+      "detail": {
+        "controller": "AdminController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+        "sourceLine": 560,
+        "javaMethod": "updateActionCategory"
+      }
+    },
+    {
+      "name": "源位置及Java方法 deleteActionCategory /api/admin/action-categories/{id}",
+      "result": "PASS",
+      "detail": {
+        "controller": "AdminController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+        "sourceLine": 575,
+        "javaMethod": "deleteActionCategory"
+      }
+    },
+    {
+      "name": "源位置及Java方法 listActions /api/admin/actions",
+      "result": "PASS",
+      "detail": {
+        "controller": "AdminController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+        "sourceLine": 588,
+        "javaMethod": "listActions"
+      }
+    },
+    {
+      "name": "源位置及Java方法 countActions /api/admin/actions/count",
+      "result": "PASS",
+      "detail": {
+        "controller": "AdminController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+        "sourceLine": 599,
+        "javaMethod": "countActions"
+      }
+    },
+    {
+      "name": "源位置及Java方法 createAction /api/admin/actions",
+      "result": "PASS",
+      "detail": {
+        "controller": "AdminController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+        "sourceLine": 605,
+        "javaMethod": "createAction"
+      }
+    },
+    {
+      "name": "源位置及Java方法 updateAction /api/admin/actions/{id}",
+      "result": "PASS",
+      "detail": {
+        "controller": "AdminController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+        "sourceLine": 615,
+        "javaMethod": "updateAction"
+      }
+    },
+    {
+      "name": "源位置及Java方法 deleteAction /api/admin/actions/{id}",
+      "result": "PASS",
+      "detail": {
+        "controller": "AdminController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+        "sourceLine": 630,
+        "javaMethod": "deleteAction"
+      }
+    },
+    {
+      "name": "源位置及Java方法 listCourseCategories /api/admin/course-categories",
+      "result": "PASS",
+      "detail": {
+        "controller": "AdminController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+        "sourceLine": 643,
+        "javaMethod": "listCourseCategories"
+      }
+    },
+    {
+      "name": "源位置及Java方法 countCourseCategories /api/admin/course-categories/count",
+      "result": "PASS",
+      "detail": {
+        "controller": "AdminController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+        "sourceLine": 654,
+        "javaMethod": "countCourseCategories"
+      }
+    },
+    {
+      "name": "源位置及Java方法 createCourseCategory /api/admin/course-categories",
+      "result": "PASS",
+      "detail": {
+        "controller": "AdminController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+        "sourceLine": 660,
+        "javaMethod": "createCourseCategory"
+      }
+    },
+    {
+      "name": "源位置及Java方法 updateCourseCategory /api/admin/course-categories/{id}",
+      "result": "PASS",
+      "detail": {
+        "controller": "AdminController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+        "sourceLine": 670,
+        "javaMethod": "updateCourseCategory"
+      }
+    },
+    {
+      "name": "源位置及Java方法 deleteCourseCategory /api/admin/course-categories/{id}",
+      "result": "PASS",
+      "detail": {
+        "controller": "AdminController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+        "sourceLine": 685,
+        "javaMethod": "deleteCourseCategory"
+      }
+    },
+    {
+      "name": "源位置及Java方法 listCourses /api/admin/courses",
+      "result": "PASS",
+      "detail": {
+        "controller": "AdminController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+        "sourceLine": 698,
+        "javaMethod": "listCourses"
+      }
+    },
+    {
+      "name": "源位置及Java方法 countCourses /api/admin/courses/count",
+      "result": "PASS",
+      "detail": {
+        "controller": "AdminController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+        "sourceLine": 709,
+        "javaMethod": "countCourses"
+      }
+    },
+    {
+      "name": "源位置及Java方法 createCourse /api/admin/courses",
+      "result": "PASS",
+      "detail": {
+        "controller": "AdminController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+        "sourceLine": 715,
+        "javaMethod": "createCourse"
+      }
+    },
+    {
+      "name": "源位置及Java方法 updateCourse /api/admin/courses/{id}",
+      "result": "PASS",
+      "detail": {
+        "controller": "AdminController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+        "sourceLine": 725,
+        "javaMethod": "updateCourse"
+      }
+    },
+    {
+      "name": "源位置及Java方法 deleteCourse /api/admin/courses/{id}",
+      "result": "PASS",
+      "detail": {
+        "controller": "AdminController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+        "sourceLine": 740,
+        "javaMethod": "deleteCourse"
+      }
+    },
+    {
+      "name": "源位置及Java方法 assignStore /api/admin/users/{id}/store/{storeId}",
+      "result": "PASS",
+      "detail": {
+        "controller": "AdminController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+        "sourceLine": 755,
+        "javaMethod": "assignStore"
+      }
+    },
+    {
+      "name": "源位置及Java方法 register /api/auth/register",
+      "result": "PASS",
+      "detail": {
+        "controller": "AuthController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AuthController.java",
+        "sourceLine": 24,
+        "javaMethod": "register"
+      }
+    },
+    {
+      "name": "源位置及Java方法 login /api/auth/login",
+      "result": "PASS",
+      "detail": {
+        "controller": "AuthController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AuthController.java",
+        "sourceLine": 29,
+        "javaMethod": "login"
+      }
+    },
+    {
+      "name": "源位置及Java方法 refreshToken /api/auth/refresh",
+      "result": "PASS",
+      "detail": {
+        "controller": "AuthController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AuthController.java",
+        "sourceLine": 35,
+        "javaMethod": "refreshToken"
+      }
+    },
+    {
+      "name": "源位置及Java方法 logout /api/auth/logout",
+      "result": "PASS",
+      "detail": {
+        "controller": "AuthController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AuthController.java",
+        "sourceLine": 44,
+        "javaMethod": "logout"
+      }
+    },
+    {
+      "name": "源位置及Java方法 getSlogans /api/index/slogans",
+      "result": "PASS",
+      "detail": {
+        "controller": "IndexController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/IndexController.java",
+        "sourceLine": 51,
+        "javaMethod": "getSlogans"
+      }
+    },
+    {
+      "name": "源位置及Java方法 getProvinces /api/index/provinces",
+      "result": "PASS",
+      "detail": {
+        "controller": "IndexController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/IndexController.java",
+        "sourceLine": 62,
+        "javaMethod": "getProvinces"
+      }
+    },
+    {
+      "name": "源位置及Java方法 getStores /api/index/stores",
+      "result": "PASS",
+      "detail": {
+        "controller": "IndexController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/IndexController.java",
+        "sourceLine": 70,
+        "javaMethod": "getStores"
+      }
+    },
+    {
+      "name": "源位置及Java方法 getActionCategories /api/index/action-categories",
+      "result": "PASS",
+      "detail": {
+        "controller": "IndexController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/IndexController.java",
+        "sourceLine": 83,
+        "javaMethod": "getActionCategories"
+      }
+    },
+    {
+      "name": "源位置及Java方法 getActions /api/index/actions",
+      "result": "PASS",
+      "detail": {
+        "controller": "IndexController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/IndexController.java",
+        "sourceLine": 91,
+        "javaMethod": "getActions"
+      }
+    },
+    {
+      "name": "源位置及Java方法 getCourseCategories /api/index/course-categories",
+      "result": "PASS",
+      "detail": {
+        "controller": "IndexController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/IndexController.java",
+        "sourceLine": 101,
+        "javaMethod": "getCourseCategories"
+      }
+    },
+    {
+      "name": "源位置及Java方法 getCourses /api/index/courses",
+      "result": "PASS",
+      "detail": {
+        "controller": "IndexController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/IndexController.java",
+        "sourceLine": 109,
+        "javaMethod": "getCourses"
+      }
+    },
+    {
+      "name": "源位置及Java方法 getForumPosts /api/index/forum/posts",
+      "result": "PASS",
+      "detail": {
+        "controller": "IndexController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/IndexController.java",
+        "sourceLine": 119,
+        "javaMethod": "getForumPosts"
+      }
+    },
+    {
+      "name": "源位置及Java方法 getActivities /api/index/activities",
+      "result": "PASS",
+      "detail": {
+        "controller": "IndexController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/IndexController.java",
+        "sourceLine": 129,
+        "javaMethod": "getActivities"
+      }
+    },
+    {
+      "name": "源位置及Java方法 changePassword /api/manager/users/{id}/password",
+      "result": "PASS",
+      "detail": {
+        "controller": "ManagerController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/ManagerController.java",
+        "sourceLine": 76,
+        "javaMethod": "changePassword"
+      }
+    },
+    {
+      "name": "源位置及Java方法 changePhone /api/manager/users/{id}/phone",
+      "result": "PASS",
+      "detail": {
+        "controller": "ManagerController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/ManagerController.java",
+        "sourceLine": 110,
+        "javaMethod": "changePhone"
+      }
+    },
+    {
+      "name": "源位置及Java方法 getActionFavorites /api/manager/users/{id}/action-favorites",
+      "result": "PASS",
+      "detail": {
+        "controller": "ManagerController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/ManagerController.java",
+        "sourceLine": 142,
+        "javaMethod": "getActionFavorites"
+      }
+    },
+    {
+      "name": "源位置及Java方法 getActionFavoriteActions /api/manager/users/{id}/action-favorites/actions",
+      "result": "PASS",
+      "detail": {
+        "controller": "ManagerController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/ManagerController.java",
+        "sourceLine": 152,
+        "javaMethod": "getActionFavoriteActions"
+      }
+    },
+    {
+      "name": "源位置及Java方法 getCourseFavorites /api/manager/users/{id}/course-favorites",
+      "result": "PASS",
+      "detail": {
+        "controller": "ManagerController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/ManagerController.java",
+        "sourceLine": 159,
+        "javaMethod": "getCourseFavorites"
+      }
+    },
+    {
+      "name": "源位置及Java方法 getCourseFavoriteCourses /api/manager/users/{id}/course-favorites/courses",
+      "result": "PASS",
+      "detail": {
+        "controller": "ManagerController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/ManagerController.java",
+        "sourceLine": 169,
+        "javaMethod": "getCourseFavoriteCourses"
+      }
+    },
+    {
+      "name": "源位置及Java方法 getStoreRoleUsers /api/manager/users/{id}/store-role-users",
+      "result": "PASS",
+      "detail": {
+        "controller": "ManagerController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/ManagerController.java",
+        "sourceLine": 176,
+        "javaMethod": "getStoreRoleUsers"
+      }
+    },
+    {
+      "name": "源位置及Java方法 getUserStore /api/manager/users/{id}/store",
+      "result": "PASS",
+      "detail": {
+        "controller": "ManagerController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/ManagerController.java",
+        "sourceLine": 200,
+        "javaMethod": "getUserStore"
+      }
+    },
+    {
+      "name": "源位置及Java方法 updateUserStore /api/manager/users/{id}/store",
+      "result": "PASS",
+      "detail": {
+        "controller": "ManagerController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/ManagerController.java",
+        "sourceLine": 222,
+        "javaMethod": "updateUserStore"
+      }
+    },
+    {
+      "name": "源位置及Java方法 updateMembership /api/manager/users/{id}/membership",
+      "result": "PASS",
+      "detail": {
+        "controller": "ManagerController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/ManagerController.java",
+        "sourceLine": 243,
+        "javaMethod": "updateMembership"
+      }
+    },
+    {
+      "name": "源位置及Java方法 getUserForumLikes /api/manager/users/{id}/forum/likes",
+      "result": "PASS",
+      "detail": {
+        "controller": "ManagerController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/ManagerController.java",
+        "sourceLine": 290,
+        "javaMethod": "getUserForumLikes"
+      }
+    },
+    {
+      "name": "源位置及Java方法 getSchedulesByStore /api/manager/store-course-schedules/by-store",
+      "result": "PASS",
+      "detail": {
+        "controller": "ManagerController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/ManagerController.java",
+        "sourceLine": 300,
+        "javaMethod": "getSchedulesByStore"
+      }
+    },
+    {
+      "name": "源位置及Java方法 createStoreCourseSchedule /api/manager/store-course-schedules",
+      "result": "PASS",
+      "detail": {
+        "controller": "ManagerController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/ManagerController.java",
+        "sourceLine": 312,
+        "javaMethod": "createStoreCourseSchedule"
+      }
+    },
+    {
+      "name": "源位置及Java方法 updateStoreCourseSchedule /api/manager/store-course-schedules/{id}",
+      "result": "PASS",
+      "detail": {
+        "controller": "ManagerController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/ManagerController.java",
+        "sourceLine": 344,
+        "javaMethod": "updateStoreCourseSchedule"
+      }
+    },
+    {
+      "name": "源位置及Java方法 deleteStoreCourseSchedule /api/manager/store-course-schedules/{id}",
+      "result": "PASS",
+      "detail": {
+        "controller": "ManagerController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/ManagerController.java",
+        "sourceLine": 371,
+        "javaMethod": "deleteStoreCourseSchedule"
+      }
+    },
+    {
+      "name": "源位置及Java方法 changePassword /api/member/users/{id}/password",
+      "result": "PASS",
+      "detail": {
+        "controller": "MemberController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/MemberController.java",
+        "sourceLine": 58,
+        "javaMethod": "changePassword"
+      }
+    },
+    {
+      "name": "源位置及Java方法 changePhone /api/member/users/{id}/phone",
+      "result": "PASS",
+      "detail": {
+        "controller": "MemberController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/MemberController.java",
+        "sourceLine": 91,
+        "javaMethod": "changePhone"
+      }
+    },
+    {
+      "name": "源位置及Java方法 getActionFavorites /api/member/users/{id}/action-favorites",
+      "result": "PASS",
+      "detail": {
+        "controller": "MemberController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/MemberController.java",
+        "sourceLine": 122,
+        "javaMethod": "getActionFavorites"
+      }
+    },
+    {
+      "name": "源位置及Java方法 getActionFavoriteActions /api/member/users/{id}/action-favorites/actions",
+      "result": "PASS",
+      "detail": {
+        "controller": "MemberController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/MemberController.java",
+        "sourceLine": 131,
+        "javaMethod": "getActionFavoriteActions"
+      }
+    },
+    {
+      "name": "源位置及Java方法 getCourseFavorites /api/member/users/{id}/course-favorites",
+      "result": "PASS",
+      "detail": {
+        "controller": "MemberController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/MemberController.java",
+        "sourceLine": 138,
+        "javaMethod": "getCourseFavorites"
+      }
+    },
+    {
+      "name": "源位置及Java方法 getCourseFavoriteCourses /api/member/users/{id}/course-favorites/courses",
+      "result": "PASS",
+      "detail": {
+        "controller": "MemberController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/MemberController.java",
+        "sourceLine": 147,
+        "javaMethod": "getCourseFavoriteCourses"
+      }
+    },
+    {
+      "name": "源位置及Java方法 getUserStore /api/member/users/{id}/store",
+      "result": "PASS",
+      "detail": {
+        "controller": "MemberController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/MemberController.java",
+        "sourceLine": 154,
+        "javaMethod": "getUserStore"
+      }
+    },
+    {
+      "name": "源位置及Java方法 getUserStoreCourseSchedules /api/member/users/{id}/store-course-schedules",
+      "result": "PASS",
+      "detail": {
+        "controller": "MemberController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/MemberController.java",
+        "sourceLine": 174,
+        "javaMethod": "getUserStoreCourseSchedules"
+      }
+    },
+    {
+      "name": "源位置及Java方法 getUserForumLikes /api/member/users/{id}/forum/likes",
+      "result": "PASS",
+      "detail": {
+        "controller": "MemberController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/MemberController.java",
+        "sourceLine": 220,
+        "javaMethod": "getUserForumLikes"
+      }
+    },
+    {
+      "name": "源位置及Java方法 upload /upload",
+      "result": "PASS",
+      "detail": {
+        "controller": "UploadController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/UploadController.java",
+        "sourceLine": 17,
+        "javaMethod": "upload"
+      }
+    },
+    {
+      "name": "源位置及Java方法 getByUserId /api/user/profile",
+      "result": "PASS",
+      "detail": {
+        "controller": "UserProfileController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/UserProfileController.java",
+        "sourceLine": 69,
+        "javaMethod": "getByUserId"
+      }
+    },
+    {
+      "name": "源位置及Java方法 getByUserIdPath /api/user/profile/{userId}",
+      "result": "PASS",
+      "detail": {
+        "controller": "UserProfileController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/UserProfileController.java",
+        "sourceLine": 80,
+        "javaMethod": "getByUserIdPath"
+      }
+    },
+    {
+      "name": "源位置及Java方法 getUserStores /api/user/profile/stores",
+      "result": "PASS",
+      "detail": {
+        "controller": "UserProfileController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/UserProfileController.java",
+        "sourceLine": 91,
+        "javaMethod": "getUserStores"
+      }
+    },
+    {
+      "name": "源位置及Java方法 getCourseFavorites /api/user/profile/course-favorites",
+      "result": "PASS",
+      "detail": {
+        "controller": "UserProfileController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/UserProfileController.java",
+        "sourceLine": 106,
+        "javaMethod": "getCourseFavorites"
+      }
+    },
+    {
+      "name": "源位置及Java方法 getActionFavorites /api/user/profile/action-favorites",
+      "result": "PASS",
+      "detail": {
+        "controller": "UserProfileController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/UserProfileController.java",
+        "sourceLine": 121,
+        "javaMethod": "getActionFavorites"
+      }
+    },
+    {
+      "name": "源位置及Java方法 getForumPosts /api/user/profile/forum-posts",
+      "result": "PASS",
+      "detail": {
+        "controller": "UserProfileController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/UserProfileController.java",
+        "sourceLine": 136,
+        "javaMethod": "getForumPosts"
+      }
+    },
+    {
+      "name": "源位置及Java方法 getForumComments /api/user/profile/forum-comments",
+      "result": "PASS",
+      "detail": {
+        "controller": "UserProfileController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/UserProfileController.java",
+        "sourceLine": 151,
+        "javaMethod": "getForumComments"
+      }
+    },
+    {
+      "name": "源位置及Java方法 getForumLikes /api/user/profile/forum-likes",
+      "result": "PASS",
+      "detail": {
+        "controller": "UserProfileController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/UserProfileController.java",
+        "sourceLine": 166,
+        "javaMethod": "getForumLikes"
+      }
+    },
+    {
+      "name": "源位置及Java方法 getAllUserInfo /api/user/profile/all",
+      "result": "PASS",
+      "detail": {
+        "controller": "UserProfileController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/UserProfileController.java",
+        "sourceLine": 181,
+        "javaMethod": "getAllUserInfo"
+      }
+    },
+    {
+      "name": "源位置及Java方法 updateSelfProfile /api/user/profile/self",
+      "result": "PASS",
+      "detail": {
+        "controller": "UserProfileController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/UserProfileController.java",
+        "sourceLine": 204,
+        "javaMethod": "updateSelfProfile"
+      }
+    },
+    {
+      "name": "源位置及Java方法 toggleActionFavorite /api/user/profile/users/{id}/action-favorites",
+      "result": "PASS",
+      "detail": {
+        "controller": "UserProfileFavoriteController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/UserProfileFavoriteController.java",
+        "sourceLine": 53,
+        "javaMethod": "toggleActionFavorite"
+      }
+    },
+    {
+      "name": "源位置及Java方法 toggleCourseFavorite /api/user/profile/users/{id}/course-favorites",
+      "result": "PASS",
+      "detail": {
+        "controller": "UserProfileFavoriteController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/UserProfileFavoriteController.java",
+        "sourceLine": 91,
+        "javaMethod": "toggleCourseFavorite"
+      }
+    },
+    {
+      "name": "源位置及Java方法 setActionFavorite /api/user/profile/users/{id}/action-favorites",
+      "result": "PASS",
+      "detail": {
+        "controller": "UserProfileFavoriteController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/UserProfileFavoriteController.java",
+        "sourceLine": 130,
+        "javaMethod": "setActionFavorite"
+      }
+    },
+    {
+      "name": "源位置及Java方法 removeActionFavorite /api/user/profile/users/{id}/action-favorites/{targetId}",
+      "result": "PASS",
+      "detail": {
+        "controller": "UserProfileFavoriteController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/UserProfileFavoriteController.java",
+        "sourceLine": 136,
+        "javaMethod": "removeActionFavorite"
+      }
+    },
+    {
+      "name": "源位置及Java方法 setCourseFavorite /api/user/profile/users/{id}/course-favorites",
+      "result": "PASS",
+      "detail": {
+        "controller": "UserProfileFavoriteController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/UserProfileFavoriteController.java",
+        "sourceLine": 144,
+        "javaMethod": "setCourseFavorite"
+      }
+    },
+    {
+      "name": "源位置及Java方法 removeCourseFavorite /api/user/profile/users/{id}/course-favorites/{targetId}",
+      "result": "PASS",
+      "detail": {
+        "controller": "UserProfileFavoriteController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/UserProfileFavoriteController.java",
+        "sourceLine": 150,
+        "javaMethod": "removeCourseFavorite"
+      }
+    },
+    {
+      "name": "源位置及Java方法 createForumPost /api/user/profile/users/{id}/forum/posts",
+      "result": "PASS",
+      "detail": {
+        "controller": "UserProfileForumController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/UserProfileForumController.java",
+        "sourceLine": 52,
+        "javaMethod": "createForumPost"
+      }
+    },
+    {
+      "name": "源位置及Java方法 createForumComment /api/user/profile/users/{id}/forum/comments",
+      "result": "PASS",
+      "detail": {
+        "controller": "UserProfileForumController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/UserProfileForumController.java",
+        "sourceLine": 83,
+        "javaMethod": "createForumComment"
+      }
+    },
+    {
+      "name": "源位置及Java方法 toggleForumLike /api/user/profile/users/{id}/forum/posts/{postId}/like",
+      "result": "PASS",
+      "detail": {
+        "controller": "UserProfileForumController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/UserProfileForumController.java",
+        "sourceLine": 129,
+        "javaMethod": "toggleForumLike"
+      }
+    },
+    {
+      "name": "源位置及Java方法 like /api/user/profile/users/{id}/forum/posts/{postId}/like",
+      "result": "PASS",
+      "detail": {
+        "controller": "UserProfileForumController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/UserProfileForumController.java",
+        "sourceLine": 136,
+        "javaMethod": "like"
+      }
+    },
+    {
+      "name": "源位置及Java方法 unlike /api/user/profile/users/{id}/forum/posts/{postId}/like",
+      "result": "PASS",
+      "detail": {
+        "controller": "UserProfileForumController",
+        "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/UserProfileForumController.java",
+        "sourceLine": 141,
+        "javaMethod": "unlike"
+      }
+    },
+    {
+      "name": "新版端点数及唯一性",
+      "result": "PASS",
+      "detail": {
+        "newEndpointCount": 109
+      }
+    },
+    {
+      "name": "迁移目标存在 GET /api/admin/users/role-counts",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 15
+      }
+    },
+    {
+      "name": "迁移目标存在 GET /api/admin/users",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 15
+      }
+    },
+    {
+      "name": "迁移目标存在 GET /api/admin/users",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 15
+      }
+    },
+    {
+      "name": "迁移目标存在 POST /api/admin/users",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 15
+      }
+    },
+    {
+      "name": "迁移目标存在 PATCH /api/admin/users/batch",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 15
+      }
+    },
+    {
+      "name": "迁移目标存在 DELETE /api/admin/users/{userId}",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 15
+      }
+    },
+    {
+      "name": "迁移目标存在 GET /api/admin/slogans",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 15
+      }
+    },
+    {
+      "name": "迁移目标存在 GET /api/admin/statistics",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 15
+      }
+    },
+    {
+      "name": "迁移目标存在 POST /api/admin/slogans",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 15
+      }
+    },
+    {
+      "name": "迁移目标存在 PATCH /api/admin/slogans/{sloganId}",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 15
+      }
+    },
+    {
+      "name": "迁移目标存在 DELETE /api/admin/slogans/{sloganId}",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 15
+      }
+    },
+    {
+      "name": "迁移目标存在 GET /api/admin/activities",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 15
+      }
+    },
+    {
+      "name": "迁移目标存在 GET /api/admin/statistics",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 15
+      }
+    },
+    {
+      "name": "迁移目标存在 POST /api/admin/activities",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 15
+      }
+    },
+    {
+      "name": "迁移目标存在 PATCH /api/admin/activities/{eventId}",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 15
+      }
+    },
+    {
+      "name": "迁移目标存在 DELETE /api/admin/activities/{eventId}",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 15
+      }
+    },
+    {
+      "name": "迁移目标存在 GET /api/admin/store-provinces",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 15
+      }
+    },
+    {
+      "name": "迁移目标存在 GET /api/admin/statistics",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 15
+      }
+    },
+    {
+      "name": "迁移目标存在 POST /api/admin/store-provinces",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 15
+      }
+    },
+    {
+      "name": "迁移目标存在 PATCH /api/admin/store-provinces/{provinceId}",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 15
+      }
+    },
+    {
+      "name": "迁移目标存在 DELETE /api/admin/store-provinces/{provinceId}",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 15
+      }
+    },
+    {
+      "name": "迁移目标存在 GET /api/admin/stores",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 15
+      }
+    },
+    {
+      "name": "迁移目标存在 GET /api/admin/statistics",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 15
+      }
+    },
+    {
+      "name": "迁移目标存在 POST /api/admin/stores",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 15
+      }
+    },
+    {
+      "name": "迁移目标存在 PATCH /api/admin/stores/{storeId}",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 15
+      }
+    },
+    {
+      "name": "迁移目标存在 DELETE /api/admin/stores/{storeId}",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 15
+      }
+    },
+    {
+      "name": "迁移目标存在 GET /api/admin/action-categories",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 15
+      }
+    },
+    {
+      "name": "迁移目标存在 GET /api/admin/statistics",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 15
+      }
+    },
+    {
+      "name": "迁移目标存在 POST /api/admin/action-categories",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 15
+      }
+    },
+    {
+      "name": "迁移目标存在 PATCH /api/admin/action-categories/{categoryId}",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 15
+      }
+    },
+    {
+      "name": "迁移目标存在 DELETE /api/admin/action-categories/{categoryId}",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 15
+      }
+    },
+    {
+      "name": "迁移目标存在 GET /api/admin/actions",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 15
+      }
+    },
+    {
+      "name": "迁移目标存在 GET /api/admin/statistics",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 15
+      }
+    },
+    {
+      "name": "迁移目标存在 POST /api/admin/actions",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 15
+      }
+    },
+    {
+      "name": "迁移目标存在 PATCH /api/admin/actions/{actionId}",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 15
+      }
+    },
+    {
+      "name": "迁移目标存在 DELETE /api/admin/actions/{actionId}",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 15
+      }
+    },
+    {
+      "name": "迁移目标存在 GET /api/admin/course-categories",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 15
+      }
+    },
+    {
+      "name": "迁移目标存在 GET /api/admin/statistics",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 15
+      }
+    },
+    {
+      "name": "迁移目标存在 POST /api/admin/course-categories",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 15
+      }
+    },
+    {
+      "name": "迁移目标存在 PATCH /api/admin/course-categories/{categoryId}",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 15
+      }
+    },
+    {
+      "name": "迁移目标存在 DELETE /api/admin/course-categories/{categoryId}",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 15
+      }
+    },
+    {
+      "name": "迁移目标存在 GET /api/admin/courses",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 15
+      }
+    },
+    {
+      "name": "迁移目标存在 GET /api/admin/statistics",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 15
+      }
+    },
+    {
+      "name": "迁移目标存在 POST /api/admin/courses",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 15
+      }
+    },
+    {
+      "name": "迁移目标存在 PATCH /api/admin/courses/{courseId}",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 15
+      }
+    },
+    {
+      "name": "迁移目标存在 DELETE /api/admin/courses/{courseId}",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 15
+      }
+    },
+    {
+      "name": "迁移目标存在 PUT /api/admin/users/{userId}/store",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 15
+      }
+    },
+    {
+      "name": "迁移目标存在 POST /api/auth/register",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 6
+      }
+    },
+    {
+      "name": "迁移目标存在 POST /api/auth/login",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 6
+      }
+    },
+    {
+      "name": "迁移目标存在 POST /api/auth/refresh",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 6
+      }
+    },
+    {
+      "name": "迁移目标存在 POST /api/auth/logout",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 6
+      }
+    },
+    {
+      "name": "迁移目标存在 GET /api/index/slogans",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 10
+      }
+    },
+    {
+      "name": "迁移目标存在 GET /api/index/provinces",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 10
+      }
+    },
+    {
+      "name": "迁移目标存在 GET /api/index/stores",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 10
+      }
+    },
+    {
+      "name": "迁移目标存在 GET /api/index/action-categories",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 10
+      }
+    },
+    {
+      "name": "迁移目标存在 GET /api/index/actions",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 10
+      }
+    },
+    {
+      "name": "迁移目标存在 GET /api/index/course-categories",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 10
+      }
+    },
+    {
+      "name": "迁移目标存在 GET /api/index/courses",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 10
+      }
+    },
+    {
+      "name": "迁移目标存在 GET /api/index/forum/posts",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 10
+      }
+    },
+    {
+      "name": "迁移目标存在 GET /api/index/forum/posts/{postId}",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 10
+      }
+    },
+    {
+      "name": "迁移目标存在 GET /api/index/forum/posts/{postId}/comments",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 10
+      }
+    },
+    {
+      "name": "迁移目标存在 GET /api/index/forum/posts/{postId}/likes",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 10
+      }
+    },
+    {
+      "name": "迁移目标存在 GET /api/index/activities",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 10
+      }
+    },
+    {
+      "name": "迁移目标存在 PUT /api/me/password",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 8
+      }
+    },
+    {
+      "name": "迁移目标存在 PATCH /api/me/profile",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 8
+      }
+    },
+    {
+      "name": "迁移目标存在 GET /api/me/action-favorites",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 11
+      }
+    },
+    {
+      "name": "迁移目标存在 GET /api/me/action-favorites",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 11
+      }
+    },
+    {
+      "name": "迁移目标存在 GET /api/me/course-favorites",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 11
+      }
+    },
+    {
+      "name": "迁移目标存在 GET /api/me/course-favorites",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 11
+      }
+    },
+    {
+      "name": "迁移目标存在 GET /api/manager/store/users",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 13
+      }
+    },
+    {
+      "name": "迁移目标存在 GET /api/manager/store/user-counts",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 13
+      }
+    },
+    {
+      "name": "迁移目标存在 GET /api/manager/store",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 13
+      }
+    },
+    {
+      "name": "迁移目标存在 GET /api/me/store",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 13
+      }
+    },
+    {
+      "name": "迁移目标存在 PATCH /api/manager/store",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 13
+      }
+    },
+    {
+      "name": "迁移目标存在 PUT /api/manager/members/{userId}/membership",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 13
+      }
+    },
+    {
+      "name": "迁移目标存在 GET /api/me/forum/likes",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 12
+      }
+    },
+    {
+      "name": "迁移目标存在 GET /api/manager/store-course-schedules",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 14
+      }
+    },
+    {
+      "name": "迁移目标存在 POST /api/manager/store-course-schedules",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 14
+      }
+    },
+    {
+      "name": "迁移目标存在 PATCH /api/manager/store-course-schedules/{scheduleId}",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 14
+      }
+    },
+    {
+      "name": "迁移目标存在 DELETE /api/manager/store-course-schedules/{scheduleId}",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 14
+      }
+    },
+    {
+      "name": "迁移目标存在 PUT /api/me/password",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 8
+      }
+    },
+    {
+      "name": "迁移目标存在 PATCH /api/me/profile",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 8
+      }
+    },
+    {
+      "name": "迁移目标存在 GET /api/me/action-favorites",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 11
+      }
+    },
+    {
+      "name": "迁移目标存在 GET /api/me/action-favorites",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 11
+      }
+    },
+    {
+      "name": "迁移目标存在 GET /api/me/course-favorites",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 11
+      }
+    },
+    {
+      "name": "迁移目标存在 GET /api/me/course-favorites",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 11
+      }
+    },
+    {
+      "name": "迁移目标存在 GET /api/me/store",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 8
+      }
+    },
+    {
+      "name": "迁移目标存在 GET /api/me/store-course-schedules",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 14
+      }
+    },
+    {
+      "name": "迁移目标存在 GET /api/me/forum/likes",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 12
+      }
+    },
+    {
+      "name": "迁移目标存在 POST /api/uploads/images",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 9
+      }
+    },
+    {
+      "name": "迁移目标存在 GET /api/me/profile",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 8
+      }
+    },
+    {
+      "name": "迁移目标存在 GET /api/me/profile",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 8
+      }
+    },
+    {
+      "name": "迁移目标存在 GET /api/me/store-relations",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 8
+      }
+    },
+    {
+      "name": "迁移目标存在 GET /api/me/course-favorites",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 11
+      }
+    },
+    {
+      "name": "迁移目标存在 GET /api/me/action-favorites",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 11
+      }
+    },
+    {
+      "name": "迁移目标存在 GET /api/me/forum/posts",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 12
+      }
+    },
+    {
+      "name": "迁移目标存在 GET /api/me/forum/comments",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 12
+      }
+    },
+    {
+      "name": "迁移目标存在 GET /api/me/forum/likes",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 12
+      }
+    },
+    {
+      "name": "迁移目标存在 GET /api/me",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 8
+      }
+    },
+    {
+      "name": "迁移目标存在 GET /api/me/profile",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 8
+      }
+    },
+    {
+      "name": "迁移目标存在 GET /api/me/store-relations",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 8
+      }
+    },
+    {
+      "name": "迁移目标存在 GET /api/me/action-favorites",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 8
+      }
+    },
+    {
+      "name": "迁移目标存在 GET /api/me/course-favorites",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 8
+      }
+    },
+    {
+      "name": "迁移目标存在 GET /api/me/forum/posts",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 8
+      }
+    },
+    {
+      "name": "迁移目标存在 GET /api/me/forum/comments",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 8
+      }
+    },
+    {
+      "name": "迁移目标存在 GET /api/me/forum/likes",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 8
+      }
+    },
+    {
+      "name": "迁移目标存在 PATCH /api/me/profile",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 8
+      }
+    },
+    {
+      "name": "迁移目标存在 PUT /api/me/password",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 8
+      }
+    },
+    {
+      "name": "迁移目标存在 PUT /api/me/action-favorites/{actionId}",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 11
+      }
+    },
+    {
+      "name": "迁移目标存在 DELETE /api/me/action-favorites/{actionId}",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 11
+      }
+    },
+    {
+      "name": "迁移目标存在 PUT /api/me/course-favorites/{courseId}",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 11
+      }
+    },
+    {
+      "name": "迁移目标存在 DELETE /api/me/course-favorites/{courseId}",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 11
+      }
+    },
+    {
+      "name": "迁移目标存在 PUT /api/me/action-favorites/{actionId}",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 11
+      }
+    },
+    {
+      "name": "迁移目标存在 DELETE /api/me/action-favorites/{actionId}",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 11
+      }
+    },
+    {
+      "name": "迁移目标存在 PUT /api/me/course-favorites/{courseId}",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 11
+      }
+    },
+    {
+      "name": "迁移目标存在 DELETE /api/me/course-favorites/{courseId}",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 11
+      }
+    },
+    {
+      "name": "迁移目标存在 POST /api/forum/posts",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 12
+      }
+    },
+    {
+      "name": "迁移目标存在 POST /api/forum/posts/{postId}/comments",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 12
+      }
+    },
+    {
+      "name": "迁移目标存在 PUT /api/forum/posts/{postId}/like",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 12
+      }
+    },
+    {
+      "name": "迁移目标存在 DELETE /api/forum/posts/{postId}/like",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 12
+      }
+    },
+    {
+      "name": "迁移目标存在 PUT /api/forum/posts/{postId}/like",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 12
+      }
+    },
+    {
+      "name": "迁移目标存在 DELETE /api/forum/posts/{postId}/like",
+      "result": "PASS",
+      "detail": {
+        "targetStep": 12
+      }
+    },
+    {
+      "name": "API正文登记 GET /api/admin/action-categories",
+      "result": "PASS",
+      "detail": "/api/admin/action-categories"
+    },
+    {
+      "name": "API正文登记 POST /api/admin/action-categories",
+      "result": "PASS",
+      "detail": "/api/admin/action-categories"
+    },
+    {
+      "name": "API正文登记 DELETE /api/admin/action-categories/{categoryId}",
+      "result": "PASS",
+      "detail": "/api/admin/action-categories/{categoryId}"
+    },
+    {
+      "name": "API正文登记 GET /api/admin/action-categories/{categoryId}",
+      "result": "PASS",
+      "detail": "/api/admin/action-categories/{categoryId}"
+    },
+    {
+      "name": "API正文登记 PATCH /api/admin/action-categories/{categoryId}",
+      "result": "PASS",
+      "detail": "/api/admin/action-categories/{categoryId}"
+    },
+    {
+      "name": "API正文登记 GET /api/admin/actions",
+      "result": "PASS",
+      "detail": "/api/admin/actions"
+    },
+    {
+      "name": "API正文登记 POST /api/admin/actions",
+      "result": "PASS",
+      "detail": "/api/admin/actions"
+    },
+    {
+      "name": "API正文登记 DELETE /api/admin/actions/{actionId}",
+      "result": "PASS",
+      "detail": "/api/admin/actions/{actionId}"
+    },
+    {
+      "name": "API正文登记 GET /api/admin/actions/{actionId}",
+      "result": "PASS",
+      "detail": "/api/admin/actions/{actionId}"
+    },
+    {
+      "name": "API正文登记 PATCH /api/admin/actions/{actionId}",
+      "result": "PASS",
+      "detail": "/api/admin/actions/{actionId}"
+    },
+    {
+      "name": "API正文登记 GET /api/admin/activities",
+      "result": "PASS",
+      "detail": "/api/admin/activities"
+    },
+    {
+      "name": "API正文登记 POST /api/admin/activities",
+      "result": "PASS",
+      "detail": "/api/admin/activities"
+    },
+    {
+      "name": "API正文登记 DELETE /api/admin/activities/{eventId}",
+      "result": "PASS",
+      "detail": "/api/admin/activities/{eventId}"
+    },
+    {
+      "name": "API正文登记 GET /api/admin/activities/{eventId}",
+      "result": "PASS",
+      "detail": "/api/admin/activities/{eventId}"
+    },
+    {
+      "name": "API正文登记 PATCH /api/admin/activities/{eventId}",
+      "result": "PASS",
+      "detail": "/api/admin/activities/{eventId}"
+    },
+    {
+      "name": "API正文登记 GET /api/admin/course-categories",
+      "result": "PASS",
+      "detail": "/api/admin/course-categories"
+    },
+    {
+      "name": "API正文登记 POST /api/admin/course-categories",
+      "result": "PASS",
+      "detail": "/api/admin/course-categories"
+    },
+    {
+      "name": "API正文登记 DELETE /api/admin/course-categories/{categoryId}",
+      "result": "PASS",
+      "detail": "/api/admin/course-categories/{categoryId}"
+    },
+    {
+      "name": "API正文登记 GET /api/admin/course-categories/{categoryId}",
+      "result": "PASS",
+      "detail": "/api/admin/course-categories/{categoryId}"
+    },
+    {
+      "name": "API正文登记 PATCH /api/admin/course-categories/{categoryId}",
+      "result": "PASS",
+      "detail": "/api/admin/course-categories/{categoryId}"
+    },
+    {
+      "name": "API正文登记 GET /api/admin/courses",
+      "result": "PASS",
+      "detail": "/api/admin/courses"
+    },
+    {
+      "name": "API正文登记 POST /api/admin/courses",
+      "result": "PASS",
+      "detail": "/api/admin/courses"
+    },
+    {
+      "name": "API正文登记 DELETE /api/admin/courses/{courseId}",
+      "result": "PASS",
+      "detail": "/api/admin/courses/{courseId}"
+    },
+    {
+      "name": "API正文登记 GET /api/admin/courses/{courseId}",
+      "result": "PASS",
+      "detail": "/api/admin/courses/{courseId}"
+    },
+    {
+      "name": "API正文登记 PATCH /api/admin/courses/{courseId}",
+      "result": "PASS",
+      "detail": "/api/admin/courses/{courseId}"
+    },
+    {
+      "name": "API正文登记 GET /api/admin/slogans",
+      "result": "PASS",
+      "detail": "/api/admin/slogans"
+    },
+    {
+      "name": "API正文登记 POST /api/admin/slogans",
+      "result": "PASS",
+      "detail": "/api/admin/slogans"
+    },
+    {
+      "name": "API正文登记 DELETE /api/admin/slogans/{sloganId}",
+      "result": "PASS",
+      "detail": "/api/admin/slogans/{sloganId}"
+    },
+    {
+      "name": "API正文登记 GET /api/admin/slogans/{sloganId}",
+      "result": "PASS",
+      "detail": "/api/admin/slogans/{sloganId}"
+    },
+    {
+      "name": "API正文登记 PATCH /api/admin/slogans/{sloganId}",
+      "result": "PASS",
+      "detail": "/api/admin/slogans/{sloganId}"
+    },
+    {
+      "name": "API正文登记 GET /api/admin/statistics",
+      "result": "PASS",
+      "detail": "/api/admin/statistics"
+    },
+    {
+      "name": "API正文登记 GET /api/admin/store-provinces",
+      "result": "PASS",
+      "detail": "/api/admin/store-provinces"
+    },
+    {
+      "name": "API正文登记 POST /api/admin/store-provinces",
+      "result": "PASS",
+      "detail": "/api/admin/store-provinces"
+    },
+    {
+      "name": "API正文登记 DELETE /api/admin/store-provinces/{provinceId}",
+      "result": "PASS",
+      "detail": "/api/admin/store-provinces/{provinceId}"
+    },
+    {
+      "name": "API正文登记 GET /api/admin/store-provinces/{provinceId}",
+      "result": "PASS",
+      "detail": "/api/admin/store-provinces/{provinceId}"
+    },
+    {
+      "name": "API正文登记 PATCH /api/admin/store-provinces/{provinceId}",
+      "result": "PASS",
+      "detail": "/api/admin/store-provinces/{provinceId}"
+    },
+    {
+      "name": "API正文登记 GET /api/admin/stores",
+      "result": "PASS",
+      "detail": "/api/admin/stores"
+    },
+    {
+      "name": "API正文登记 POST /api/admin/stores",
+      "result": "PASS",
+      "detail": "/api/admin/stores"
+    },
+    {
+      "name": "API正文登记 DELETE /api/admin/stores/{storeId}",
+      "result": "PASS",
+      "detail": "/api/admin/stores/{storeId}"
+    },
+    {
+      "name": "API正文登记 GET /api/admin/stores/{storeId}",
+      "result": "PASS",
+      "detail": "/api/admin/stores/{storeId}"
+    },
+    {
+      "name": "API正文登记 PATCH /api/admin/stores/{storeId}",
+      "result": "PASS",
+      "detail": "/api/admin/stores/{storeId}"
+    },
+    {
+      "name": "API正文登记 GET /api/admin/users",
+      "result": "PASS",
+      "detail": "/api/admin/users"
+    },
+    {
+      "name": "API正文登记 POST /api/admin/users",
+      "result": "PASS",
+      "detail": "/api/admin/users"
+    },
+    {
+      "name": "API正文登记 PATCH /api/admin/users/batch",
+      "result": "PASS",
+      "detail": "/api/admin/users/batch"
+    },
+    {
+      "name": "API正文登记 GET /api/admin/users/role-counts",
+      "result": "PASS",
+      "detail": "/api/admin/users/role-counts"
+    },
+    {
+      "name": "API正文登记 DELETE /api/admin/users/{userId}",
+      "result": "PASS",
+      "detail": "/api/admin/users/{userId}"
+    },
+    {
+      "name": "API正文登记 GET /api/admin/users/{userId}",
+      "result": "PASS",
+      "detail": "/api/admin/users/{userId}"
+    },
+    {
+      "name": "API正文登记 PATCH /api/admin/users/{userId}",
+      "result": "PASS",
+      "detail": "/api/admin/users/{userId}"
+    },
+    {
+      "name": "API正文登记 PUT /api/admin/users/{userId}/store",
+      "result": "PASS",
+      "detail": "/api/admin/users/{userId}/store"
+    },
+    {
+      "name": "API正文登记 POST /api/auth/login",
+      "result": "PASS",
+      "detail": "/api/auth/login"
+    },
+    {
+      "name": "API正文登记 POST /api/auth/logout",
+      "result": "PASS",
+      "detail": "/api/auth/logout"
+    },
+    {
+      "name": "API正文登记 POST /api/auth/refresh",
+      "result": "PASS",
+      "detail": "/api/auth/refresh"
+    },
+    {
+      "name": "API正文登记 POST /api/auth/register",
+      "result": "PASS",
+      "detail": "/api/auth/register"
+    },
+    {
+      "name": "API正文登记 POST /api/forum/posts",
+      "result": "PASS",
+      "detail": "/api/forum/posts"
+    },
+    {
+      "name": "API正文登记 POST /api/forum/posts/{postId}/comments",
+      "result": "PASS",
+      "detail": "/api/forum/posts/{postId}/comments"
+    },
+    {
+      "name": "API正文登记 DELETE /api/forum/posts/{postId}/like",
+      "result": "PASS",
+      "detail": "/api/forum/posts/{postId}/like"
+    },
+    {
+      "name": "API正文登记 PUT /api/forum/posts/{postId}/like",
+      "result": "PASS",
+      "detail": "/api/forum/posts/{postId}/like"
+    },
+    {
+      "name": "API正文登记 GET /api/health/live",
+      "result": "PASS",
+      "detail": "/api/health/live"
+    },
+    {
+      "name": "API正文登记 GET /api/health/ready",
+      "result": "PASS",
+      "detail": "/api/health/ready"
+    },
+    {
+      "name": "API正文登记 GET /api/index/action-categories",
+      "result": "PASS",
+      "detail": "/api/index/action-categories"
+    },
+    {
+      "name": "API正文登记 GET /api/index/actions",
+      "result": "PASS",
+      "detail": "/api/index/actions"
+    },
+    {
+      "name": "API正文登记 GET /api/index/actions/{actionId}",
+      "result": "PASS",
+      "detail": "/api/index/actions/{actionId}"
+    },
+    {
+      "name": "API正文登记 GET /api/index/activities",
+      "result": "PASS",
+      "detail": "/api/index/activities"
+    },
+    {
+      "name": "API正文登记 GET /api/index/activities/{eventId}",
+      "result": "PASS",
+      "detail": "/api/index/activities/{eventId}"
+    },
+    {
+      "name": "API正文登记 GET /api/index/course-categories",
+      "result": "PASS",
+      "detail": "/api/index/course-categories"
+    },
+    {
+      "name": "API正文登记 GET /api/index/courses",
+      "result": "PASS",
+      "detail": "/api/index/courses"
+    },
+    {
+      "name": "API正文登记 GET /api/index/courses/{courseId}",
+      "result": "PASS",
+      "detail": "/api/index/courses/{courseId}"
+    },
+    {
+      "name": "API正文登记 GET /api/index/forum/posts",
+      "result": "PASS",
+      "detail": "/api/index/forum/posts"
+    },
+    {
+      "name": "API正文登记 GET /api/index/forum/posts/{postId}",
+      "result": "PASS",
+      "detail": "/api/index/forum/posts/{postId}"
+    },
+    {
+      "name": "API正文登记 GET /api/index/forum/posts/{postId}/comments",
+      "result": "PASS",
+      "detail": "/api/index/forum/posts/{postId}/comments"
+    },
+    {
+      "name": "API正文登记 GET /api/index/forum/posts/{postId}/likes",
+      "result": "PASS",
+      "detail": "/api/index/forum/posts/{postId}/likes"
+    },
+    {
+      "name": "API正文登记 GET /api/index/provinces",
+      "result": "PASS",
+      "detail": "/api/index/provinces"
+    },
+    {
+      "name": "API正文登记 GET /api/index/slogans",
+      "result": "PASS",
+      "detail": "/api/index/slogans"
+    },
+    {
+      "name": "API正文登记 GET /api/index/stores",
+      "result": "PASS",
+      "detail": "/api/index/stores"
+    },
+    {
+      "name": "API正文登记 GET /api/index/stores/{storeId}",
+      "result": "PASS",
+      "detail": "/api/index/stores/{storeId}"
+    },
+    {
+      "name": "API正文登记 PUT /api/manager/members/{userId}/membership",
+      "result": "PASS",
+      "detail": "/api/manager/members/{userId}/membership"
+    },
+    {
+      "name": "API正文登记 GET /api/manager/store",
+      "result": "PASS",
+      "detail": "/api/manager/store"
+    },
+    {
+      "name": "API正文登记 PATCH /api/manager/store",
+      "result": "PASS",
+      "detail": "/api/manager/store"
+    },
+    {
+      "name": "API正文登记 GET /api/manager/store-course-schedules",
+      "result": "PASS",
+      "detail": "/api/manager/store-course-schedules"
+    },
+    {
+      "name": "API正文登记 POST /api/manager/store-course-schedules",
+      "result": "PASS",
+      "detail": "/api/manager/store-course-schedules"
+    },
+    {
+      "name": "API正文登记 DELETE /api/manager/store-course-schedules/{scheduleId}",
+      "result": "PASS",
+      "detail": "/api/manager/store-course-schedules/{scheduleId}"
+    },
+    {
+      "name": "API正文登记 GET /api/manager/store-course-schedules/{scheduleId}",
+      "result": "PASS",
+      "detail": "/api/manager/store-course-schedules/{scheduleId}"
+    },
+    {
+      "name": "API正文登记 PATCH /api/manager/store-course-schedules/{scheduleId}",
+      "result": "PASS",
+      "detail": "/api/manager/store-course-schedules/{scheduleId}"
+    },
+    {
+      "name": "API正文登记 GET /api/manager/store/user-counts",
+      "result": "PASS",
+      "detail": "/api/manager/store/user-counts"
+    },
+    {
+      "name": "API正文登记 GET /api/manager/store/users",
+      "result": "PASS",
+      "detail": "/api/manager/store/users"
+    },
+    {
+      "name": "API正文登记 GET /api/me",
+      "result": "PASS",
+      "detail": "/api/me"
+    },
+    {
+      "name": "API正文登记 GET /api/me/action-favorites",
+      "result": "PASS",
+      "detail": "/api/me/action-favorites"
+    },
+    {
+      "name": "API正文登记 GET /api/me/action-favorites/status",
+      "result": "PASS",
+      "detail": "/api/me/action-favorites/status"
+    },
+    {
+      "name": "API正文登记 DELETE /api/me/action-favorites/{actionId}",
+      "result": "PASS",
+      "detail": "/api/me/action-favorites/{actionId}"
+    },
+    {
+      "name": "API正文登记 PUT /api/me/action-favorites/{actionId}",
+      "result": "PASS",
+      "detail": "/api/me/action-favorites/{actionId}"
+    },
+    {
+      "name": "API正文登记 GET /api/me/course-favorites",
+      "result": "PASS",
+      "detail": "/api/me/course-favorites"
+    },
+    {
+      "name": "API正文登记 GET /api/me/course-favorites/status",
+      "result": "PASS",
+      "detail": "/api/me/course-favorites/status"
+    },
+    {
+      "name": "API正文登记 DELETE /api/me/course-favorites/{courseId}",
+      "result": "PASS",
+      "detail": "/api/me/course-favorites/{courseId}"
+    },
+    {
+      "name": "API正文登记 PUT /api/me/course-favorites/{courseId}",
+      "result": "PASS",
+      "detail": "/api/me/course-favorites/{courseId}"
+    },
+    {
+      "name": "API正文登记 GET /api/me/forum/comments",
+      "result": "PASS",
+      "detail": "/api/me/forum/comments"
+    },
+    {
+      "name": "API正文登记 GET /api/me/forum/like-status",
+      "result": "PASS",
+      "detail": "/api/me/forum/like-status"
+    },
+    {
+      "name": "API正文登记 GET /api/me/forum/likes",
+      "result": "PASS",
+      "detail": "/api/me/forum/likes"
+    },
+    {
+      "name": "API正文登记 GET /api/me/forum/posts",
+      "result": "PASS",
+      "detail": "/api/me/forum/posts"
+    },
+    {
+      "name": "API正文登记 PUT /api/me/password",
+      "result": "PASS",
+      "detail": "/api/me/password"
+    },
+    {
+      "name": "API正文登记 GET /api/me/profile",
+      "result": "PASS",
+      "detail": "/api/me/profile"
+    },
+    {
+      "name": "API正文登记 PATCH /api/me/profile",
+      "result": "PASS",
+      "detail": "/api/me/profile"
+    },
+    {
+      "name": "API正文登记 GET /api/me/store",
+      "result": "PASS",
+      "detail": "/api/me/store"
+    },
+    {
+      "name": "API正文登记 GET /api/me/store-course-schedules",
+      "result": "PASS",
+      "detail": "/api/me/store-course-schedules"
+    },
+    {
+      "name": "API正文登记 GET /api/me/store-relations",
+      "result": "PASS",
+      "detail": "/api/me/store-relations"
+    },
+    {
+      "name": "API正文登记 POST /api/uploads/images",
+      "result": "PASS",
+      "detail": "/api/uploads/images"
+    },
+    {
+      "name": "API正文登记 GET /avatar/{imageId}",
+      "result": "PASS",
+      "detail": "/avatar/{imageId}"
+    },
+    {
+      "name": "API正文登记 HEAD /avatar/{imageId}",
+      "result": "PASS",
+      "detail": "/avatar/{imageId}"
+    },
+    {
+      "name": "API正文登记 GET /uploads/avatar/{imageId}",
+      "result": "PASS",
+      "detail": "/uploads/avatar/{imageId}"
+    },
+    {
+      "name": "API正文登记 HEAD /uploads/avatar/{imageId}",
+      "result": "PASS",
+      "detail": "/uploads/avatar/{imageId}"
+    },
+    {
+      "name": "矩阵逐项可追踪 getRoleCounts /api/admin/users/role-counts",
+      "result": "PASS",
+      "detail": [
+        "GET /api/admin/users/role-counts"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 getUsersByRole /api/admin/users/role/{roleId}",
+      "result": "PASS",
+      "detail": [
+        "GET /api/admin/users"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 getUsersByStore /api/admin/users/store/{storeId}",
+      "result": "PASS",
+      "detail": [
+        "GET /api/admin/users"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 createUserWithProfile /api/admin/users/with-profile",
+      "result": "PASS",
+      "detail": [
+        "POST /api/admin/users"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 batchSyncUsersWithProfile /api/admin/users/with-profile",
+      "result": "PASS",
+      "detail": [
+        "PATCH /api/admin/users/batch"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 deleteUserWithProfile /api/admin/users/with-profile/{id}",
+      "result": "PASS",
+      "detail": [
+        "DELETE /api/admin/users/{userId}"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 listSlogans /api/admin/slogans",
+      "result": "PASS",
+      "detail": [
+        "GET /api/admin/slogans"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 countSlogans /api/admin/slogans/count",
+      "result": "PASS",
+      "detail": [
+        "GET /api/admin/statistics"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 createSlogan /api/admin/slogans",
+      "result": "PASS",
+      "detail": [
+        "POST /api/admin/slogans"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 updateSlogan /api/admin/slogans/{id}",
+      "result": "PASS",
+      "detail": [
+        "PATCH /api/admin/slogans/{sloganId}"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 deleteSlogan /api/admin/slogans/{id}",
+      "result": "PASS",
+      "detail": [
+        "DELETE /api/admin/slogans/{sloganId}"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 listActivities /api/admin/activities",
+      "result": "PASS",
+      "detail": [
+        "GET /api/admin/activities"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 countActivities /api/admin/activities/count",
+      "result": "PASS",
+      "detail": [
+        "GET /api/admin/statistics"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 createActivity /api/admin/activities",
+      "result": "PASS",
+      "detail": [
+        "POST /api/admin/activities"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 updateActivity /api/admin/activities/{id}",
+      "result": "PASS",
+      "detail": [
+        "PATCH /api/admin/activities/{eventId}"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 deleteActivity /api/admin/activities/{id}",
+      "result": "PASS",
+      "detail": [
+        "DELETE /api/admin/activities/{eventId}"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 listStoreProvinces /api/admin/store-provinces",
+      "result": "PASS",
+      "detail": [
+        "GET /api/admin/store-provinces"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 countStoreProvinces /api/admin/store-provinces/count",
+      "result": "PASS",
+      "detail": [
+        "GET /api/admin/statistics"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 createStoreProvince /api/admin/store-provinces",
+      "result": "PASS",
+      "detail": [
+        "POST /api/admin/store-provinces"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 updateStoreProvince /api/admin/store-provinces/{id}",
+      "result": "PASS",
+      "detail": [
+        "PATCH /api/admin/store-provinces/{provinceId}"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 deleteStoreProvince /api/admin/store-provinces/{id}",
+      "result": "PASS",
+      "detail": [
+        "DELETE /api/admin/store-provinces/{provinceId}"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 listStores /api/admin/stores",
+      "result": "PASS",
+      "detail": [
+        "GET /api/admin/stores"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 countStores /api/admin/stores/count",
+      "result": "PASS",
+      "detail": [
+        "GET /api/admin/statistics"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 createStore /api/admin/stores",
+      "result": "PASS",
+      "detail": [
+        "POST /api/admin/stores"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 updateStore /api/admin/stores/{id}",
+      "result": "PASS",
+      "detail": [
+        "PATCH /api/admin/stores/{storeId}"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 deleteStore /api/admin/stores/{id}",
+      "result": "PASS",
+      "detail": [
+        "DELETE /api/admin/stores/{storeId}"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 listActionCategories /api/admin/action-categories",
+      "result": "PASS",
+      "detail": [
+        "GET /api/admin/action-categories"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 countActionCategories /api/admin/action-categories/count",
+      "result": "PASS",
+      "detail": [
+        "GET /api/admin/statistics"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 createActionCategory /api/admin/action-categories",
+      "result": "PASS",
+      "detail": [
+        "POST /api/admin/action-categories"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 updateActionCategory /api/admin/action-categories/{id}",
+      "result": "PASS",
+      "detail": [
+        "PATCH /api/admin/action-categories/{categoryId}"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 deleteActionCategory /api/admin/action-categories/{id}",
+      "result": "PASS",
+      "detail": [
+        "DELETE /api/admin/action-categories/{categoryId}"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 listActions /api/admin/actions",
+      "result": "PASS",
+      "detail": [
+        "GET /api/admin/actions"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 countActions /api/admin/actions/count",
+      "result": "PASS",
+      "detail": [
+        "GET /api/admin/statistics"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 createAction /api/admin/actions",
+      "result": "PASS",
+      "detail": [
+        "POST /api/admin/actions"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 updateAction /api/admin/actions/{id}",
+      "result": "PASS",
+      "detail": [
+        "PATCH /api/admin/actions/{actionId}"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 deleteAction /api/admin/actions/{id}",
+      "result": "PASS",
+      "detail": [
+        "DELETE /api/admin/actions/{actionId}"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 listCourseCategories /api/admin/course-categories",
+      "result": "PASS",
+      "detail": [
+        "GET /api/admin/course-categories"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 countCourseCategories /api/admin/course-categories/count",
+      "result": "PASS",
+      "detail": [
+        "GET /api/admin/statistics"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 createCourseCategory /api/admin/course-categories",
+      "result": "PASS",
+      "detail": [
+        "POST /api/admin/course-categories"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 updateCourseCategory /api/admin/course-categories/{id}",
+      "result": "PASS",
+      "detail": [
+        "PATCH /api/admin/course-categories/{categoryId}"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 deleteCourseCategory /api/admin/course-categories/{id}",
+      "result": "PASS",
+      "detail": [
+        "DELETE /api/admin/course-categories/{categoryId}"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 listCourses /api/admin/courses",
+      "result": "PASS",
+      "detail": [
+        "GET /api/admin/courses"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 countCourses /api/admin/courses/count",
+      "result": "PASS",
+      "detail": [
+        "GET /api/admin/statistics"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 createCourse /api/admin/courses",
+      "result": "PASS",
+      "detail": [
+        "POST /api/admin/courses"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 updateCourse /api/admin/courses/{id}",
+      "result": "PASS",
+      "detail": [
+        "PATCH /api/admin/courses/{courseId}"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 deleteCourse /api/admin/courses/{id}",
+      "result": "PASS",
+      "detail": [
+        "DELETE /api/admin/courses/{courseId}"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 assignStore /api/admin/users/{id}/store/{storeId}",
+      "result": "PASS",
+      "detail": [
+        "PUT /api/admin/users/{userId}/store"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 register /api/auth/register",
+      "result": "PASS",
+      "detail": [
+        "POST /api/auth/register"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 login /api/auth/login",
+      "result": "PASS",
+      "detail": [
+        "POST /api/auth/login"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 refreshToken /api/auth/refresh",
+      "result": "PASS",
+      "detail": [
+        "POST /api/auth/refresh"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 logout /api/auth/logout",
+      "result": "PASS",
+      "detail": [
+        "POST /api/auth/logout"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 getSlogans /api/index/slogans",
+      "result": "PASS",
+      "detail": [
+        "GET /api/index/slogans"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 getProvinces /api/index/provinces",
+      "result": "PASS",
+      "detail": [
+        "GET /api/index/provinces"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 getStores /api/index/stores",
+      "result": "PASS",
+      "detail": [
+        "GET /api/index/stores"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 getActionCategories /api/index/action-categories",
+      "result": "PASS",
+      "detail": [
+        "GET /api/index/action-categories"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 getActions /api/index/actions",
+      "result": "PASS",
+      "detail": [
+        "GET /api/index/actions"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 getCourseCategories /api/index/course-categories",
+      "result": "PASS",
+      "detail": [
+        "GET /api/index/course-categories"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 getCourses /api/index/courses",
+      "result": "PASS",
+      "detail": [
+        "GET /api/index/courses"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 getForumPosts /api/index/forum/posts",
+      "result": "PASS",
+      "detail": [
+        "GET /api/index/forum/posts",
+        "GET /api/index/forum/posts/{postId}",
+        "GET /api/index/forum/posts/{postId}/comments",
+        "GET /api/index/forum/posts/{postId}/likes"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 getActivities /api/index/activities",
+      "result": "PASS",
+      "detail": [
+        "GET /api/index/activities"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 changePassword /api/manager/users/{id}/password",
+      "result": "PASS",
+      "detail": [
+        "PUT /api/me/password"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 changePhone /api/manager/users/{id}/phone",
+      "result": "PASS",
+      "detail": [
+        "PATCH /api/me/profile"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 getActionFavorites /api/manager/users/{id}/action-favorites",
+      "result": "PASS",
+      "detail": [
+        "GET /api/me/action-favorites"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 getActionFavoriteActions /api/manager/users/{id}/action-favorites/actions",
+      "result": "PASS",
+      "detail": [
+        "GET /api/me/action-favorites"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 getCourseFavorites /api/manager/users/{id}/course-favorites",
+      "result": "PASS",
+      "detail": [
+        "GET /api/me/course-favorites"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 getCourseFavoriteCourses /api/manager/users/{id}/course-favorites/courses",
+      "result": "PASS",
+      "detail": [
+        "GET /api/me/course-favorites"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 getStoreRoleUsers /api/manager/users/{id}/store-role-users",
+      "result": "PASS",
+      "detail": [
+        "GET /api/manager/store/users",
+        "GET /api/manager/store/user-counts"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 getUserStore /api/manager/users/{id}/store",
+      "result": "PASS",
+      "detail": [
+        "GET /api/manager/store",
+        "GET /api/me/store"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 updateUserStore /api/manager/users/{id}/store",
+      "result": "PASS",
+      "detail": [
+        "PATCH /api/manager/store"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 updateMembership /api/manager/users/{id}/membership",
+      "result": "PASS",
+      "detail": [
+        "PUT /api/manager/members/{userId}/membership"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 getUserForumLikes /api/manager/users/{id}/forum/likes",
+      "result": "PASS",
+      "detail": [
+        "GET /api/me/forum/likes"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 getSchedulesByStore /api/manager/store-course-schedules/by-store",
+      "result": "PASS",
+      "detail": [
+        "GET /api/manager/store-course-schedules"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 createStoreCourseSchedule /api/manager/store-course-schedules",
+      "result": "PASS",
+      "detail": [
+        "POST /api/manager/store-course-schedules"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 updateStoreCourseSchedule /api/manager/store-course-schedules/{id}",
+      "result": "PASS",
+      "detail": [
+        "PATCH /api/manager/store-course-schedules/{scheduleId}"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 deleteStoreCourseSchedule /api/manager/store-course-schedules/{id}",
+      "result": "PASS",
+      "detail": [
+        "DELETE /api/manager/store-course-schedules/{scheduleId}"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 changePassword /api/member/users/{id}/password",
+      "result": "PASS",
+      "detail": [
+        "PUT /api/me/password"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 changePhone /api/member/users/{id}/phone",
+      "result": "PASS",
+      "detail": [
+        "PATCH /api/me/profile"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 getActionFavorites /api/member/users/{id}/action-favorites",
+      "result": "PASS",
+      "detail": [
+        "GET /api/me/action-favorites"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 getActionFavoriteActions /api/member/users/{id}/action-favorites/actions",
+      "result": "PASS",
+      "detail": [
+        "GET /api/me/action-favorites"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 getCourseFavorites /api/member/users/{id}/course-favorites",
+      "result": "PASS",
+      "detail": [
+        "GET /api/me/course-favorites"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 getCourseFavoriteCourses /api/member/users/{id}/course-favorites/courses",
+      "result": "PASS",
+      "detail": [
+        "GET /api/me/course-favorites"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 getUserStore /api/member/users/{id}/store",
+      "result": "PASS",
+      "detail": [
+        "GET /api/me/store"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 getUserStoreCourseSchedules /api/member/users/{id}/store-course-schedules",
+      "result": "PASS",
+      "detail": [
+        "GET /api/me/store-course-schedules"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 getUserForumLikes /api/member/users/{id}/forum/likes",
+      "result": "PASS",
+      "detail": [
+        "GET /api/me/forum/likes"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 upload /upload",
+      "result": "PASS",
+      "detail": [
+        "POST /api/uploads/images"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 getByUserId /api/user/profile",
+      "result": "PASS",
+      "detail": [
+        "GET /api/me/profile"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 getByUserIdPath /api/user/profile/{userId}",
+      "result": "PASS",
+      "detail": [
+        "GET /api/me/profile"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 getUserStores /api/user/profile/stores",
+      "result": "PASS",
+      "detail": [
+        "GET /api/me/store-relations"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 getCourseFavorites /api/user/profile/course-favorites",
+      "result": "PASS",
+      "detail": [
+        "GET /api/me/course-favorites"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 getActionFavorites /api/user/profile/action-favorites",
+      "result": "PASS",
+      "detail": [
+        "GET /api/me/action-favorites"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 getForumPosts /api/user/profile/forum-posts",
+      "result": "PASS",
+      "detail": [
+        "GET /api/me/forum/posts"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 getForumComments /api/user/profile/forum-comments",
+      "result": "PASS",
+      "detail": [
+        "GET /api/me/forum/comments"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 getForumLikes /api/user/profile/forum-likes",
+      "result": "PASS",
+      "detail": [
+        "GET /api/me/forum/likes"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 getAllUserInfo /api/user/profile/all",
+      "result": "PASS",
+      "detail": [
+        "GET /api/me",
+        "GET /api/me/profile",
+        "GET /api/me/store-relations",
+        "GET /api/me/action-favorites",
+        "GET /api/me/course-favorites",
+        "GET /api/me/forum/posts",
+        "GET /api/me/forum/comments",
+        "GET /api/me/forum/likes"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 updateSelfProfile /api/user/profile/self",
+      "result": "PASS",
+      "detail": [
+        "PATCH /api/me/profile",
+        "PUT /api/me/password"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 toggleActionFavorite /api/user/profile/users/{id}/action-favorites",
+      "result": "PASS",
+      "detail": [
+        "PUT /api/me/action-favorites/{actionId}",
+        "DELETE /api/me/action-favorites/{actionId}"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 toggleCourseFavorite /api/user/profile/users/{id}/course-favorites",
+      "result": "PASS",
+      "detail": [
+        "PUT /api/me/course-favorites/{courseId}",
+        "DELETE /api/me/course-favorites/{courseId}"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 setActionFavorite /api/user/profile/users/{id}/action-favorites",
+      "result": "PASS",
+      "detail": [
+        "PUT /api/me/action-favorites/{actionId}"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 removeActionFavorite /api/user/profile/users/{id}/action-favorites/{targetId}",
+      "result": "PASS",
+      "detail": [
+        "DELETE /api/me/action-favorites/{actionId}"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 setCourseFavorite /api/user/profile/users/{id}/course-favorites",
+      "result": "PASS",
+      "detail": [
+        "PUT /api/me/course-favorites/{courseId}"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 removeCourseFavorite /api/user/profile/users/{id}/course-favorites/{targetId}",
+      "result": "PASS",
+      "detail": [
+        "DELETE /api/me/course-favorites/{courseId}"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 createForumPost /api/user/profile/users/{id}/forum/posts",
+      "result": "PASS",
+      "detail": [
+        "POST /api/forum/posts"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 createForumComment /api/user/profile/users/{id}/forum/comments",
+      "result": "PASS",
+      "detail": [
+        "POST /api/forum/posts/{postId}/comments"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 toggleForumLike /api/user/profile/users/{id}/forum/posts/{postId}/like",
+      "result": "PASS",
+      "detail": [
+        "PUT /api/forum/posts/{postId}/like",
+        "DELETE /api/forum/posts/{postId}/like"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 like /api/user/profile/users/{id}/forum/posts/{postId}/like",
+      "result": "PASS",
+      "detail": [
+        "PUT /api/forum/posts/{postId}/like"
+      ]
+    },
+    {
+      "name": "矩阵逐项可追踪 unlike /api/user/profile/users/{id}/forum/posts/{postId}/like",
+      "result": "PASS",
+      "detail": [
+        "DELETE /api/forum/posts/{postId}/like"
+      ]
+    },
+    {
+      "name": "109端点具体示例覆盖及全部JSON Pointer可解析",
+      "result": "PASS",
+      "detail": {
+        "schemas": 25,
+        "requests": 30,
+        "responses": 83,
+        "endpointExamples": 109
+      }
+    },
+    {
+      "name": "例号引用匹配 GET /api/admin/action-categories",
+      "result": "PASS",
+      "detail": "#/endpoints/0"
+    },
+    {
+      "name": "例号引用匹配 POST /api/admin/action-categories",
+      "result": "PASS",
+      "detail": "#/endpoints/1"
+    },
+    {
+      "name": "例号引用匹配 DELETE /api/admin/action-categories/{categoryId}",
+      "result": "PASS",
+      "detail": "#/endpoints/2"
+    },
+    {
+      "name": "例号引用匹配 GET /api/admin/action-categories/{categoryId}",
+      "result": "PASS",
+      "detail": "#/endpoints/3"
+    },
+    {
+      "name": "例号引用匹配 PATCH /api/admin/action-categories/{categoryId}",
+      "result": "PASS",
+      "detail": "#/endpoints/4"
+    },
+    {
+      "name": "例号引用匹配 GET /api/admin/actions",
+      "result": "PASS",
+      "detail": "#/endpoints/5"
+    },
+    {
+      "name": "例号引用匹配 POST /api/admin/actions",
+      "result": "PASS",
+      "detail": "#/endpoints/6"
+    },
+    {
+      "name": "例号引用匹配 DELETE /api/admin/actions/{actionId}",
+      "result": "PASS",
+      "detail": "#/endpoints/7"
+    },
+    {
+      "name": "例号引用匹配 GET /api/admin/actions/{actionId}",
+      "result": "PASS",
+      "detail": "#/endpoints/8"
+    },
+    {
+      "name": "例号引用匹配 PATCH /api/admin/actions/{actionId}",
+      "result": "PASS",
+      "detail": "#/endpoints/9"
+    },
+    {
+      "name": "例号引用匹配 GET /api/admin/activities",
+      "result": "PASS",
+      "detail": "#/endpoints/10"
+    },
+    {
+      "name": "例号引用匹配 POST /api/admin/activities",
+      "result": "PASS",
+      "detail": "#/endpoints/11"
+    },
+    {
+      "name": "例号引用匹配 DELETE /api/admin/activities/{eventId}",
+      "result": "PASS",
+      "detail": "#/endpoints/12"
+    },
+    {
+      "name": "例号引用匹配 GET /api/admin/activities/{eventId}",
+      "result": "PASS",
+      "detail": "#/endpoints/13"
+    },
+    {
+      "name": "例号引用匹配 PATCH /api/admin/activities/{eventId}",
+      "result": "PASS",
+      "detail": "#/endpoints/14"
+    },
+    {
+      "name": "例号引用匹配 GET /api/admin/course-categories",
+      "result": "PASS",
+      "detail": "#/endpoints/15"
+    },
+    {
+      "name": "例号引用匹配 POST /api/admin/course-categories",
+      "result": "PASS",
+      "detail": "#/endpoints/16"
+    },
+    {
+      "name": "例号引用匹配 DELETE /api/admin/course-categories/{categoryId}",
+      "result": "PASS",
+      "detail": "#/endpoints/17"
+    },
+    {
+      "name": "例号引用匹配 GET /api/admin/course-categories/{categoryId}",
+      "result": "PASS",
+      "detail": "#/endpoints/18"
+    },
+    {
+      "name": "例号引用匹配 PATCH /api/admin/course-categories/{categoryId}",
+      "result": "PASS",
+      "detail": "#/endpoints/19"
+    },
+    {
+      "name": "例号引用匹配 GET /api/admin/courses",
+      "result": "PASS",
+      "detail": "#/endpoints/20"
+    },
+    {
+      "name": "例号引用匹配 POST /api/admin/courses",
+      "result": "PASS",
+      "detail": "#/endpoints/21"
+    },
+    {
+      "name": "例号引用匹配 DELETE /api/admin/courses/{courseId}",
+      "result": "PASS",
+      "detail": "#/endpoints/22"
+    },
+    {
+      "name": "例号引用匹配 GET /api/admin/courses/{courseId}",
+      "result": "PASS",
+      "detail": "#/endpoints/23"
+    },
+    {
+      "name": "例号引用匹配 PATCH /api/admin/courses/{courseId}",
+      "result": "PASS",
+      "detail": "#/endpoints/24"
+    },
+    {
+      "name": "例号引用匹配 GET /api/admin/slogans",
+      "result": "PASS",
+      "detail": "#/endpoints/25"
+    },
+    {
+      "name": "例号引用匹配 POST /api/admin/slogans",
+      "result": "PASS",
+      "detail": "#/endpoints/26"
+    },
+    {
+      "name": "例号引用匹配 DELETE /api/admin/slogans/{sloganId}",
+      "result": "PASS",
+      "detail": "#/endpoints/27"
+    },
+    {
+      "name": "例号引用匹配 GET /api/admin/slogans/{sloganId}",
+      "result": "PASS",
+      "detail": "#/endpoints/28"
+    },
+    {
+      "name": "例号引用匹配 PATCH /api/admin/slogans/{sloganId}",
+      "result": "PASS",
+      "detail": "#/endpoints/29"
+    },
+    {
+      "name": "例号引用匹配 GET /api/admin/statistics",
+      "result": "PASS",
+      "detail": "#/endpoints/30"
+    },
+    {
+      "name": "例号引用匹配 GET /api/admin/store-provinces",
+      "result": "PASS",
+      "detail": "#/endpoints/31"
+    },
+    {
+      "name": "例号引用匹配 POST /api/admin/store-provinces",
+      "result": "PASS",
+      "detail": "#/endpoints/32"
+    },
+    {
+      "name": "例号引用匹配 DELETE /api/admin/store-provinces/{provinceId}",
+      "result": "PASS",
+      "detail": "#/endpoints/33"
+    },
+    {
+      "name": "例号引用匹配 GET /api/admin/store-provinces/{provinceId}",
+      "result": "PASS",
+      "detail": "#/endpoints/34"
+    },
+    {
+      "name": "例号引用匹配 PATCH /api/admin/store-provinces/{provinceId}",
+      "result": "PASS",
+      "detail": "#/endpoints/35"
+    },
+    {
+      "name": "例号引用匹配 GET /api/admin/stores",
+      "result": "PASS",
+      "detail": "#/endpoints/36"
+    },
+    {
+      "name": "例号引用匹配 POST /api/admin/stores",
+      "result": "PASS",
+      "detail": "#/endpoints/37"
+    },
+    {
+      "name": "例号引用匹配 DELETE /api/admin/stores/{storeId}",
+      "result": "PASS",
+      "detail": "#/endpoints/38"
+    },
+    {
+      "name": "例号引用匹配 GET /api/admin/stores/{storeId}",
+      "result": "PASS",
+      "detail": "#/endpoints/39"
+    },
+    {
+      "name": "例号引用匹配 PATCH /api/admin/stores/{storeId}",
+      "result": "PASS",
+      "detail": "#/endpoints/40"
+    },
+    {
+      "name": "例号引用匹配 GET /api/admin/users",
+      "result": "PASS",
+      "detail": "#/endpoints/41"
+    },
+    {
+      "name": "例号引用匹配 POST /api/admin/users",
+      "result": "PASS",
+      "detail": "#/endpoints/42"
+    },
+    {
+      "name": "例号引用匹配 PATCH /api/admin/users/batch",
+      "result": "PASS",
+      "detail": "#/endpoints/43"
+    },
+    {
+      "name": "例号引用匹配 GET /api/admin/users/role-counts",
+      "result": "PASS",
+      "detail": "#/endpoints/44"
+    },
+    {
+      "name": "例号引用匹配 DELETE /api/admin/users/{userId}",
+      "result": "PASS",
+      "detail": "#/endpoints/45"
+    },
+    {
+      "name": "例号引用匹配 GET /api/admin/users/{userId}",
+      "result": "PASS",
+      "detail": "#/endpoints/46"
+    },
+    {
+      "name": "例号引用匹配 PATCH /api/admin/users/{userId}",
+      "result": "PASS",
+      "detail": "#/endpoints/47"
+    },
+    {
+      "name": "例号引用匹配 PUT /api/admin/users/{userId}/store",
+      "result": "PASS",
+      "detail": "#/endpoints/48"
+    },
+    {
+      "name": "例号引用匹配 POST /api/auth/login",
+      "result": "PASS",
+      "detail": "#/endpoints/49"
+    },
+    {
+      "name": "例号引用匹配 POST /api/auth/logout",
+      "result": "PASS",
+      "detail": "#/endpoints/50"
+    },
+    {
+      "name": "例号引用匹配 POST /api/auth/refresh",
+      "result": "PASS",
+      "detail": "#/endpoints/51"
+    },
+    {
+      "name": "例号引用匹配 POST /api/auth/register",
+      "result": "PASS",
+      "detail": "#/endpoints/52"
+    },
+    {
+      "name": "例号引用匹配 POST /api/forum/posts",
+      "result": "PASS",
+      "detail": "#/endpoints/53"
+    },
+    {
+      "name": "例号引用匹配 POST /api/forum/posts/{postId}/comments",
+      "result": "PASS",
+      "detail": "#/endpoints/54"
+    },
+    {
+      "name": "例号引用匹配 DELETE /api/forum/posts/{postId}/like",
+      "result": "PASS",
+      "detail": "#/endpoints/55"
+    },
+    {
+      "name": "例号引用匹配 PUT /api/forum/posts/{postId}/like",
+      "result": "PASS",
+      "detail": "#/endpoints/56"
+    },
+    {
+      "name": "例号引用匹配 GET /api/health/live",
+      "result": "PASS",
+      "detail": "#/endpoints/57"
+    },
+    {
+      "name": "例号引用匹配 GET /api/health/ready",
+      "result": "PASS",
+      "detail": "#/endpoints/58"
+    },
+    {
+      "name": "例号引用匹配 GET /api/index/action-categories",
+      "result": "PASS",
+      "detail": "#/endpoints/59"
+    },
+    {
+      "name": "例号引用匹配 GET /api/index/actions",
+      "result": "PASS",
+      "detail": "#/endpoints/60"
+    },
+    {
+      "name": "例号引用匹配 GET /api/index/actions/{actionId}",
+      "result": "PASS",
+      "detail": "#/endpoints/61"
+    },
+    {
+      "name": "例号引用匹配 GET /api/index/activities",
+      "result": "PASS",
+      "detail": "#/endpoints/62"
+    },
+    {
+      "name": "例号引用匹配 GET /api/index/activities/{eventId}",
+      "result": "PASS",
+      "detail": "#/endpoints/63"
+    },
+    {
+      "name": "例号引用匹配 GET /api/index/course-categories",
+      "result": "PASS",
+      "detail": "#/endpoints/64"
+    },
+    {
+      "name": "例号引用匹配 GET /api/index/courses",
+      "result": "PASS",
+      "detail": "#/endpoints/65"
+    },
+    {
+      "name": "例号引用匹配 GET /api/index/courses/{courseId}",
+      "result": "PASS",
+      "detail": "#/endpoints/66"
+    },
+    {
+      "name": "例号引用匹配 GET /api/index/forum/posts",
+      "result": "PASS",
+      "detail": "#/endpoints/67"
+    },
+    {
+      "name": "例号引用匹配 GET /api/index/forum/posts/{postId}",
+      "result": "PASS",
+      "detail": "#/endpoints/68"
+    },
+    {
+      "name": "例号引用匹配 GET /api/index/forum/posts/{postId}/comments",
+      "result": "PASS",
+      "detail": "#/endpoints/69"
+    },
+    {
+      "name": "例号引用匹配 GET /api/index/forum/posts/{postId}/likes",
+      "result": "PASS",
+      "detail": "#/endpoints/70"
+    },
+    {
+      "name": "例号引用匹配 GET /api/index/provinces",
+      "result": "PASS",
+      "detail": "#/endpoints/71"
+    },
+    {
+      "name": "例号引用匹配 GET /api/index/slogans",
+      "result": "PASS",
+      "detail": "#/endpoints/72"
+    },
+    {
+      "name": "例号引用匹配 GET /api/index/stores",
+      "result": "PASS",
+      "detail": "#/endpoints/73"
+    },
+    {
+      "name": "例号引用匹配 GET /api/index/stores/{storeId}",
+      "result": "PASS",
+      "detail": "#/endpoints/74"
+    },
+    {
+      "name": "例号引用匹配 PUT /api/manager/members/{userId}/membership",
+      "result": "PASS",
+      "detail": "#/endpoints/75"
+    },
+    {
+      "name": "例号引用匹配 GET /api/manager/store",
+      "result": "PASS",
+      "detail": "#/endpoints/76"
+    },
+    {
+      "name": "例号引用匹配 PATCH /api/manager/store",
+      "result": "PASS",
+      "detail": "#/endpoints/77"
+    },
+    {
+      "name": "例号引用匹配 GET /api/manager/store-course-schedules",
+      "result": "PASS",
+      "detail": "#/endpoints/78"
+    },
+    {
+      "name": "例号引用匹配 POST /api/manager/store-course-schedules",
+      "result": "PASS",
+      "detail": "#/endpoints/79"
+    },
+    {
+      "name": "例号引用匹配 DELETE /api/manager/store-course-schedules/{scheduleId}",
+      "result": "PASS",
+      "detail": "#/endpoints/80"
+    },
+    {
+      "name": "例号引用匹配 GET /api/manager/store-course-schedules/{scheduleId}",
+      "result": "PASS",
+      "detail": "#/endpoints/81"
+    },
+    {
+      "name": "例号引用匹配 PATCH /api/manager/store-course-schedules/{scheduleId}",
+      "result": "PASS",
+      "detail": "#/endpoints/82"
+    },
+    {
+      "name": "例号引用匹配 GET /api/manager/store/user-counts",
+      "result": "PASS",
+      "detail": "#/endpoints/83"
+    },
+    {
+      "name": "例号引用匹配 GET /api/manager/store/users",
+      "result": "PASS",
+      "detail": "#/endpoints/84"
+    },
+    {
+      "name": "例号引用匹配 GET /api/me",
+      "result": "PASS",
+      "detail": "#/endpoints/85"
+    },
+    {
+      "name": "例号引用匹配 GET /api/me/action-favorites",
+      "result": "PASS",
+      "detail": "#/endpoints/86"
+    },
+    {
+      "name": "例号引用匹配 GET /api/me/action-favorites/status",
+      "result": "PASS",
+      "detail": "#/endpoints/87"
+    },
+    {
+      "name": "例号引用匹配 DELETE /api/me/action-favorites/{actionId}",
+      "result": "PASS",
+      "detail": "#/endpoints/88"
+    },
+    {
+      "name": "例号引用匹配 PUT /api/me/action-favorites/{actionId}",
+      "result": "PASS",
+      "detail": "#/endpoints/89"
+    },
+    {
+      "name": "例号引用匹配 GET /api/me/course-favorites",
+      "result": "PASS",
+      "detail": "#/endpoints/90"
+    },
+    {
+      "name": "例号引用匹配 GET /api/me/course-favorites/status",
+      "result": "PASS",
+      "detail": "#/endpoints/91"
+    },
+    {
+      "name": "例号引用匹配 DELETE /api/me/course-favorites/{courseId}",
+      "result": "PASS",
+      "detail": "#/endpoints/92"
+    },
+    {
+      "name": "例号引用匹配 PUT /api/me/course-favorites/{courseId}",
+      "result": "PASS",
+      "detail": "#/endpoints/93"
+    },
+    {
+      "name": "例号引用匹配 GET /api/me/forum/comments",
+      "result": "PASS",
+      "detail": "#/endpoints/94"
+    },
+    {
+      "name": "例号引用匹配 GET /api/me/forum/like-status",
+      "result": "PASS",
+      "detail": "#/endpoints/95"
+    },
+    {
+      "name": "例号引用匹配 GET /api/me/forum/likes",
+      "result": "PASS",
+      "detail": "#/endpoints/96"
+    },
+    {
+      "name": "例号引用匹配 GET /api/me/forum/posts",
+      "result": "PASS",
+      "detail": "#/endpoints/97"
+    },
+    {
+      "name": "例号引用匹配 PUT /api/me/password",
+      "result": "PASS",
+      "detail": "#/endpoints/98"
+    },
+    {
+      "name": "例号引用匹配 GET /api/me/profile",
+      "result": "PASS",
+      "detail": "#/endpoints/99"
+    },
+    {
+      "name": "例号引用匹配 PATCH /api/me/profile",
+      "result": "PASS",
+      "detail": "#/endpoints/100"
+    },
+    {
+      "name": "例号引用匹配 GET /api/me/store",
+      "result": "PASS",
+      "detail": "#/endpoints/101"
+    },
+    {
+      "name": "例号引用匹配 GET /api/me/store-course-schedules",
+      "result": "PASS",
+      "detail": "#/endpoints/102"
+    },
+    {
+      "name": "例号引用匹配 GET /api/me/store-relations",
+      "result": "PASS",
+      "detail": "#/endpoints/103"
+    },
+    {
+      "name": "例号引用匹配 POST /api/uploads/images",
+      "result": "PASS",
+      "detail": "#/endpoints/104"
+    },
+    {
+      "name": "例号引用匹配 GET /avatar/{imageId}",
+      "result": "PASS",
+      "detail": "#/endpoints/105"
+    },
+    {
+      "name": "例号引用匹配 HEAD /avatar/{imageId}",
+      "result": "PASS",
+      "detail": "#/endpoints/106"
+    },
+    {
+      "name": "例号引用匹配 GET /uploads/avatar/{imageId}",
+      "result": "PASS",
+      "detail": "#/endpoints/107"
+    },
+    {
+      "name": "例号引用匹配 HEAD /uploads/avatar/{imageId}",
+      "result": "PASS",
+      "detail": "#/endpoints/108"
+    },
+    {
+      "name": "HTTP与code一致 E001",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E001",
+      "result": "PASS",
+      "detail": "/api/admin/action-categories"
+    },
+    {
+      "name": "HTTP与code一致 E002",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E002",
+      "result": "PASS",
+      "detail": "/api/admin/action-categories"
+    },
+    {
+      "name": "HTTP与code一致 E003",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E003",
+      "result": "PASS",
+      "detail": "/api/admin/action-categories/{categoryId}"
+    },
+    {
+      "name": "HTTP与code一致 E004",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E004",
+      "result": "PASS",
+      "detail": "/api/admin/action-categories/{categoryId}"
+    },
+    {
+      "name": "HTTP与code一致 E005",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E005",
+      "result": "PASS",
+      "detail": "/api/admin/action-categories/{categoryId}"
+    },
+    {
+      "name": "HTTP与code一致 E006",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E006",
+      "result": "PASS",
+      "detail": "/api/admin/actions"
+    },
+    {
+      "name": "HTTP与code一致 E007",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E007",
+      "result": "PASS",
+      "detail": "/api/admin/actions"
+    },
+    {
+      "name": "HTTP与code一致 E008",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E008",
+      "result": "PASS",
+      "detail": "/api/admin/actions/{actionId}"
+    },
+    {
+      "name": "HTTP与code一致 E009",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E009",
+      "result": "PASS",
+      "detail": "/api/admin/actions/{actionId}"
+    },
+    {
+      "name": "HTTP与code一致 E010",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E010",
+      "result": "PASS",
+      "detail": "/api/admin/actions/{actionId}"
+    },
+    {
+      "name": "HTTP与code一致 E011",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E011",
+      "result": "PASS",
+      "detail": "/api/admin/activities"
+    },
+    {
+      "name": "HTTP与code一致 E012",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E012",
+      "result": "PASS",
+      "detail": "/api/admin/activities"
+    },
+    {
+      "name": "HTTP与code一致 E013",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E013",
+      "result": "PASS",
+      "detail": "/api/admin/activities/{eventId}"
+    },
+    {
+      "name": "HTTP与code一致 E014",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E014",
+      "result": "PASS",
+      "detail": "/api/admin/activities/{eventId}"
+    },
+    {
+      "name": "HTTP与code一致 E015",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E015",
+      "result": "PASS",
+      "detail": "/api/admin/activities/{eventId}"
+    },
+    {
+      "name": "HTTP与code一致 E016",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E016",
+      "result": "PASS",
+      "detail": "/api/admin/course-categories"
+    },
+    {
+      "name": "HTTP与code一致 E017",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E017",
+      "result": "PASS",
+      "detail": "/api/admin/course-categories"
+    },
+    {
+      "name": "HTTP与code一致 E018",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E018",
+      "result": "PASS",
+      "detail": "/api/admin/course-categories/{categoryId}"
+    },
+    {
+      "name": "HTTP与code一致 E019",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E019",
+      "result": "PASS",
+      "detail": "/api/admin/course-categories/{categoryId}"
+    },
+    {
+      "name": "HTTP与code一致 E020",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E020",
+      "result": "PASS",
+      "detail": "/api/admin/course-categories/{categoryId}"
+    },
+    {
+      "name": "HTTP与code一致 E021",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E021",
+      "result": "PASS",
+      "detail": "/api/admin/courses"
+    },
+    {
+      "name": "HTTP与code一致 E022",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E022",
+      "result": "PASS",
+      "detail": "/api/admin/courses"
+    },
+    {
+      "name": "HTTP与code一致 E023",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E023",
+      "result": "PASS",
+      "detail": "/api/admin/courses/{courseId}"
+    },
+    {
+      "name": "HTTP与code一致 E024",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E024",
+      "result": "PASS",
+      "detail": "/api/admin/courses/{courseId}"
+    },
+    {
+      "name": "HTTP与code一致 E025",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E025",
+      "result": "PASS",
+      "detail": "/api/admin/courses/{courseId}"
+    },
+    {
+      "name": "HTTP与code一致 E026",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E026",
+      "result": "PASS",
+      "detail": "/api/admin/slogans"
+    },
+    {
+      "name": "HTTP与code一致 E027",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E027",
+      "result": "PASS",
+      "detail": "/api/admin/slogans"
+    },
+    {
+      "name": "HTTP与code一致 E028",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E028",
+      "result": "PASS",
+      "detail": "/api/admin/slogans/{sloganId}"
+    },
+    {
+      "name": "HTTP与code一致 E029",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E029",
+      "result": "PASS",
+      "detail": "/api/admin/slogans/{sloganId}"
+    },
+    {
+      "name": "HTTP与code一致 E030",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E030",
+      "result": "PASS",
+      "detail": "/api/admin/slogans/{sloganId}"
+    },
+    {
+      "name": "HTTP与code一致 E031",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E031",
+      "result": "PASS",
+      "detail": "/api/admin/statistics"
+    },
+    {
+      "name": "HTTP与code一致 E032",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E032",
+      "result": "PASS",
+      "detail": "/api/admin/store-provinces"
+    },
+    {
+      "name": "HTTP与code一致 E033",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E033",
+      "result": "PASS",
+      "detail": "/api/admin/store-provinces"
+    },
+    {
+      "name": "HTTP与code一致 E034",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E034",
+      "result": "PASS",
+      "detail": "/api/admin/store-provinces/{provinceId}"
+    },
+    {
+      "name": "HTTP与code一致 E035",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E035",
+      "result": "PASS",
+      "detail": "/api/admin/store-provinces/{provinceId}"
+    },
+    {
+      "name": "HTTP与code一致 E036",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E036",
+      "result": "PASS",
+      "detail": "/api/admin/store-provinces/{provinceId}"
+    },
+    {
+      "name": "HTTP与code一致 E037",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E037",
+      "result": "PASS",
+      "detail": "/api/admin/stores"
+    },
+    {
+      "name": "HTTP与code一致 E038",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E038",
+      "result": "PASS",
+      "detail": "/api/admin/stores"
+    },
+    {
+      "name": "HTTP与code一致 E039",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E039",
+      "result": "PASS",
+      "detail": "/api/admin/stores/{storeId}"
+    },
+    {
+      "name": "HTTP与code一致 E040",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E040",
+      "result": "PASS",
+      "detail": "/api/admin/stores/{storeId}"
+    },
+    {
+      "name": "HTTP与code一致 E041",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E041",
+      "result": "PASS",
+      "detail": "/api/admin/stores/{storeId}"
+    },
+    {
+      "name": "HTTP与code一致 E042",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E042",
+      "result": "PASS",
+      "detail": "/api/admin/users"
+    },
+    {
+      "name": "HTTP与code一致 E043",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E043",
+      "result": "PASS",
+      "detail": "/api/admin/users"
+    },
+    {
+      "name": "HTTP与code一致 E044",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E044",
+      "result": "PASS",
+      "detail": "/api/admin/users/batch"
+    },
+    {
+      "name": "HTTP与code一致 E045",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E045",
+      "result": "PASS",
+      "detail": "/api/admin/users/role-counts"
+    },
+    {
+      "name": "HTTP与code一致 E046",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E046",
+      "result": "PASS",
+      "detail": "/api/admin/users/{userId}"
+    },
+    {
+      "name": "HTTP与code一致 E047",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E047",
+      "result": "PASS",
+      "detail": "/api/admin/users/{userId}"
+    },
+    {
+      "name": "HTTP与code一致 E048",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E048",
+      "result": "PASS",
+      "detail": "/api/admin/users/{userId}"
+    },
+    {
+      "name": "HTTP与code一致 E049",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E049",
+      "result": "PASS",
+      "detail": "/api/admin/users/{userId}/store"
+    },
+    {
+      "name": "HTTP与code一致 E050",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E050",
+      "result": "PASS",
+      "detail": "/api/auth/login"
+    },
+    {
+      "name": "HTTP与code一致 E051",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E051",
+      "result": "PASS",
+      "detail": "/api/auth/logout"
+    },
+    {
+      "name": "HTTP与code一致 E052",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E052",
+      "result": "PASS",
+      "detail": "/api/auth/refresh"
+    },
+    {
+      "name": "HTTP与code一致 E053",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E053",
+      "result": "PASS",
+      "detail": "/api/auth/register"
+    },
+    {
+      "name": "HTTP与code一致 E054",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E054",
+      "result": "PASS",
+      "detail": "/api/forum/posts"
+    },
+    {
+      "name": "HTTP与code一致 E055",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E055",
+      "result": "PASS",
+      "detail": "/api/forum/posts/{postId}/comments"
+    },
+    {
+      "name": "HTTP与code一致 E056",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E056",
+      "result": "PASS",
+      "detail": "/api/forum/posts/{postId}/like"
+    },
+    {
+      "name": "HTTP与code一致 E057",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E057",
+      "result": "PASS",
+      "detail": "/api/forum/posts/{postId}/like"
+    },
+    {
+      "name": "HTTP与code一致 E058",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E058",
+      "result": "PASS",
+      "detail": "/api/health/live"
+    },
+    {
+      "name": "HTTP与code一致 E059",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E059",
+      "result": "PASS",
+      "detail": "/api/health/ready"
+    },
+    {
+      "name": "HTTP与code一致 E060",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E060",
+      "result": "PASS",
+      "detail": "/api/index/action-categories"
+    },
+    {
+      "name": "HTTP与code一致 E061",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E061",
+      "result": "PASS",
+      "detail": "/api/index/actions"
+    },
+    {
+      "name": "HTTP与code一致 E062",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E062",
+      "result": "PASS",
+      "detail": "/api/index/actions/{actionId}"
+    },
+    {
+      "name": "HTTP与code一致 E063",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E063",
+      "result": "PASS",
+      "detail": "/api/index/activities"
+    },
+    {
+      "name": "HTTP与code一致 E064",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E064",
+      "result": "PASS",
+      "detail": "/api/index/activities/{eventId}"
+    },
+    {
+      "name": "HTTP与code一致 E065",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E065",
+      "result": "PASS",
+      "detail": "/api/index/course-categories"
+    },
+    {
+      "name": "HTTP与code一致 E066",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E066",
+      "result": "PASS",
+      "detail": "/api/index/courses"
+    },
+    {
+      "name": "HTTP与code一致 E067",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E067",
+      "result": "PASS",
+      "detail": "/api/index/courses/{courseId}"
+    },
+    {
+      "name": "HTTP与code一致 E068",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E068",
+      "result": "PASS",
+      "detail": "/api/index/forum/posts"
+    },
+    {
+      "name": "HTTP与code一致 E069",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E069",
+      "result": "PASS",
+      "detail": "/api/index/forum/posts/{postId}"
+    },
+    {
+      "name": "HTTP与code一致 E070",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E070",
+      "result": "PASS",
+      "detail": "/api/index/forum/posts/{postId}/comments"
+    },
+    {
+      "name": "HTTP与code一致 E071",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E071",
+      "result": "PASS",
+      "detail": "/api/index/forum/posts/{postId}/likes"
+    },
+    {
+      "name": "HTTP与code一致 E072",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E072",
+      "result": "PASS",
+      "detail": "/api/index/provinces"
+    },
+    {
+      "name": "HTTP与code一致 E073",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E073",
+      "result": "PASS",
+      "detail": "/api/index/slogans"
+    },
+    {
+      "name": "HTTP与code一致 E074",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E074",
+      "result": "PASS",
+      "detail": "/api/index/stores"
+    },
+    {
+      "name": "HTTP与code一致 E075",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E075",
+      "result": "PASS",
+      "detail": "/api/index/stores/{storeId}"
+    },
+    {
+      "name": "HTTP与code一致 E076",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E076",
+      "result": "PASS",
+      "detail": "/api/manager/members/{userId}/membership"
+    },
+    {
+      "name": "HTTP与code一致 E077",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E077",
+      "result": "PASS",
+      "detail": "/api/manager/store"
+    },
+    {
+      "name": "HTTP与code一致 E078",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E078",
+      "result": "PASS",
+      "detail": "/api/manager/store"
+    },
+    {
+      "name": "HTTP与code一致 E079",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E079",
+      "result": "PASS",
+      "detail": "/api/manager/store-course-schedules"
+    },
+    {
+      "name": "HTTP与code一致 E080",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E080",
+      "result": "PASS",
+      "detail": "/api/manager/store-course-schedules"
+    },
+    {
+      "name": "HTTP与code一致 E081",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E081",
+      "result": "PASS",
+      "detail": "/api/manager/store-course-schedules/{scheduleId}"
+    },
+    {
+      "name": "HTTP与code一致 E082",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E082",
+      "result": "PASS",
+      "detail": "/api/manager/store-course-schedules/{scheduleId}"
+    },
+    {
+      "name": "HTTP与code一致 E083",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E083",
+      "result": "PASS",
+      "detail": "/api/manager/store-course-schedules/{scheduleId}"
+    },
+    {
+      "name": "HTTP与code一致 E084",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E084",
+      "result": "PASS",
+      "detail": "/api/manager/store/user-counts"
+    },
+    {
+      "name": "HTTP与code一致 E085",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E085",
+      "result": "PASS",
+      "detail": "/api/manager/store/users"
+    },
+    {
+      "name": "HTTP与code一致 E086",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E086",
+      "result": "PASS",
+      "detail": "/api/me"
+    },
+    {
+      "name": "HTTP与code一致 E087",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E087",
+      "result": "PASS",
+      "detail": "/api/me/action-favorites"
+    },
+    {
+      "name": "HTTP与code一致 E088",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E088",
+      "result": "PASS",
+      "detail": "/api/me/action-favorites/status"
+    },
+    {
+      "name": "HTTP与code一致 E089",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E089",
+      "result": "PASS",
+      "detail": "/api/me/action-favorites/{actionId}"
+    },
+    {
+      "name": "HTTP与code一致 E090",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E090",
+      "result": "PASS",
+      "detail": "/api/me/action-favorites/{actionId}"
+    },
+    {
+      "name": "HTTP与code一致 E091",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E091",
+      "result": "PASS",
+      "detail": "/api/me/course-favorites"
+    },
+    {
+      "name": "HTTP与code一致 E092",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E092",
+      "result": "PASS",
+      "detail": "/api/me/course-favorites/status"
+    },
+    {
+      "name": "HTTP与code一致 E093",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E093",
+      "result": "PASS",
+      "detail": "/api/me/course-favorites/{courseId}"
+    },
+    {
+      "name": "HTTP与code一致 E094",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E094",
+      "result": "PASS",
+      "detail": "/api/me/course-favorites/{courseId}"
+    },
+    {
+      "name": "HTTP与code一致 E095",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E095",
+      "result": "PASS",
+      "detail": "/api/me/forum/comments"
+    },
+    {
+      "name": "HTTP与code一致 E096",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E096",
+      "result": "PASS",
+      "detail": "/api/me/forum/like-status"
+    },
+    {
+      "name": "HTTP与code一致 E097",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E097",
+      "result": "PASS",
+      "detail": "/api/me/forum/likes"
+    },
+    {
+      "name": "HTTP与code一致 E098",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E098",
+      "result": "PASS",
+      "detail": "/api/me/forum/posts"
+    },
+    {
+      "name": "HTTP与code一致 E099",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E099",
+      "result": "PASS",
+      "detail": "/api/me/password"
+    },
+    {
+      "name": "HTTP与code一致 E100",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E100",
+      "result": "PASS",
+      "detail": "/api/me/profile"
+    },
+    {
+      "name": "HTTP与code一致 E101",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E101",
+      "result": "PASS",
+      "detail": "/api/me/profile"
+    },
+    {
+      "name": "HTTP与code一致 E102",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E102",
+      "result": "PASS",
+      "detail": "/api/me/store"
+    },
+    {
+      "name": "HTTP与code一致 E103",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E103",
+      "result": "PASS",
+      "detail": "/api/me/store-course-schedules"
+    },
+    {
+      "name": "HTTP与code一致 E104",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E104",
+      "result": "PASS",
+      "detail": "/api/me/store-relations"
+    },
+    {
+      "name": "HTTP与code一致 E105",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "成功响应无敏感内部字段 E105",
+      "result": "PASS",
+      "detail": "/api/uploads/images"
+    },
+    {
+      "name": "bootstrap不绕过档案读取",
+      "result": "PASS",
+      "detail": [
+        "permissions",
+        "user"
+      ]
+    },
+    {
+      "name": "24权限完整且无未知码",
+      "result": "PASS",
+      "detail": [
+        "admin:content:create",
+        "admin:content:delete",
+        "admin:content:update",
+        "admin:select",
+        "admin:users:assign-store",
+        "admin:users:create",
+        "admin:users:deactivate",
+        "admin:users:update",
+        "manager:membership:update",
+        "manager:schedule:create",
+        "manager:schedule:delete",
+        "manager:schedule:update",
+        "manager:select",
+        "manager:self:update",
+        "manager:store:update",
+        "member:select",
+        "member:self:update",
+        "profile:all",
+        "profile:comment:create",
+        "profile:favorite:write",
+        "profile:like:write",
+        "profile:post:create",
+        "profile:update",
+        "profile:upload"
+      ]
+    },
+    {
+      "name": "旧端点权限码无拼写漂移",
+      "result": "PASS",
+      "detail": {
+        "referencedCodeCount": 24
+      }
+    },
+    {
+      "name": "新版端点权限码无拼写漂移",
+      "result": "PASS",
+      "detail": {
+        "referencedCodeCount": 24
+      }
+    },
+    {
+      "name": "默认角色授予15/14/9/9",
+      "result": "PASS",
+      "detail": {
+        "ADMIN": 15,
+        "MANAGER": 14,
+        "USER": 9,
+        "COACH": 9
+      }
+    },
+    {
+      "name": "20业务表加吊销表覆盖",
+      "result": "PASS",
+      "detail": [
+        "sys_permission",
+        "sys_role",
+        "sys_role_permission",
+        "sys_token_revocation",
+        "sys_user",
+        "sys_user_profile",
+        "t_action",
+        "t_action_category",
+        "t_activity_event",
+        "t_course",
+        "t_course_category",
+        "t_forum_comment",
+        "t_forum_like",
+        "t_forum_post",
+        "t_slogan_info",
+        "t_store",
+        "t_store_course_schedule",
+        "t_store_province",
+        "y_user_action_favorite",
+        "y_user_course_favorite",
+        "y_user_store"
+      ]
+    },
+    {
+      "name": "20Mapper逐一登记",
+      "result": "PASS",
+      "detail": [
+        "SysPermissionMapper.xml",
+        "SysRoleMapper.xml",
+        "SysRolePermissionMapper.xml",
+        "SysUserMapper.xml",
+        "SysUserProfileMapper.xml",
+        "TActionCategoryMapper.xml",
+        "TActionMapper.xml",
+        "TActivityEventMapper.xml",
+        "TCourseCategoryMapper.xml",
+        "TCourseMapper.xml",
+        "TForumCommentMapper.xml",
+        "TForumLikeMapper.xml",
+        "TForumPostMapper.xml",
+        "TSloganInfoMapper.xml",
+        "TStoreCourseScheduleMapper.xml",
+        "TStoreMapper.xml",
+        "TStoreProvinceMapper.xml",
+        "YUserActionFavoriteMapper.xml",
+        "YUserCourseFavoriteMapper.xml",
+        "YUserStoreMapper.xml"
+      ]
+    },
+    {
+      "name": "旧测试仅静态声明50/43/3",
+      "result": "PASS",
+      "detail": {
+        "backend": {
+          "AccessRegressionTest.java": 4,
+          "ApplicationWiringRegressionTest.java": 1,
+          "BusinessRegressionTest.java": 6,
+          "PaginationRegressionTest.java": 4,
+          "PermissionRegressionTest.java": 2,
+          "SecurityBoundaryRegressionTest.java": 6,
+          "SessionRegressionTest.java": 7,
+          "TransactionRegressionTest.java": 3,
+          "UploadRegressionTest.java": 6,
+          "ValidationRegressionTest.java": 11
+        },
+        "frontend": {
+          "forum.test.js": 6,
+          "http.test.js": 11,
+          "interactions.test.js": 12,
+          "session.test.js": 6,
+          "store.test.js": 4,
+          "uploads.test.js": 4
+        },
+        "migrationTestMethods": 3,
+        "executed": false
+      }
+    },
+    {
+      "name": "八资源方法覆盖 slogans",
+      "result": "PASS",
+      "detail": [
+        [
+          "DELETE",
+          "/api/admin/slogans/{sloganId}"
+        ],
+        [
+          "GET",
+          "/api/admin/slogans"
+        ],
+        [
+          "GET",
+          "/api/admin/slogans/{sloganId}"
+        ],
+        [
+          "PATCH",
+          "/api/admin/slogans/{sloganId}"
+        ],
+        [
+          "POST",
+          "/api/admin/slogans"
+        ]
+      ]
+    },
+    {
+      "name": "八资源方法覆盖 activities",
+      "result": "PASS",
+      "detail": [
+        [
+          "DELETE",
+          "/api/admin/activities/{eventId}"
+        ],
+        [
+          "GET",
+          "/api/admin/activities"
+        ],
+        [
+          "GET",
+          "/api/admin/activities/{eventId}"
+        ],
+        [
+          "PATCH",
+          "/api/admin/activities/{eventId}"
+        ],
+        [
+          "POST",
+          "/api/admin/activities"
+        ]
+      ]
+    },
+    {
+      "name": "八资源方法覆盖 store-provinces",
+      "result": "PASS",
+      "detail": [
+        [
+          "DELETE",
+          "/api/admin/store-provinces/{provinceId}"
+        ],
+        [
+          "GET",
+          "/api/admin/store-provinces"
+        ],
+        [
+          "GET",
+          "/api/admin/store-provinces/{provinceId}"
+        ],
+        [
+          "PATCH",
+          "/api/admin/store-provinces/{provinceId}"
+        ],
+        [
+          "POST",
+          "/api/admin/store-provinces"
+        ]
+      ]
+    },
+    {
+      "name": "八资源方法覆盖 stores",
+      "result": "PASS",
+      "detail": [
+        [
+          "DELETE",
+          "/api/admin/stores/{storeId}"
+        ],
+        [
+          "GET",
+          "/api/admin/stores"
+        ],
+        [
+          "GET",
+          "/api/admin/stores/{storeId}"
+        ],
+        [
+          "PATCH",
+          "/api/admin/stores/{storeId}"
+        ],
+        [
+          "POST",
+          "/api/admin/stores"
+        ]
+      ]
+    },
+    {
+      "name": "八资源方法覆盖 action-categories",
+      "result": "PASS",
+      "detail": [
+        [
+          "DELETE",
+          "/api/admin/action-categories/{categoryId}"
+        ],
+        [
+          "GET",
+          "/api/admin/action-categories"
+        ],
+        [
+          "GET",
+          "/api/admin/action-categories/{categoryId}"
+        ],
+        [
+          "PATCH",
+          "/api/admin/action-categories/{categoryId}"
+        ],
+        [
+          "POST",
+          "/api/admin/action-categories"
+        ]
+      ]
+    },
+    {
+      "name": "八资源方法覆盖 actions",
+      "result": "PASS",
+      "detail": [
+        [
+          "DELETE",
+          "/api/admin/actions/{actionId}"
+        ],
+        [
+          "GET",
+          "/api/admin/actions"
+        ],
+        [
+          "GET",
+          "/api/admin/actions/{actionId}"
+        ],
+        [
+          "PATCH",
+          "/api/admin/actions/{actionId}"
+        ],
+        [
+          "POST",
+          "/api/admin/actions"
+        ]
+      ]
+    },
+    {
+      "name": "八资源方法覆盖 course-categories",
+      "result": "PASS",
+      "detail": [
+        [
+          "DELETE",
+          "/api/admin/course-categories/{categoryId}"
+        ],
+        [
+          "GET",
+          "/api/admin/course-categories"
+        ],
+        [
+          "GET",
+          "/api/admin/course-categories/{categoryId}"
+        ],
+        [
+          "PATCH",
+          "/api/admin/course-categories/{categoryId}"
+        ],
+        [
+          "POST",
+          "/api/admin/course-categories"
+        ]
+      ]
+    },
+    {
+      "name": "八资源方法覆盖 courses",
+      "result": "PASS",
+      "detail": [
+        [
+          "DELETE",
+          "/api/admin/courses/{courseId}"
+        ],
+        [
+          "GET",
+          "/api/admin/courses"
+        ],
+        [
+          "GET",
+          "/api/admin/courses/{courseId}"
+        ],
+        [
+          "PATCH",
+          "/api/admin/courses/{courseId}"
+        ],
+        [
+          "POST",
+          "/api/admin/courses"
+        ]
+      ]
+    },
+    {
+      "name": "公共论坛明确路径",
+      "result": "PASS",
+      "detail": "/api/index/forum/posts"
+    },
+    {
+      "name": "刷新消费失败统一401",
+      "result": "PASS",
+      "detail": {
+        "refresh": "401",
+        "conflictRowContainsRefresh": false
+      }
+    },
+    {
+      "name": "UTF8无BOM及LF README.md",
+      "result": "PASS",
+      "detail": {
+        "bytes": 4758
+      }
+    },
+    {
+      "name": "无行尾空白 README.md",
+      "result": "PASS",
+      "detail": "PASS"
+    },
+    {
+      "name": "本地链接 README.md → AGENTS.md",
+      "result": "PASS",
+      "detail": "AGENTS.md"
+    },
+    {
+      "name": "本地链接 README.md → AGENTS.md",
+      "result": "PASS",
+      "detail": "AGENTS.md"
+    },
+    {
+      "name": "本地链接 README.md → .gitignore",
+      "result": "PASS",
+      "detail": ".gitignore"
+    },
+    {
+      "name": "本地链接 README.md → .editorconfig",
+      "result": "PASS",
+      "detail": ".editorconfig"
+    },
+    {
+      "name": "本地链接 README.md → .gitattributes",
+      "result": "PASS",
+      "detail": ".gitattributes"
+    },
+    {
+      "name": "本地链接 README.md → docs/旧项目阅读与迁移基线.md",
+      "result": "PASS",
+      "detail": "docs/旧项目阅读与迁移基线.md"
+    },
+    {
+      "name": "本地链接 README.md → docs/功能迁移矩阵.md",
+      "result": "PASS",
+      "detail": "docs/功能迁移矩阵.md"
+    },
+    {
+      "name": "本地链接 README.md → docs/API_CONTRACT.md",
+      "result": "PASS",
+      "detail": "docs/API_CONTRACT.md"
+    },
+    {
+      "name": "本地链接 README.md → docs/权限矩阵.md",
+      "result": "PASS",
+      "detail": "docs/权限矩阵.md"
+    },
+    {
+      "name": "本地链接 README.md → docs/架构决策.md",
+      "result": "PASS",
+      "detail": "docs/架构决策.md"
+    },
+    {
+      "name": "本地链接 README.md → docs/contracts/",
+      "result": "PASS",
+      "detail": "docs/contracts/"
+    },
+    {
+      "name": "本地链接 README.md → docs/development/开发总日志.md",
+      "result": "PASS",
+      "detail": "docs/development/开发总日志.md"
+    },
+    {
+      "name": "本地链接 README.md → docs/development/logs/STEP_00.md",
+      "result": "PASS",
+      "detail": "docs/development/logs/STEP_00.md"
+    },
+    {
+      "name": "本地链接 README.md → docs/development/logs/STEP_01.md",
+      "result": "PASS",
+      "detail": "docs/development/logs/STEP_01.md"
+    },
+    {
+      "name": "本地链接 README.md → docs/development/日志模板.md",
+      "result": "PASS",
+      "detail": "docs/development/日志模板.md"
+    },
+    {
+      "name": "本地链接 README.md → scripts/Test-Step00.ps1",
+      "result": "PASS",
+      "detail": "scripts/Test-Step00.ps1"
+    },
+    {
+      "name": "UTF8无BOM及LF docs/功能迁移矩阵.md",
+      "result": "PASS",
+      "detail": {
+        "bytes": 52543
+      }
+    },
+    {
+      "name": "无行尾空白 docs/功能迁移矩阵.md",
+      "result": "PASS",
+      "detail": "PASS"
+    },
+    {
+      "name": "本地链接 docs/功能迁移矩阵.md → API_CONTRACT.md",
+      "result": "PASS",
+      "detail": "API_CONTRACT.md"
+    },
+    {
+      "name": "本地链接 docs/功能迁移矩阵.md → 权限矩阵.md",
+      "result": "PASS",
+      "detail": "权限矩阵.md"
+    },
+    {
+      "name": "本地链接 docs/功能迁移矩阵.md → 架构决策.md",
+      "result": "PASS",
+      "detail": "架构决策.md"
+    },
+    {
+      "name": "本地链接 docs/功能迁移矩阵.md → 旧项目阅读与迁移基线.md",
+      "result": "PASS",
+      "detail": "旧项目阅读与迁移基线.md"
+    },
+    {
+      "name": "本地链接 docs/功能迁移矩阵.md → contracts/legacy-endpoints.json",
+      "result": "PASS",
+      "detail": "contracts/legacy-endpoints.json"
+    },
+    {
+      "name": "本地链接 docs/功能迁移矩阵.md → contracts/new-endpoints.json",
+      "result": "PASS",
+      "detail": "contracts/new-endpoints.json"
+    },
+    {
+      "name": "本地链接 docs/功能迁移矩阵.md → development/开发总日志.md",
+      "result": "PASS",
+      "detail": "development/开发总日志.md"
+    },
+    {
+      "name": "UTF8无BOM及LF docs/API_CONTRACT.md",
+      "result": "PASS",
+      "detail": {
+        "bytes": 43230
+      }
+    },
+    {
+      "name": "无行尾空白 docs/API_CONTRACT.md",
+      "result": "PASS",
+      "detail": "PASS"
+    },
+    {
+      "name": "本地链接 docs/API_CONTRACT.md → contracts/legacy-endpoints.json",
+      "result": "PASS",
+      "detail": "contracts/legacy-endpoints.json"
+    },
+    {
+      "name": "本地链接 docs/API_CONTRACT.md → contracts/api-examples.json",
+      "result": "PASS",
+      "detail": "contracts/api-examples.json"
+    },
+    {
+      "name": "UTF8无BOM及LF docs/权限矩阵.md",
+      "result": "PASS",
+      "detail": {
+        "bytes": 32182
+      }
+    },
+    {
+      "name": "无行尾空白 docs/权限矩阵.md",
+      "result": "PASS",
+      "detail": "PASS"
+    },
+    {
+      "name": "本地链接 docs/权限矩阵.md → API_CONTRACT.md",
+      "result": "PASS",
+      "detail": "API_CONTRACT.md"
+    },
+    {
+      "name": "UTF8无BOM及LF docs/架构决策.md",
+      "result": "PASS",
+      "detail": {
+        "bytes": 22385
+      }
+    },
+    {
+      "name": "无行尾空白 docs/架构决策.md",
+      "result": "PASS",
+      "detail": "PASS"
+    },
+    {
+      "name": "本地链接 docs/架构决策.md → 旧项目阅读与迁移基线.md",
+      "result": "PASS",
+      "detail": "旧项目阅读与迁移基线.md"
+    },
+    {
+      "name": "本地链接 docs/架构决策.md → 功能迁移矩阵.md",
+      "result": "PASS",
+      "detail": "功能迁移矩阵.md"
+    },
+    {
+      "name": "本地链接 docs/架构决策.md → API_CONTRACT.md",
+      "result": "PASS",
+      "detail": "API_CONTRACT.md"
+    },
+    {
+      "name": "本地链接 docs/架构决策.md → 权限矩阵.md",
+      "result": "PASS",
+      "detail": "权限矩阵.md"
+    },
+    {
+      "name": "UTF8无BOM及LF docs/旧项目阅读与迁移基线.md",
+      "result": "PASS",
+      "detail": {
+        "bytes": 31177
+      }
+    },
+    {
+      "name": "无行尾空白 docs/旧项目阅读与迁移基线.md",
+      "result": "PASS",
+      "detail": "PASS"
+    },
+    {
+      "name": "本地链接 docs/旧项目阅读与迁移基线.md → API_CONTRACT.md",
+      "result": "PASS",
+      "detail": "API_CONTRACT.md"
+    },
+    {
+      "name": "本地链接 docs/旧项目阅读与迁移基线.md → 功能迁移矩阵.md",
+      "result": "PASS",
+      "detail": "功能迁移矩阵.md"
+    },
+    {
+      "name": "本地链接 docs/旧项目阅读与迁移基线.md → 权限矩阵.md",
+      "result": "PASS",
+      "detail": "权限矩阵.md"
+    },
+    {
+      "name": "本地链接 docs/旧项目阅读与迁移基线.md → 架构决策.md",
+      "result": "PASS",
+      "detail": "架构决策.md"
+    },
+    {
+      "name": "UTF8无BOM及LF docs/development/开发总日志.md",
+      "result": "PASS",
+      "detail": {
+        "bytes": 2455
+      }
+    },
+    {
+      "name": "无行尾空白 docs/development/开发总日志.md",
+      "result": "PASS",
+      "detail": "PASS"
+    },
+    {
+      "name": "本地链接 docs/development/开发总日志.md → logs/STEP_00.md",
+      "result": "PASS",
+      "detail": "logs/STEP_00.md"
+    },
+    {
+      "name": "本地链接 docs/development/开发总日志.md → logs/STEP_01.md",
+      "result": "PASS",
+      "detail": "logs/STEP_01.md"
+    },
+    {
+      "name": "本地链接 docs/development/开发总日志.md → 日志模板.md",
+      "result": "PASS",
+      "detail": "日志模板.md"
+    },
+    {
+      "name": "本地链接 docs/development/开发总日志.md → ../功能迁移矩阵.md",
+      "result": "PASS",
+      "detail": "../功能迁移矩阵.md"
+    },
+    {
+      "name": "UTF8无BOM及LF docs/development/logs/STEP_01.md",
+      "result": "PASS",
+      "detail": {
+        "bytes": 12801
+      }
+    },
+    {
+      "name": "无行尾空白 docs/development/logs/STEP_01.md",
+      "result": "PASS",
+      "detail": "PASS"
+    },
+    {
+      "name": "UTF8无BOM及LF docs/contracts/legacy-endpoints.json",
+      "result": "PASS",
+      "detail": {
+        "bytes": 69370
+      }
+    },
+    {
+      "name": "无行尾空白 docs/contracts/legacy-endpoints.json",
+      "result": "PASS",
+      "detail": "PASS"
+    },
+    {
+      "name": "UTF8无BOM及LF docs/contracts/new-endpoints.json",
+      "result": "PASS",
+      "detail": {
+        "bytes": 25323
+      }
+    },
+    {
+      "name": "无行尾空白 docs/contracts/new-endpoints.json",
+      "result": "PASS",
+      "detail": "PASS"
+    },
+    {
+      "name": "UTF8无BOM及LF docs/contracts/api-examples.json",
+      "result": "PASS",
+      "detail": {
+        "bytes": 129335
+      }
+    },
+    {
+      "name": "无行尾空白 docs/contracts/api-examples.json",
+      "result": "PASS",
+      "detail": "PASS"
+    },
+    {
+      "name": "正文无未填模板标记",
+      "result": "PASS",
+      "detail": "仅保留明确未来待实现状态，不保留日志模板占位"
+    }
+  ]
+}

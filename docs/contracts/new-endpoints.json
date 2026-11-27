@@ -1,0 +1,770 @@
+{
+  "contractVersion": "2026-11-27-step01",
+  "sourceOfTruth": "docs/API_CONTRACT.md",
+  "entryCount": 109,
+  "entries": [
+    {
+      "method": "GET",
+      "path": "/api/admin/action-categories",
+      "permission": "有效会话 AND roleId=1 AND admin:select",
+      "targetStep": 15,
+      "exampleRef": "api-examples.json#/endpoints/0"
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/action-categories",
+      "permission": "有效会话 AND roleId=1 AND admin:content:create",
+      "targetStep": 15,
+      "exampleRef": "api-examples.json#/endpoints/1"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/admin/action-categories/{categoryId}",
+      "permission": "有效会话 AND roleId=1 AND admin:content:delete",
+      "targetStep": 15,
+      "exampleRef": "api-examples.json#/endpoints/2"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/action-categories/{categoryId}",
+      "permission": "有效会话 AND roleId=1 AND admin:select",
+      "targetStep": 15,
+      "exampleRef": "api-examples.json#/endpoints/3"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/admin/action-categories/{categoryId}",
+      "permission": "有效会话 AND roleId=1 AND admin:content:update",
+      "targetStep": 15,
+      "exampleRef": "api-examples.json#/endpoints/4"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/actions",
+      "permission": "有效会话 AND roleId=1 AND admin:select",
+      "targetStep": 15,
+      "exampleRef": "api-examples.json#/endpoints/5"
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/actions",
+      "permission": "有效会话 AND roleId=1 AND admin:content:create",
+      "targetStep": 15,
+      "exampleRef": "api-examples.json#/endpoints/6"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/admin/actions/{actionId}",
+      "permission": "有效会话 AND roleId=1 AND admin:content:delete",
+      "targetStep": 15,
+      "exampleRef": "api-examples.json#/endpoints/7"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/actions/{actionId}",
+      "permission": "有效会话 AND roleId=1 AND admin:select",
+      "targetStep": 15,
+      "exampleRef": "api-examples.json#/endpoints/8"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/admin/actions/{actionId}",
+      "permission": "有效会话 AND roleId=1 AND admin:content:update",
+      "targetStep": 15,
+      "exampleRef": "api-examples.json#/endpoints/9"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/activities",
+      "permission": "有效会话 AND roleId=1 AND admin:select",
+      "targetStep": 15,
+      "exampleRef": "api-examples.json#/endpoints/10"
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/activities",
+      "permission": "有效会话 AND roleId=1 AND admin:content:create",
+      "targetStep": 15,
+      "exampleRef": "api-examples.json#/endpoints/11"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/admin/activities/{eventId}",
+      "permission": "有效会话 AND roleId=1 AND admin:content:delete",
+      "targetStep": 15,
+      "exampleRef": "api-examples.json#/endpoints/12"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/activities/{eventId}",
+      "permission": "有效会话 AND roleId=1 AND admin:select",
+      "targetStep": 15,
+      "exampleRef": "api-examples.json#/endpoints/13"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/admin/activities/{eventId}",
+      "permission": "有效会话 AND roleId=1 AND admin:content:update",
+      "targetStep": 15,
+      "exampleRef": "api-examples.json#/endpoints/14"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/course-categories",
+      "permission": "有效会话 AND roleId=1 AND admin:select",
+      "targetStep": 15,
+      "exampleRef": "api-examples.json#/endpoints/15"
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/course-categories",
+      "permission": "有效会话 AND roleId=1 AND admin:content:create",
+      "targetStep": 15,
+      "exampleRef": "api-examples.json#/endpoints/16"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/admin/course-categories/{categoryId}",
+      "permission": "有效会话 AND roleId=1 AND admin:content:delete",
+      "targetStep": 15,
+      "exampleRef": "api-examples.json#/endpoints/17"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/course-categories/{categoryId}",
+      "permission": "有效会话 AND roleId=1 AND admin:select",
+      "targetStep": 15,
+      "exampleRef": "api-examples.json#/endpoints/18"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/admin/course-categories/{categoryId}",
+      "permission": "有效会话 AND roleId=1 AND admin:content:update",
+      "targetStep": 15,
+      "exampleRef": "api-examples.json#/endpoints/19"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/courses",
+      "permission": "有效会话 AND roleId=1 AND admin:select",
+      "targetStep": 15,
+      "exampleRef": "api-examples.json#/endpoints/20"
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/courses",
+      "permission": "有效会话 AND roleId=1 AND admin:content:create",
+      "targetStep": 15,
+      "exampleRef": "api-examples.json#/endpoints/21"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/admin/courses/{courseId}",
+      "permission": "有效会话 AND roleId=1 AND admin:content:delete",
+      "targetStep": 15,
+      "exampleRef": "api-examples.json#/endpoints/22"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/courses/{courseId}",
+      "permission": "有效会话 AND roleId=1 AND admin:select",
+      "targetStep": 15,
+      "exampleRef": "api-examples.json#/endpoints/23"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/admin/courses/{courseId}",
+      "permission": "有效会话 AND roleId=1 AND admin:content:update",
+      "targetStep": 15,
+      "exampleRef": "api-examples.json#/endpoints/24"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/slogans",
+      "permission": "有效会话 AND roleId=1 AND admin:select",
+      "targetStep": 15,
+      "exampleRef": "api-examples.json#/endpoints/25"
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/slogans",
+      "permission": "有效会话 AND roleId=1 AND admin:content:create",
+      "targetStep": 15,
+      "exampleRef": "api-examples.json#/endpoints/26"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/admin/slogans/{sloganId}",
+      "permission": "有效会话 AND roleId=1 AND admin:content:delete",
+      "targetStep": 15,
+      "exampleRef": "api-examples.json#/endpoints/27"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/slogans/{sloganId}",
+      "permission": "有效会话 AND roleId=1 AND admin:select",
+      "targetStep": 15,
+      "exampleRef": "api-examples.json#/endpoints/28"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/admin/slogans/{sloganId}",
+      "permission": "有效会话 AND roleId=1 AND admin:content:update",
+      "targetStep": 15,
+      "exampleRef": "api-examples.json#/endpoints/29"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/statistics",
+      "permission": "有效会话 AND roleId=1 AND admin:select",
+      "targetStep": 15,
+      "exampleRef": "api-examples.json#/endpoints/30"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/store-provinces",
+      "permission": "有效会话 AND roleId=1 AND admin:select",
+      "targetStep": 15,
+      "exampleRef": "api-examples.json#/endpoints/31"
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/store-provinces",
+      "permission": "有效会话 AND roleId=1 AND admin:content:create",
+      "targetStep": 15,
+      "exampleRef": "api-examples.json#/endpoints/32"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/admin/store-provinces/{provinceId}",
+      "permission": "有效会话 AND roleId=1 AND admin:content:delete",
+      "targetStep": 15,
+      "exampleRef": "api-examples.json#/endpoints/33"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/store-provinces/{provinceId}",
+      "permission": "有效会话 AND roleId=1 AND admin:select",
+      "targetStep": 15,
+      "exampleRef": "api-examples.json#/endpoints/34"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/admin/store-provinces/{provinceId}",
+      "permission": "有效会话 AND roleId=1 AND admin:content:update",
+      "targetStep": 15,
+      "exampleRef": "api-examples.json#/endpoints/35"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/stores",
+      "permission": "有效会话 AND roleId=1 AND admin:select",
+      "targetStep": 15,
+      "exampleRef": "api-examples.json#/endpoints/36"
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/stores",
+      "permission": "有效会话 AND roleId=1 AND admin:content:create",
+      "targetStep": 15,
+      "exampleRef": "api-examples.json#/endpoints/37"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/admin/stores/{storeId}",
+      "permission": "有效会话 AND roleId=1 AND admin:content:delete",
+      "targetStep": 15,
+      "exampleRef": "api-examples.json#/endpoints/38"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/stores/{storeId}",
+      "permission": "有效会话 AND roleId=1 AND admin:select",
+      "targetStep": 15,
+      "exampleRef": "api-examples.json#/endpoints/39"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/admin/stores/{storeId}",
+      "permission": "有效会话 AND roleId=1 AND admin:content:update",
+      "targetStep": 15,
+      "exampleRef": "api-examples.json#/endpoints/40"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/users",
+      "permission": "有效会话 AND roleId=1 AND admin:select",
+      "targetStep": 15,
+      "exampleRef": "api-examples.json#/endpoints/41"
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/users",
+      "permission": "有效会话 AND roleId=1 AND admin:users:create",
+      "targetStep": 15,
+      "exampleRef": "api-examples.json#/endpoints/42"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/admin/users/batch",
+      "permission": "有效会话 AND roleId=1 AND admin:users:update；status 1→0另需admin:users:deactivate",
+      "targetStep": 15,
+      "exampleRef": "api-examples.json#/endpoints/43"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/users/role-counts",
+      "permission": "有效会话 AND roleId=1 AND admin:select",
+      "targetStep": 15,
+      "exampleRef": "api-examples.json#/endpoints/44"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/admin/users/{userId}",
+      "permission": "有效会话 AND roleId=1 AND admin:users:deactivate",
+      "targetStep": 15,
+      "exampleRef": "api-examples.json#/endpoints/45"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/users/{userId}",
+      "permission": "有效会话 AND roleId=1 AND admin:select",
+      "targetStep": 15,
+      "exampleRef": "api-examples.json#/endpoints/46"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/admin/users/{userId}",
+      "permission": "有效会话 AND roleId=1 AND admin:users:update；status 1→0另需admin:users:deactivate",
+      "targetStep": 15,
+      "exampleRef": "api-examples.json#/endpoints/47"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/admin/users/{userId}/store",
+      "permission": "有效会话 AND roleId=1 AND admin:users:assign-store",
+      "targetStep": 15,
+      "exampleRef": "api-examples.json#/endpoints/48"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "permission": "匿名",
+      "targetStep": 6,
+      "exampleRef": "api-examples.json#/endpoints/49"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/logout",
+      "permission": "有效会话（logout专用幂等验证，refresh原子消费）",
+      "targetStep": 6,
+      "exampleRef": "api-examples.json#/endpoints/50"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/refresh",
+      "permission": "有效会话（logout专用幂等验证，refresh原子消费）",
+      "targetStep": 6,
+      "exampleRef": "api-examples.json#/endpoints/51"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/register",
+      "permission": "匿名",
+      "targetStep": 6,
+      "exampleRef": "api-examples.json#/endpoints/52"
+    },
+    {
+      "method": "POST",
+      "path": "/api/forum/posts",
+      "permission": "有效会话 AND profile:post:create（本人）",
+      "targetStep": 12,
+      "exampleRef": "api-examples.json#/endpoints/53"
+    },
+    {
+      "method": "POST",
+      "path": "/api/forum/posts/{postId}/comments",
+      "permission": "有效会话 AND profile:comment:create（本人）",
+      "targetStep": 12,
+      "exampleRef": "api-examples.json#/endpoints/54"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/forum/posts/{postId}/like",
+      "permission": "有效会话 AND profile:like:write（本人）",
+      "targetStep": 12,
+      "exampleRef": "api-examples.json#/endpoints/55"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/forum/posts/{postId}/like",
+      "permission": "有效会话 AND profile:like:write（本人）",
+      "targetStep": 12,
+      "exampleRef": "api-examples.json#/endpoints/56"
+    },
+    {
+      "method": "GET",
+      "path": "/api/health/live",
+      "permission": "匿名公开",
+      "targetStep": 2,
+      "exampleRef": "api-examples.json#/endpoints/57"
+    },
+    {
+      "method": "GET",
+      "path": "/api/health/ready",
+      "permission": "匿名公开",
+      "targetStep": 2,
+      "exampleRef": "api-examples.json#/endpoints/58"
+    },
+    {
+      "method": "GET",
+      "path": "/api/index/action-categories",
+      "permission": "匿名公开",
+      "targetStep": 10,
+      "exampleRef": "api-examples.json#/endpoints/59"
+    },
+    {
+      "method": "GET",
+      "path": "/api/index/actions",
+      "permission": "匿名公开",
+      "targetStep": 10,
+      "exampleRef": "api-examples.json#/endpoints/60"
+    },
+    {
+      "method": "GET",
+      "path": "/api/index/actions/{actionId}",
+      "permission": "匿名公开",
+      "targetStep": 10,
+      "exampleRef": "api-examples.json#/endpoints/61"
+    },
+    {
+      "method": "GET",
+      "path": "/api/index/activities",
+      "permission": "匿名公开",
+      "targetStep": 10,
+      "exampleRef": "api-examples.json#/endpoints/62"
+    },
+    {
+      "method": "GET",
+      "path": "/api/index/activities/{eventId}",
+      "permission": "匿名公开",
+      "targetStep": 10,
+      "exampleRef": "api-examples.json#/endpoints/63"
+    },
+    {
+      "method": "GET",
+      "path": "/api/index/course-categories",
+      "permission": "匿名公开",
+      "targetStep": 10,
+      "exampleRef": "api-examples.json#/endpoints/64"
+    },
+    {
+      "method": "GET",
+      "path": "/api/index/courses",
+      "permission": "匿名公开",
+      "targetStep": 10,
+      "exampleRef": "api-examples.json#/endpoints/65"
+    },
+    {
+      "method": "GET",
+      "path": "/api/index/courses/{courseId}",
+      "permission": "匿名公开",
+      "targetStep": 10,
+      "exampleRef": "api-examples.json#/endpoints/66"
+    },
+    {
+      "method": "GET",
+      "path": "/api/index/forum/posts",
+      "permission": "匿名公开",
+      "targetStep": 10,
+      "exampleRef": "api-examples.json#/endpoints/67"
+    },
+    {
+      "method": "GET",
+      "path": "/api/index/forum/posts/{postId}",
+      "permission": "匿名公开",
+      "targetStep": 10,
+      "exampleRef": "api-examples.json#/endpoints/68"
+    },
+    {
+      "method": "GET",
+      "path": "/api/index/forum/posts/{postId}/comments",
+      "permission": "匿名公开",
+      "targetStep": 10,
+      "exampleRef": "api-examples.json#/endpoints/69"
+    },
+    {
+      "method": "GET",
+      "path": "/api/index/forum/posts/{postId}/likes",
+      "permission": "匿名公开",
+      "targetStep": 10,
+      "exampleRef": "api-examples.json#/endpoints/70"
+    },
+    {
+      "method": "GET",
+      "path": "/api/index/provinces",
+      "permission": "匿名公开",
+      "targetStep": 10,
+      "exampleRef": "api-examples.json#/endpoints/71"
+    },
+    {
+      "method": "GET",
+      "path": "/api/index/slogans",
+      "permission": "匿名公开",
+      "targetStep": 10,
+      "exampleRef": "api-examples.json#/endpoints/72"
+    },
+    {
+      "method": "GET",
+      "path": "/api/index/stores",
+      "permission": "匿名公开",
+      "targetStep": 10,
+      "exampleRef": "api-examples.json#/endpoints/73"
+    },
+    {
+      "method": "GET",
+      "path": "/api/index/stores/{storeId}",
+      "permission": "匿名公开",
+      "targetStep": 10,
+      "exampleRef": "api-examples.json#/endpoints/74"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/manager/members/{userId}/membership",
+      "permission": "有效会话 AND roleId=2 AND manager:membership:update AND 当前本店归属",
+      "targetStep": 13,
+      "exampleRef": "api-examples.json#/endpoints/75"
+    },
+    {
+      "method": "GET",
+      "path": "/api/manager/store",
+      "permission": "有效会话 AND roleId=2 AND manager:select AND 当前本店归属",
+      "targetStep": 13,
+      "exampleRef": "api-examples.json#/endpoints/76"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/manager/store",
+      "permission": "有效会话 AND roleId=2 AND manager:store:update AND 当前本店归属",
+      "targetStep": 13,
+      "exampleRef": "api-examples.json#/endpoints/77"
+    },
+    {
+      "method": "GET",
+      "path": "/api/manager/store-course-schedules",
+      "permission": "有效会话 AND roleId=2 AND manager:select AND 当前本店归属",
+      "targetStep": 14,
+      "exampleRef": "api-examples.json#/endpoints/78"
+    },
+    {
+      "method": "POST",
+      "path": "/api/manager/store-course-schedules",
+      "permission": "有效会话 AND roleId=2 AND manager:schedule:create AND 当前本店归属",
+      "targetStep": 14,
+      "exampleRef": "api-examples.json#/endpoints/79"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/manager/store-course-schedules/{scheduleId}",
+      "permission": "有效会话 AND roleId=2 AND manager:schedule:delete AND 当前本店归属",
+      "targetStep": 14,
+      "exampleRef": "api-examples.json#/endpoints/80"
+    },
+    {
+      "method": "GET",
+      "path": "/api/manager/store-course-schedules/{scheduleId}",
+      "permission": "有效会话 AND roleId=2 AND manager:select AND 当前本店归属",
+      "targetStep": 14,
+      "exampleRef": "api-examples.json#/endpoints/81"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/manager/store-course-schedules/{scheduleId}",
+      "permission": "有效会话 AND roleId=2 AND manager:schedule:update AND 当前本店归属",
+      "targetStep": 14,
+      "exampleRef": "api-examples.json#/endpoints/82"
+    },
+    {
+      "method": "GET",
+      "path": "/api/manager/store/user-counts",
+      "permission": "有效会话 AND roleId=2 AND manager:select AND 当前本店归属",
+      "targetStep": 13,
+      "exampleRef": "api-examples.json#/endpoints/83"
+    },
+    {
+      "method": "GET",
+      "path": "/api/manager/store/users",
+      "permission": "有效会话 AND roleId=2 AND manager:select AND 当前本店归属",
+      "targetStep": 13,
+      "exampleRef": "api-examples.json#/endpoints/84"
+    },
+    {
+      "method": "GET",
+      "path": "/api/me",
+      "permission": "有效会话（本人安全bootstrap）",
+      "targetStep": 8,
+      "exampleRef": "api-examples.json#/endpoints/85"
+    },
+    {
+      "method": "GET",
+      "path": "/api/me/action-favorites",
+      "permission": "有效会话 AND (profile:all OR (roleId=2 AND manager:select) OR (roleId IN [3,4] AND member:select))（本人）",
+      "targetStep": 11,
+      "exampleRef": "api-examples.json#/endpoints/86"
+    },
+    {
+      "method": "GET",
+      "path": "/api/me/action-favorites/status",
+      "permission": "有效会话 AND (profile:all OR (roleId=2 AND manager:select) OR (roleId IN [3,4] AND member:select))（本人）",
+      "targetStep": 11,
+      "exampleRef": "api-examples.json#/endpoints/87"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/me/action-favorites/{actionId}",
+      "permission": "有效会话 AND profile:favorite:write（本人）",
+      "targetStep": 11,
+      "exampleRef": "api-examples.json#/endpoints/88"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/me/action-favorites/{actionId}",
+      "permission": "有效会话 AND profile:favorite:write（本人）",
+      "targetStep": 11,
+      "exampleRef": "api-examples.json#/endpoints/89"
+    },
+    {
+      "method": "GET",
+      "path": "/api/me/course-favorites",
+      "permission": "有效会话 AND (profile:all OR (roleId=2 AND manager:select) OR (roleId IN [3,4] AND member:select))（本人）",
+      "targetStep": 11,
+      "exampleRef": "api-examples.json#/endpoints/90"
+    },
+    {
+      "method": "GET",
+      "path": "/api/me/course-favorites/status",
+      "permission": "有效会话 AND (profile:all OR (roleId=2 AND manager:select) OR (roleId IN [3,4] AND member:select))（本人）",
+      "targetStep": 11,
+      "exampleRef": "api-examples.json#/endpoints/91"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/me/course-favorites/{courseId}",
+      "permission": "有效会话 AND profile:favorite:write（本人）",
+      "targetStep": 11,
+      "exampleRef": "api-examples.json#/endpoints/92"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/me/course-favorites/{courseId}",
+      "permission": "有效会话 AND profile:favorite:write（本人）",
+      "targetStep": 11,
+      "exampleRef": "api-examples.json#/endpoints/93"
+    },
+    {
+      "method": "GET",
+      "path": "/api/me/forum/comments",
+      "permission": "有效会话 AND profile:all（本人）",
+      "targetStep": 12,
+      "exampleRef": "api-examples.json#/endpoints/94"
+    },
+    {
+      "method": "GET",
+      "path": "/api/me/forum/like-status",
+      "permission": "有效会话 AND (profile:all OR (roleId=2 AND manager:select) OR (roleId IN [3,4] AND member:select))（本人）",
+      "targetStep": 12,
+      "exampleRef": "api-examples.json#/endpoints/95"
+    },
+    {
+      "method": "GET",
+      "path": "/api/me/forum/likes",
+      "permission": "有效会话 AND (profile:all OR (roleId=2 AND manager:select) OR (roleId IN [3,4] AND member:select))（本人）",
+      "targetStep": 12,
+      "exampleRef": "api-examples.json#/endpoints/96"
+    },
+    {
+      "method": "GET",
+      "path": "/api/me/forum/posts",
+      "permission": "有效会话 AND profile:all（本人）",
+      "targetStep": 12,
+      "exampleRef": "api-examples.json#/endpoints/97"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/me/password",
+      "permission": "有效会话 AND (profile:update OR (roleId=2 AND manager:self:update) OR (roleId IN [3,4] AND member:self:update))（本人）",
+      "targetStep": 8,
+      "exampleRef": "api-examples.json#/endpoints/98"
+    },
+    {
+      "method": "GET",
+      "path": "/api/me/profile",
+      "permission": "有效会话 AND (profile:all OR (roleId=1 AND admin:select))（仅本人完整档案）",
+      "targetStep": 8,
+      "exampleRef": "api-examples.json#/endpoints/99"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/me/profile",
+      "permission": "有效会话 AND profile:update；phone-only允许U精确权限并集",
+      "targetStep": 8,
+      "exampleRef": "api-examples.json#/endpoints/100"
+    },
+    {
+      "method": "GET",
+      "path": "/api/me/store",
+      "permission": "有效会话 AND (profile:all OR (roleId=2 AND manager:select) OR (roleId IN [3,4] AND member:select))（本人）",
+      "targetStep": 8,
+      "exampleRef": "api-examples.json#/endpoints/101"
+    },
+    {
+      "method": "GET",
+      "path": "/api/me/store-course-schedules",
+      "permission": "有效会话 AND roleId IN [3,4] AND member:select（本人当前店）",
+      "targetStep": 14,
+      "exampleRef": "api-examples.json#/endpoints/102"
+    },
+    {
+      "method": "GET",
+      "path": "/api/me/store-relations",
+      "permission": "有效会话 AND profile:all（本人）",
+      "targetStep": 8,
+      "exampleRef": "api-examples.json#/endpoints/103"
+    },
+    {
+      "method": "POST",
+      "path": "/api/uploads/images",
+      "permission": "有效会话 AND profile:upload（本人）",
+      "targetStep": 9,
+      "exampleRef": "api-examples.json#/endpoints/104"
+    },
+    {
+      "method": "GET",
+      "path": "/avatar/{imageId}",
+      "permission": "匿名公开",
+      "targetStep": 9,
+      "exampleRef": "api-examples.json#/endpoints/105"
+    },
+    {
+      "method": "HEAD",
+      "path": "/avatar/{imageId}",
+      "permission": "匿名公开",
+      "targetStep": 9,
+      "exampleRef": "api-examples.json#/endpoints/106"
+    },
+    {
+      "method": "GET",
+      "path": "/uploads/avatar/{imageId}",
+      "permission": "匿名公开",
+      "targetStep": 9,
+      "exampleRef": "api-examples.json#/endpoints/107"
+    },
+    {
+      "method": "HEAD",
+      "path": "/uploads/avatar/{imageId}",
+      "permission": "匿名公开",
+      "targetStep": 9,
+      "exampleRef": "api-examples.json#/endpoints/108"
+    }
+  ]
+}

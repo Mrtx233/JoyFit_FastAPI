@@ -1,0 +1,1614 @@
+{
+  "contractVersion": "2026-11-27-step01",
+  "legacyCommit": "8706dd000d746414b1ecb05ebcc77cb9d6e3acce",
+  "sourceOfTruth": "docs/API_CONTRACT.md",
+  "entryCount": 106,
+  "entries": [
+    {
+      "controller": "AdminController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+      "sourceLine": 67,
+      "javaMethod": "getRoleCounts",
+      "oldMethod": "GET",
+      "oldPath": "/api/admin/users/role-counts",
+      "oldPermission": "admin:select",
+      "newMethodsAndPaths": [
+        "GET /api/admin/users/role-counts"
+      ],
+      "targetStep": 15,
+      "changeReason": "固定四角色计数；支持status字符串及当前门店筛选",
+      "newPermission": "有效会话 AND roleId=1 AND admin:select"
+    },
+    {
+      "controller": "AdminController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+      "sourceLine": 76,
+      "javaMethod": "getUsersByRole",
+      "oldMethod": "GET",
+      "oldPath": "/api/admin/users/role/{roleId}",
+      "oldPermission": "admin:select",
+      "newMethodsAndPaths": [
+        "GET /api/admin/users"
+      ],
+      "targetStep": 15,
+      "changeReason": "旧role path合并roleId query，安全分页Schema",
+      "newPermission": "有效会话 AND roleId=1 AND admin:select"
+    },
+    {
+      "controller": "AdminController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+      "sourceLine": 119,
+      "javaMethod": "getUsersByStore",
+      "oldMethod": "GET",
+      "oldPath": "/api/admin/users/store/{storeId}",
+      "oldPermission": "admin:select",
+      "newMethodsAndPaths": [
+        "GET /api/admin/users"
+      ],
+      "targetStep": 15,
+      "changeReason": "旧store path合并storeId query，只取当前关联MAX(id)；当前先取MAX(id)，最新null为明确未绑定，不回退旧店",
+      "newPermission": "有效会话 AND roleId=1 AND admin:select"
+    },
+    {
+      "controller": "AdminController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+      "sourceLine": 163,
+      "javaMethod": "createUserWithProfile",
+      "oldMethod": "POST",
+      "oldPath": "/api/admin/users/with-profile",
+      "oldPermission": "admin:users:create",
+      "newMethodsAndPaths": [
+        "POST /api/admin/users"
+      ],
+      "targetStep": 15,
+      "changeReason": "嵌套user/profile白名单，初始密码显式输入；账号档案同事务，绑定门店另授权",
+      "newPermission": "有效会话 AND roleId=1 AND admin:users:create"
+    },
+    {
+      "controller": "AdminController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+      "sourceLine": 213,
+      "javaMethod": "batchSyncUsersWithProfile",
+      "oldMethod": "PUT",
+      "oldPath": "/api/admin/users/with-profile",
+      "oldPermission": "admin:users:update",
+      "newMethodsAndPaths": [
+        "PATCH /api/admin/users/batch"
+      ],
+      "targetStep": 15,
+      "changeReason": "旧PUT改PATCH，1—500项去重整批原子；1到0另需deactivate，禁止密码；跨ADMIN角色边界同事务追加storeId=null最新未绑定标记，降权不复活旧店，另授权重新绑定",
+      "newPermission": "有效会话 AND roleId=1 AND admin:users:update；status 1→0另需admin:users:deactivate"
+    },
+    {
+      "controller": "AdminController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+      "sourceLine": 288,
+      "javaMethod": "deleteUserWithProfile",
+      "oldMethod": "DELETE",
+      "oldPath": "/api/admin/users/with-profile/{id}",
+      "oldPermission": "admin:users:deactivate",
+      "newMethodsAndPaths": [
+        "DELETE /api/admin/users/{userId}"
+      ],
+      "targetStep": 15,
+      "changeReason": "停用不删历史，禁止当前管理员自身及最后启用管理员，未来教练排期保护",
+      "newPermission": "有效会话 AND roleId=1 AND admin:users:deactivate"
+    },
+    {
+      "controller": "AdminController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+      "sourceLine": 304,
+      "javaMethod": "listSlogans",
+      "oldMethod": "GET",
+      "oldPath": "/api/admin/slogans",
+      "oldPermission": "admin:select",
+      "newMethodsAndPaths": [
+        "GET /api/admin/slogans"
+      ],
+      "targetStep": 15,
+      "changeReason": "保留主数据真实分页，固定排序/筛选和安全读取Schema",
+      "newPermission": "有效会话 AND roleId=1 AND admin:select"
+    },
+    {
+      "controller": "AdminController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+      "sourceLine": 315,
+      "javaMethod": "countSlogans",
+      "oldMethod": "GET",
+      "oldPath": "/api/admin/slogans/count",
+      "oldPermission": "admin:select",
+      "newMethodsAndPaths": [
+        "GET /api/admin/statistics"
+      ],
+      "targetStep": 15,
+      "changeReason": "旧8个count合并聚合statistics.resourceCounts.slogans；不保留无消费者重复接口",
+      "newPermission": "有效会话 AND roleId=1 AND admin:select"
+    },
+    {
+      "controller": "AdminController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+      "sourceLine": 321,
+      "javaMethod": "createSlogan",
+      "oldMethod": "POST",
+      "oldPath": "/api/admin/slogans",
+      "oldPermission": "admin:content:create",
+      "newMethodsAndPaths": [
+        "POST /api/admin/slogans"
+      ],
+      "targetStep": 15,
+      "changeReason": "显式Create白名单、长度/枚举/引用验证，service事务",
+      "newPermission": "有效会话 AND roleId=1 AND admin:content:create"
+    },
+    {
+      "controller": "AdminController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+      "sourceLine": 331,
+      "javaMethod": "updateSlogan",
+      "oldMethod": "PUT",
+      "oldPath": "/api/admin/slogans/{id}",
+      "oldPermission": "admin:content:update",
+      "newMethodsAndPaths": [
+        "PATCH /api/admin/slogans/{sloganId}"
+      ],
+      "targetStep": 15,
+      "changeReason": "旧PUT改部分PATCH，缺失/null区别，禁止ID/审计/派生字段；service事务与真实引用校验",
+      "newPermission": "有效会话 AND roleId=1 AND admin:content:update"
+    },
+    {
+      "controller": "AdminController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+      "sourceLine": 346,
+      "javaMethod": "deleteSlogan",
+      "oldMethod": "DELETE",
+      "oldPath": "/api/admin/slogans/{id}",
+      "oldPermission": "admin:content:delete",
+      "newMethodsAndPaths": [
+        "DELETE /api/admin/slogans/{sloganId}"
+      ],
+      "targetStep": 15,
+      "changeReason": "真实引用保护409，不级联清空收藏/人员/排期历史",
+      "newPermission": "有效会话 AND roleId=1 AND admin:content:delete"
+    },
+    {
+      "controller": "AdminController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+      "sourceLine": 359,
+      "javaMethod": "listActivities",
+      "oldMethod": "GET",
+      "oldPath": "/api/admin/activities",
+      "oldPermission": "admin:select",
+      "newMethodsAndPaths": [
+        "GET /api/admin/activities"
+      ],
+      "targetStep": 15,
+      "changeReason": "保留主数据真实分页，固定排序/筛选和安全读取Schema",
+      "newPermission": "有效会话 AND roleId=1 AND admin:select"
+    },
+    {
+      "controller": "AdminController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+      "sourceLine": 370,
+      "javaMethod": "countActivities",
+      "oldMethod": "GET",
+      "oldPath": "/api/admin/activities/count",
+      "oldPermission": "admin:select",
+      "newMethodsAndPaths": [
+        "GET /api/admin/statistics"
+      ],
+      "targetStep": 15,
+      "changeReason": "旧8个count合并聚合statistics.resourceCounts.activities；不保留无消费者重复接口",
+      "newPermission": "有效会话 AND roleId=1 AND admin:select"
+    },
+    {
+      "controller": "AdminController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+      "sourceLine": 376,
+      "javaMethod": "createActivity",
+      "oldMethod": "POST",
+      "oldPath": "/api/admin/activities",
+      "oldPermission": "admin:content:create",
+      "newMethodsAndPaths": [
+        "POST /api/admin/activities"
+      ],
+      "targetStep": 15,
+      "changeReason": "显式Create白名单、长度/枚举/引用验证，service事务",
+      "newPermission": "有效会话 AND roleId=1 AND admin:content:create"
+    },
+    {
+      "controller": "AdminController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+      "sourceLine": 392,
+      "javaMethod": "updateActivity",
+      "oldMethod": "PUT",
+      "oldPath": "/api/admin/activities/{id}",
+      "oldPermission": "admin:content:update",
+      "newMethodsAndPaths": [
+        "PATCH /api/admin/activities/{eventId}"
+      ],
+      "targetStep": 15,
+      "changeReason": "旧PUT改部分PATCH，缺失/null区别，禁止ID/审计/派生字段；service事务与真实引用校验",
+      "newPermission": "有效会话 AND roleId=1 AND admin:content:update"
+    },
+    {
+      "controller": "AdminController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+      "sourceLine": 410,
+      "javaMethod": "deleteActivity",
+      "oldMethod": "DELETE",
+      "oldPath": "/api/admin/activities/{id}",
+      "oldPermission": "admin:content:delete",
+      "newMethodsAndPaths": [
+        "DELETE /api/admin/activities/{eventId}"
+      ],
+      "targetStep": 15,
+      "changeReason": "真实引用保护409，不级联清空收藏/人员/排期历史",
+      "newPermission": "有效会话 AND roleId=1 AND admin:content:delete"
+    },
+    {
+      "controller": "AdminController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+      "sourceLine": 423,
+      "javaMethod": "listStoreProvinces",
+      "oldMethod": "GET",
+      "oldPath": "/api/admin/store-provinces",
+      "oldPermission": "admin:select",
+      "newMethodsAndPaths": [
+        "GET /api/admin/store-provinces"
+      ],
+      "targetStep": 15,
+      "changeReason": "保留主数据真实分页，固定排序/筛选和安全读取Schema",
+      "newPermission": "有效会话 AND roleId=1 AND admin:select"
+    },
+    {
+      "controller": "AdminController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+      "sourceLine": 434,
+      "javaMethod": "countStoreProvinces",
+      "oldMethod": "GET",
+      "oldPath": "/api/admin/store-provinces/count",
+      "oldPermission": "admin:select",
+      "newMethodsAndPaths": [
+        "GET /api/admin/statistics"
+      ],
+      "targetStep": 15,
+      "changeReason": "旧8个count合并聚合statistics.resourceCounts.storeProvinces；不保留无消费者重复接口",
+      "newPermission": "有效会话 AND roleId=1 AND admin:select"
+    },
+    {
+      "controller": "AdminController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+      "sourceLine": 440,
+      "javaMethod": "createStoreProvince",
+      "oldMethod": "POST",
+      "oldPath": "/api/admin/store-provinces",
+      "oldPermission": "admin:content:create",
+      "newMethodsAndPaths": [
+        "POST /api/admin/store-provinces"
+      ],
+      "targetStep": 15,
+      "changeReason": "显式Create白名单、长度/枚举/引用验证，service事务",
+      "newPermission": "有效会话 AND roleId=1 AND admin:content:create"
+    },
+    {
+      "controller": "AdminController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+      "sourceLine": 450,
+      "javaMethod": "updateStoreProvince",
+      "oldMethod": "PUT",
+      "oldPath": "/api/admin/store-provinces/{id}",
+      "oldPermission": "admin:content:update",
+      "newMethodsAndPaths": [
+        "PATCH /api/admin/store-provinces/{provinceId}"
+      ],
+      "targetStep": 15,
+      "changeReason": "旧PUT改部分PATCH，缺失/null区别，禁止ID/审计/派生字段；service事务与真实引用校验",
+      "newPermission": "有效会话 AND roleId=1 AND admin:content:update"
+    },
+    {
+      "controller": "AdminController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+      "sourceLine": 465,
+      "javaMethod": "deleteStoreProvince",
+      "oldMethod": "DELETE",
+      "oldPath": "/api/admin/store-provinces/{id}",
+      "oldPermission": "admin:content:delete",
+      "newMethodsAndPaths": [
+        "DELETE /api/admin/store-provinces/{provinceId}"
+      ],
+      "targetStep": 15,
+      "changeReason": "真实引用保护409，不级联清空收藏/人员/排期历史",
+      "newPermission": "有效会话 AND roleId=1 AND admin:content:delete"
+    },
+    {
+      "controller": "AdminController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+      "sourceLine": 478,
+      "javaMethod": "listStores",
+      "oldMethod": "GET",
+      "oldPath": "/api/admin/stores",
+      "oldPermission": "admin:select",
+      "newMethodsAndPaths": [
+        "GET /api/admin/stores"
+      ],
+      "targetStep": 15,
+      "changeReason": "保留主数据真实分页，固定排序/筛选和安全读取Schema",
+      "newPermission": "有效会话 AND roleId=1 AND admin:select"
+    },
+    {
+      "controller": "AdminController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+      "sourceLine": 489,
+      "javaMethod": "countStores",
+      "oldMethod": "GET",
+      "oldPath": "/api/admin/stores/count",
+      "oldPermission": "admin:select",
+      "newMethodsAndPaths": [
+        "GET /api/admin/statistics"
+      ],
+      "targetStep": 15,
+      "changeReason": "旧8个count合并聚合statistics.resourceCounts.stores；不保留无消费者重复接口",
+      "newPermission": "有效会话 AND roleId=1 AND admin:select"
+    },
+    {
+      "controller": "AdminController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+      "sourceLine": 495,
+      "javaMethod": "createStore",
+      "oldMethod": "POST",
+      "oldPath": "/api/admin/stores",
+      "oldPermission": "admin:content:create",
+      "newMethodsAndPaths": [
+        "POST /api/admin/stores"
+      ],
+      "targetStep": 15,
+      "changeReason": "显式Create白名单、长度/枚举/引用验证，service事务",
+      "newPermission": "有效会话 AND roleId=1 AND admin:content:create"
+    },
+    {
+      "controller": "AdminController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+      "sourceLine": 505,
+      "javaMethod": "updateStore",
+      "oldMethod": "PUT",
+      "oldPath": "/api/admin/stores/{id}",
+      "oldPermission": "admin:content:update",
+      "newMethodsAndPaths": [
+        "PATCH /api/admin/stores/{storeId}"
+      ],
+      "targetStep": 15,
+      "changeReason": "旧PUT改部分PATCH，缺失/null区别，禁止ID/审计/派生字段；service事务与真实引用校验",
+      "newPermission": "有效会话 AND roleId=1 AND admin:content:update"
+    },
+    {
+      "controller": "AdminController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+      "sourceLine": 520,
+      "javaMethod": "deleteStore",
+      "oldMethod": "DELETE",
+      "oldPath": "/api/admin/stores/{id}",
+      "oldPermission": "admin:content:delete",
+      "newMethodsAndPaths": [
+        "DELETE /api/admin/stores/{storeId}"
+      ],
+      "targetStep": 15,
+      "changeReason": "真实引用保护409，不级联清空收藏/人员/排期历史",
+      "newPermission": "有效会话 AND roleId=1 AND admin:content:delete"
+    },
+    {
+      "controller": "AdminController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+      "sourceLine": 533,
+      "javaMethod": "listActionCategories",
+      "oldMethod": "GET",
+      "oldPath": "/api/admin/action-categories",
+      "oldPermission": "admin:select",
+      "newMethodsAndPaths": [
+        "GET /api/admin/action-categories"
+      ],
+      "targetStep": 15,
+      "changeReason": "保留主数据真实分页，固定排序/筛选和安全读取Schema",
+      "newPermission": "有效会话 AND roleId=1 AND admin:select"
+    },
+    {
+      "controller": "AdminController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+      "sourceLine": 544,
+      "javaMethod": "countActionCategories",
+      "oldMethod": "GET",
+      "oldPath": "/api/admin/action-categories/count",
+      "oldPermission": "admin:select",
+      "newMethodsAndPaths": [
+        "GET /api/admin/statistics"
+      ],
+      "targetStep": 15,
+      "changeReason": "旧8个count合并聚合statistics.resourceCounts.actionCategories；不保留无消费者重复接口",
+      "newPermission": "有效会话 AND roleId=1 AND admin:select"
+    },
+    {
+      "controller": "AdminController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+      "sourceLine": 550,
+      "javaMethod": "createActionCategory",
+      "oldMethod": "POST",
+      "oldPath": "/api/admin/action-categories",
+      "oldPermission": "admin:content:create",
+      "newMethodsAndPaths": [
+        "POST /api/admin/action-categories"
+      ],
+      "targetStep": 15,
+      "changeReason": "显式Create白名单、长度/枚举/引用验证，service事务",
+      "newPermission": "有效会话 AND roleId=1 AND admin:content:create"
+    },
+    {
+      "controller": "AdminController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+      "sourceLine": 560,
+      "javaMethod": "updateActionCategory",
+      "oldMethod": "PUT",
+      "oldPath": "/api/admin/action-categories/{id}",
+      "oldPermission": "admin:content:update",
+      "newMethodsAndPaths": [
+        "PATCH /api/admin/action-categories/{categoryId}"
+      ],
+      "targetStep": 15,
+      "changeReason": "旧PUT改部分PATCH，缺失/null区别，禁止ID/审计/派生字段；service事务与真实引用校验",
+      "newPermission": "有效会话 AND roleId=1 AND admin:content:update"
+    },
+    {
+      "controller": "AdminController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+      "sourceLine": 575,
+      "javaMethod": "deleteActionCategory",
+      "oldMethod": "DELETE",
+      "oldPath": "/api/admin/action-categories/{id}",
+      "oldPermission": "admin:content:delete",
+      "newMethodsAndPaths": [
+        "DELETE /api/admin/action-categories/{categoryId}"
+      ],
+      "targetStep": 15,
+      "changeReason": "真实引用保护409，不级联清空收藏/人员/排期历史",
+      "newPermission": "有效会话 AND roleId=1 AND admin:content:delete"
+    },
+    {
+      "controller": "AdminController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+      "sourceLine": 588,
+      "javaMethod": "listActions",
+      "oldMethod": "GET",
+      "oldPath": "/api/admin/actions",
+      "oldPermission": "admin:select",
+      "newMethodsAndPaths": [
+        "GET /api/admin/actions"
+      ],
+      "targetStep": 15,
+      "changeReason": "保留主数据真实分页，固定排序/筛选和安全读取Schema",
+      "newPermission": "有效会话 AND roleId=1 AND admin:select"
+    },
+    {
+      "controller": "AdminController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+      "sourceLine": 599,
+      "javaMethod": "countActions",
+      "oldMethod": "GET",
+      "oldPath": "/api/admin/actions/count",
+      "oldPermission": "admin:select",
+      "newMethodsAndPaths": [
+        "GET /api/admin/statistics"
+      ],
+      "targetStep": 15,
+      "changeReason": "旧8个count合并聚合statistics.resourceCounts.actions；不保留无消费者重复接口",
+      "newPermission": "有效会话 AND roleId=1 AND admin:select"
+    },
+    {
+      "controller": "AdminController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+      "sourceLine": 605,
+      "javaMethod": "createAction",
+      "oldMethod": "POST",
+      "oldPath": "/api/admin/actions",
+      "oldPermission": "admin:content:create",
+      "newMethodsAndPaths": [
+        "POST /api/admin/actions"
+      ],
+      "targetStep": 15,
+      "changeReason": "显式Create白名单、长度/枚举/引用验证，service事务",
+      "newPermission": "有效会话 AND roleId=1 AND admin:content:create"
+    },
+    {
+      "controller": "AdminController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+      "sourceLine": 615,
+      "javaMethod": "updateAction",
+      "oldMethod": "PUT",
+      "oldPath": "/api/admin/actions/{id}",
+      "oldPermission": "admin:content:update",
+      "newMethodsAndPaths": [
+        "PATCH /api/admin/actions/{actionId}"
+      ],
+      "targetStep": 15,
+      "changeReason": "旧PUT改部分PATCH，缺失/null区别，禁止ID/审计/派生字段；service事务与真实引用校验",
+      "newPermission": "有效会话 AND roleId=1 AND admin:content:update"
+    },
+    {
+      "controller": "AdminController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+      "sourceLine": 630,
+      "javaMethod": "deleteAction",
+      "oldMethod": "DELETE",
+      "oldPath": "/api/admin/actions/{id}",
+      "oldPermission": "admin:content:delete",
+      "newMethodsAndPaths": [
+        "DELETE /api/admin/actions/{actionId}"
+      ],
+      "targetStep": 15,
+      "changeReason": "真实引用保护409，不级联清空收藏/人员/排期历史",
+      "newPermission": "有效会话 AND roleId=1 AND admin:content:delete"
+    },
+    {
+      "controller": "AdminController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+      "sourceLine": 643,
+      "javaMethod": "listCourseCategories",
+      "oldMethod": "GET",
+      "oldPath": "/api/admin/course-categories",
+      "oldPermission": "admin:select",
+      "newMethodsAndPaths": [
+        "GET /api/admin/course-categories"
+      ],
+      "targetStep": 15,
+      "changeReason": "保留主数据真实分页，固定排序/筛选和安全读取Schema",
+      "newPermission": "有效会话 AND roleId=1 AND admin:select"
+    },
+    {
+      "controller": "AdminController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+      "sourceLine": 654,
+      "javaMethod": "countCourseCategories",
+      "oldMethod": "GET",
+      "oldPath": "/api/admin/course-categories/count",
+      "oldPermission": "admin:select",
+      "newMethodsAndPaths": [
+        "GET /api/admin/statistics"
+      ],
+      "targetStep": 15,
+      "changeReason": "旧8个count合并聚合statistics.resourceCounts.courseCategories；不保留无消费者重复接口",
+      "newPermission": "有效会话 AND roleId=1 AND admin:select"
+    },
+    {
+      "controller": "AdminController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+      "sourceLine": 660,
+      "javaMethod": "createCourseCategory",
+      "oldMethod": "POST",
+      "oldPath": "/api/admin/course-categories",
+      "oldPermission": "admin:content:create",
+      "newMethodsAndPaths": [
+        "POST /api/admin/course-categories"
+      ],
+      "targetStep": 15,
+      "changeReason": "显式Create白名单、长度/枚举/引用验证，service事务",
+      "newPermission": "有效会话 AND roleId=1 AND admin:content:create"
+    },
+    {
+      "controller": "AdminController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+      "sourceLine": 670,
+      "javaMethod": "updateCourseCategory",
+      "oldMethod": "PUT",
+      "oldPath": "/api/admin/course-categories/{id}",
+      "oldPermission": "admin:content:update",
+      "newMethodsAndPaths": [
+        "PATCH /api/admin/course-categories/{categoryId}"
+      ],
+      "targetStep": 15,
+      "changeReason": "旧PUT改部分PATCH，缺失/null区别，禁止ID/审计/派生字段；service事务与真实引用校验；课程时长或停用影响未来正常排期时同事务校验/保护409",
+      "newPermission": "有效会话 AND roleId=1 AND admin:content:update"
+    },
+    {
+      "controller": "AdminController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+      "sourceLine": 685,
+      "javaMethod": "deleteCourseCategory",
+      "oldMethod": "DELETE",
+      "oldPath": "/api/admin/course-categories/{id}",
+      "oldPermission": "admin:content:delete",
+      "newMethodsAndPaths": [
+        "DELETE /api/admin/course-categories/{categoryId}"
+      ],
+      "targetStep": 15,
+      "changeReason": "真实引用保护409，不级联清空收藏/人员/排期历史",
+      "newPermission": "有效会话 AND roleId=1 AND admin:content:delete"
+    },
+    {
+      "controller": "AdminController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+      "sourceLine": 698,
+      "javaMethod": "listCourses",
+      "oldMethod": "GET",
+      "oldPath": "/api/admin/courses",
+      "oldPermission": "admin:select",
+      "newMethodsAndPaths": [
+        "GET /api/admin/courses"
+      ],
+      "targetStep": 15,
+      "changeReason": "保留主数据真实分页，固定排序/筛选和安全读取Schema",
+      "newPermission": "有效会话 AND roleId=1 AND admin:select"
+    },
+    {
+      "controller": "AdminController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+      "sourceLine": 709,
+      "javaMethod": "countCourses",
+      "oldMethod": "GET",
+      "oldPath": "/api/admin/courses/count",
+      "oldPermission": "admin:select",
+      "newMethodsAndPaths": [
+        "GET /api/admin/statistics"
+      ],
+      "targetStep": 15,
+      "changeReason": "旧8个count合并聚合statistics.resourceCounts.courses；不保留无消费者重复接口",
+      "newPermission": "有效会话 AND roleId=1 AND admin:select"
+    },
+    {
+      "controller": "AdminController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+      "sourceLine": 715,
+      "javaMethod": "createCourse",
+      "oldMethod": "POST",
+      "oldPath": "/api/admin/courses",
+      "oldPermission": "admin:content:create",
+      "newMethodsAndPaths": [
+        "POST /api/admin/courses"
+      ],
+      "targetStep": 15,
+      "changeReason": "显式Create白名单、长度/枚举/引用验证，service事务",
+      "newPermission": "有效会话 AND roleId=1 AND admin:content:create"
+    },
+    {
+      "controller": "AdminController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+      "sourceLine": 725,
+      "javaMethod": "updateCourse",
+      "oldMethod": "PUT",
+      "oldPath": "/api/admin/courses/{id}",
+      "oldPermission": "admin:content:update",
+      "newMethodsAndPaths": [
+        "PATCH /api/admin/courses/{courseId}"
+      ],
+      "targetStep": 15,
+      "changeReason": "旧PUT改部分PATCH，缺失/null区别，禁止ID/审计/派生字段；service事务与真实引用校验；课程时长或停用影响未来正常排期时同事务校验/保护409",
+      "newPermission": "有效会话 AND roleId=1 AND admin:content:update"
+    },
+    {
+      "controller": "AdminController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+      "sourceLine": 740,
+      "javaMethod": "deleteCourse",
+      "oldMethod": "DELETE",
+      "oldPath": "/api/admin/courses/{id}",
+      "oldPermission": "admin:content:delete",
+      "newMethodsAndPaths": [
+        "DELETE /api/admin/courses/{courseId}"
+      ],
+      "targetStep": 15,
+      "changeReason": "真实引用保护409，不级联清空收藏/人员/排期历史",
+      "newPermission": "有效会话 AND roleId=1 AND admin:content:delete"
+    },
+    {
+      "controller": "AdminController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AdminController.java",
+      "sourceLine": 755,
+      "javaMethod": "assignStore",
+      "oldMethod": "PUT",
+      "oldPath": "/api/admin/users/{id}/store/{storeId}",
+      "oldPermission": "admin:users:assign-store",
+      "newMethodsAndPaths": [
+        "PUT /api/admin/users/{userId}/store"
+      ],
+      "targetStep": 15,
+      "changeReason": "storeId移body，追加保留历史、同店幂等；ADMIN禁绑定；有未来排期教练先调整",
+      "newPermission": "有效会话 AND roleId=1 AND admin:users:assign-store"
+    },
+    {
+      "controller": "AuthController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AuthController.java",
+      "sourceLine": 24,
+      "javaMethod": "register",
+      "oldMethod": "POST",
+      "oldPath": "/api/auth/register",
+      "oldPermission": "匿名/认证控制器内部校验",
+      "newMethodsAndPaths": [
+        "POST /api/auth/register"
+      ],
+      "targetStep": 6,
+      "changeReason": "固定USER注册、安全Schema及唯一验证，不自动登录",
+      "newPermission": "匿名"
+    },
+    {
+      "controller": "AuthController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AuthController.java",
+      "sourceLine": 29,
+      "javaMethod": "login",
+      "oldMethod": "POST",
+      "oldPath": "/api/auth/login",
+      "oldPermission": "匿名/认证控制器内部校验",
+      "newMethodsAndPaths": [
+        "POST /api/auth/login"
+      ],
+      "targetStep": 6,
+      "changeReason": "返回统一安全会话、roleId、权限与到期时间；不泄露散列",
+      "newPermission": "匿名"
+    },
+    {
+      "controller": "AuthController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AuthController.java",
+      "sourceLine": 35,
+      "javaMethod": "refreshToken",
+      "oldMethod": "POST",
+      "oldPath": "/api/auth/refresh",
+      "oldPermission": "匿名/认证控制器内部校验",
+      "newMethodsAndPaths": [
+        "POST /api/auth/refresh"
+      ],
+      "targetStep": 6,
+      "changeReason": "有效当前Token换新并原子持久吊销旧Token，竞争旧Token固定401",
+      "newPermission": "有效当前Token；logout专用幂等验证，refresh原子消费"
+    },
+    {
+      "controller": "AuthController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/AuthController.java",
+      "sourceLine": 44,
+      "javaMethod": "logout",
+      "oldMethod": "POST",
+      "oldPath": "/api/auth/logout",
+      "oldPermission": "匿名/认证控制器内部校验",
+      "newMethodsAndPaths": [
+        "POST /api/auth/logout"
+      ],
+      "targetStep": 6,
+      "changeReason": "持久注销，合法未过期同版本Token重复注销200，非法/过期401",
+      "newPermission": "有效当前Token；logout专用幂等验证，refresh原子消费"
+    },
+    {
+      "controller": "IndexController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/IndexController.java",
+      "sourceLine": 51,
+      "javaMethod": "getSlogans",
+      "oldMethod": "GET",
+      "oldPath": "/api/index/slogans",
+      "oldPermission": "匿名/认证控制器内部校验",
+      "newMethodsAndPaths": [
+        "GET /api/index/slogans"
+      ],
+      "targetStep": 10,
+      "changeReason": "保留公共读取和显式camelCase Schema，固定排序与筛选；可增长旧数组改真实数据库分页，三类小字典保留数组",
+      "newPermission": "匿名公开"
+    },
+    {
+      "controller": "IndexController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/IndexController.java",
+      "sourceLine": 62,
+      "javaMethod": "getProvinces",
+      "oldMethod": "GET",
+      "oldPath": "/api/index/provinces",
+      "oldPermission": "匿名/认证控制器内部校验",
+      "newMethodsAndPaths": [
+        "GET /api/index/provinces"
+      ],
+      "targetStep": 10,
+      "changeReason": "保留公共读取和显式camelCase Schema，固定排序与筛选；可增长旧数组改真实数据库分页，三类小字典保留数组",
+      "newPermission": "匿名公开"
+    },
+    {
+      "controller": "IndexController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/IndexController.java",
+      "sourceLine": 70,
+      "javaMethod": "getStores",
+      "oldMethod": "GET",
+      "oldPath": "/api/index/stores",
+      "oldPermission": "匿名/认证控制器内部校验",
+      "newMethodsAndPaths": [
+        "GET /api/index/stores"
+      ],
+      "targetStep": 10,
+      "changeReason": "保留公共读取和显式camelCase Schema，固定排序与筛选；可增长旧数组改真实数据库分页，三类小字典保留数组；provinceId从必填放宽可选，保留isOperating真实展示",
+      "newPermission": "匿名公开"
+    },
+    {
+      "controller": "IndexController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/IndexController.java",
+      "sourceLine": 83,
+      "javaMethod": "getActionCategories",
+      "oldMethod": "GET",
+      "oldPath": "/api/index/action-categories",
+      "oldPermission": "匿名/认证控制器内部校验",
+      "newMethodsAndPaths": [
+        "GET /api/index/action-categories"
+      ],
+      "targetStep": 10,
+      "changeReason": "保留公共读取和显式camelCase Schema，固定排序与筛选；可增长旧数组改真实数据库分页，三类小字典保留数组",
+      "newPermission": "匿名公开"
+    },
+    {
+      "controller": "IndexController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/IndexController.java",
+      "sourceLine": 91,
+      "javaMethod": "getActions",
+      "oldMethod": "GET",
+      "oldPath": "/api/index/actions",
+      "oldPermission": "匿名/认证控制器内部校验",
+      "newMethodsAndPaths": [
+        "GET /api/index/actions"
+      ],
+      "targetStep": 10,
+      "changeReason": "保留公共读取和显式camelCase Schema，固定排序与筛选；可增长旧数组改真实数据库分页，三类小字典保留数组",
+      "newPermission": "匿名公开"
+    },
+    {
+      "controller": "IndexController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/IndexController.java",
+      "sourceLine": 101,
+      "javaMethod": "getCourseCategories",
+      "oldMethod": "GET",
+      "oldPath": "/api/index/course-categories",
+      "oldPermission": "匿名/认证控制器内部校验",
+      "newMethodsAndPaths": [
+        "GET /api/index/course-categories"
+      ],
+      "targetStep": 10,
+      "changeReason": "保留公共读取和显式camelCase Schema，固定排序与筛选；可增长旧数组改真实数据库分页，三类小字典保留数组",
+      "newPermission": "匿名公开"
+    },
+    {
+      "controller": "IndexController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/IndexController.java",
+      "sourceLine": 109,
+      "javaMethod": "getCourses",
+      "oldMethod": "GET",
+      "oldPath": "/api/index/courses",
+      "oldPermission": "匿名/认证控制器内部校验",
+      "newMethodsAndPaths": [
+        "GET /api/index/courses"
+      ],
+      "targetStep": 10,
+      "changeReason": "保留公共读取和显式camelCase Schema，固定排序与筛选；可增长旧数组改真实数据库分页，三类小字典保留数组",
+      "newPermission": "匿名公开"
+    },
+    {
+      "controller": "IndexController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/IndexController.java",
+      "sourceLine": 119,
+      "javaMethod": "getForumPosts",
+      "oldMethod": "GET",
+      "oldPath": "/api/index/forum/posts",
+      "oldPermission": "匿名/认证控制器内部校验",
+      "newMethodsAndPaths": [
+        "GET /api/index/forum/posts",
+        "GET /api/index/forum/posts/{postId}",
+        "GET /api/index/forum/posts/{postId}/comments",
+        "GET /api/index/forum/posts/{postId}/likes"
+      ],
+      "targetStep": 10,
+      "changeReason": "保留需求指定公共列表路径；摘要与详情/评论/点赞昵称独立分页，消除每帖无界嵌套并保留深层评论",
+      "newPermission": "匿名公开"
+    },
+    {
+      "controller": "IndexController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/IndexController.java",
+      "sourceLine": 129,
+      "javaMethod": "getActivities",
+      "oldMethod": "GET",
+      "oldPath": "/api/index/activities",
+      "oldPermission": "匿名/认证控制器内部校验",
+      "newMethodsAndPaths": [
+        "GET /api/index/activities"
+      ],
+      "targetStep": 10,
+      "changeReason": "保留公共读取和显式camelCase Schema，固定排序与筛选；可增长旧数组改真实数据库分页，三类小字典保留数组",
+      "newPermission": "匿名公开"
+    },
+    {
+      "controller": "ManagerController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/ManagerController.java",
+      "sourceLine": 76,
+      "javaMethod": "changePassword",
+      "oldMethod": "PUT",
+      "oldPath": "/api/manager/users/{id}/password",
+      "oldPermission": "manager:self:update",
+      "newMethodsAndPaths": [
+        "PUT /api/me/password"
+      ],
+      "targetStep": 8,
+      "changeReason": "去掉客户端本人ID，凭据仅改本人；保留旧member/manager专用本人修改权；不扩为重置他人凭据",
+      "newPermission": "有效会话 AND (profile:update OR (roleId=2 AND manager:self:update) OR (roleId IN [3,4] AND member:self:update))（本人）"
+    },
+    {
+      "controller": "ManagerController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/ManagerController.java",
+      "sourceLine": 110,
+      "javaMethod": "changePhone",
+      "oldMethod": "PUT",
+      "oldPath": "/api/manager/users/{id}/phone",
+      "oldPermission": "manager:self:update",
+      "newMethodsAndPaths": [
+        "PATCH /api/me/profile"
+      ],
+      "targetStep": 8,
+      "changeReason": "去掉客户端本人ID，凭据仅改本人；保留旧member/manager专用本人修改权；不扩为重置他人凭据",
+      "newPermission": "有效会话 AND (profile:update OR (roleId=2 AND manager:self:update) OR (roleId IN [3,4] AND member:self:update))（本人）"
+    },
+    {
+      "controller": "ManagerController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/ManagerController.java",
+      "sourceLine": 142,
+      "javaMethod": "getActionFavorites",
+      "oldMethod": "GET",
+      "oldPath": "/api/manager/users/{id}/action-favorites",
+      "oldPermission": "manager:select",
+      "newMethodsAndPaths": [
+        "GET /api/me/action-favorites"
+      ],
+      "targetStep": 11,
+      "changeReason": "旧关系/目标双数组合并一个含关系和目标详情的分页项，保留精确本人读取权限并集",
+      "newPermission": "有效会话 AND (profile:all OR (roleId=2 AND manager:select) OR (roleId IN [3,4] AND member:select))（本人）"
+    },
+    {
+      "controller": "ManagerController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/ManagerController.java",
+      "sourceLine": 152,
+      "javaMethod": "getActionFavoriteActions",
+      "oldMethod": "GET",
+      "oldPath": "/api/manager/users/{id}/action-favorites/actions",
+      "oldPermission": "manager:select",
+      "newMethodsAndPaths": [
+        "GET /api/me/action-favorites"
+      ],
+      "targetStep": 11,
+      "changeReason": "旧关系/目标双数组合并一个含关系和目标详情的分页项，保留精确本人读取权限并集",
+      "newPermission": "有效会话 AND (profile:all OR (roleId=2 AND manager:select) OR (roleId IN [3,4] AND member:select))（本人）"
+    },
+    {
+      "controller": "ManagerController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/ManagerController.java",
+      "sourceLine": 159,
+      "javaMethod": "getCourseFavorites",
+      "oldMethod": "GET",
+      "oldPath": "/api/manager/users/{id}/course-favorites",
+      "oldPermission": "manager:select",
+      "newMethodsAndPaths": [
+        "GET /api/me/course-favorites"
+      ],
+      "targetStep": 11,
+      "changeReason": "旧关系/目标双数组合并一个含关系和目标详情的分页项，保留精确本人读取权限并集",
+      "newPermission": "有效会话 AND (profile:all OR (roleId=2 AND manager:select) OR (roleId IN [3,4] AND member:select))（本人）"
+    },
+    {
+      "controller": "ManagerController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/ManagerController.java",
+      "sourceLine": 169,
+      "javaMethod": "getCourseFavoriteCourses",
+      "oldMethod": "GET",
+      "oldPath": "/api/manager/users/{id}/course-favorites/courses",
+      "oldPermission": "manager:select",
+      "newMethodsAndPaths": [
+        "GET /api/me/course-favorites"
+      ],
+      "targetStep": 11,
+      "changeReason": "旧关系/目标双数组合并一个含关系和目标详情的分页项，保留精确本人读取权限并集",
+      "newPermission": "有效会话 AND (profile:all OR (roleId=2 AND manager:select) OR (roleId IN [3,4] AND member:select))（本人）"
+    },
+    {
+      "controller": "ManagerController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/ManagerController.java",
+      "sourceLine": 176,
+      "javaMethod": "getStoreRoleUsers",
+      "oldMethod": "GET",
+      "oldPath": "/api/manager/users/{id}/store-role-users",
+      "oldPermission": "manager:select",
+      "newMethodsAndPaths": [
+        "GET /api/manager/store/users",
+        "GET /api/manager/store/user-counts"
+      ],
+      "targetStep": 13,
+      "changeReason": "本店最新关联会员/教练分页及汇总；默认启用，最小必要人员字段；当前先取MAX(id)，最新null为明确未绑定，不回退旧店",
+      "newPermission": "有效会话 AND roleId=2 AND manager:select AND 当前本店归属"
+    },
+    {
+      "controller": "ManagerController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/ManagerController.java",
+      "sourceLine": 200,
+      "javaMethod": "getUserStore",
+      "oldMethod": "GET",
+      "oldPath": "/api/manager/users/{id}/store",
+      "oldPermission": "manager:select",
+      "newMethodsAndPaths": [
+        "GET /api/manager/store",
+        "GET /api/me/store"
+      ],
+      "targetStep": 13,
+      "changeReason": "可信本店读取；通用本人读取另外按R授权；当前先取MAX(id)，最新null为明确未绑定，不回退旧店",
+      "newPermission": "有效会话 AND roleId=2 AND manager:select AND 当前本店归属"
+    },
+    {
+      "controller": "ManagerController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/ManagerController.java",
+      "sourceLine": 222,
+      "javaMethod": "updateUserStore",
+      "oldMethod": "PUT",
+      "oldPath": "/api/manager/users/{id}/store",
+      "oldPermission": "manager:store:update",
+      "newMethodsAndPaths": [
+        "PATCH /api/manager/store"
+      ],
+      "targetStep": 13,
+      "changeReason": "去本人ID，服务端本店白名单PATCH；省份归属只管理员可改",
+      "newPermission": "有效会话 AND roleId=2 AND manager:store:update AND 当前本店归属"
+    },
+    {
+      "controller": "ManagerController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/ManagerController.java",
+      "sourceLine": 243,
+      "javaMethod": "updateMembership",
+      "oldMethod": "PUT",
+      "oldPath": "/api/manager/users/{id}/membership",
+      "oldPermission": "manager:membership:update",
+      "newMethodsAndPaths": [
+        "PUT /api/manager/members/{userId}/membership"
+      ],
+      "targetStep": 13,
+      "changeReason": "仅本店USER会员joinTime/expireDate，null清空；不增加level及他人凭据编辑权",
+      "newPermission": "有效会话 AND roleId=2 AND manager:membership:update AND 当前本店归属"
+    },
+    {
+      "controller": "ManagerController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/ManagerController.java",
+      "sourceLine": 290,
+      "javaMethod": "getUserForumLikes",
+      "oldMethod": "GET",
+      "oldPath": "/api/manager/users/{id}/forum/likes",
+      "oldPermission": "manager:select",
+      "newMethodsAndPaths": [
+        "GET /api/me/forum/likes"
+      ],
+      "targetStep": 12,
+      "changeReason": "本人点赞历史重复入口合并分页，保留旧精确权限并集",
+      "newPermission": "有效会话 AND (profile:all OR (roleId=2 AND manager:select) OR (roleId IN [3,4] AND member:select))（本人）"
+    },
+    {
+      "controller": "ManagerController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/ManagerController.java",
+      "sourceLine": 300,
+      "javaMethod": "getSchedulesByStore",
+      "oldMethod": "GET",
+      "oldPath": "/api/manager/store-course-schedules/by-store",
+      "oldPermission": "manager:select",
+      "newMethodsAndPaths": [
+        "GET /api/manager/store-course-schedules"
+      ],
+      "targetStep": 14,
+      "changeReason": "去掉不可信storeId，服务端本店按窗口/status分页",
+      "newPermission": "有效会话 AND roleId=2 AND manager:select AND 当前本店归属"
+    },
+    {
+      "controller": "ManagerController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/ManagerController.java",
+      "sourceLine": 312,
+      "javaMethod": "createStoreCourseSchedule",
+      "oldMethod": "POST",
+      "oldPath": "/api/manager/store-course-schedules",
+      "oldPermission": "manager:schedule:create",
+      "newMethodsAndPaths": [
+        "POST /api/manager/store-course-schedules"
+      ],
+      "targetStep": 14,
+      "changeReason": "可信本店Create；教练/课程/时段区间冲突及SQLite串行写事务保护",
+      "newPermission": "有效会话 AND roleId=2 AND manager:schedule:create AND 当前本店归属"
+    },
+    {
+      "controller": "ManagerController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/ManagerController.java",
+      "sourceLine": 344,
+      "javaMethod": "updateStoreCourseSchedule",
+      "oldMethod": "PUT",
+      "oldPath": "/api/manager/store-course-schedules/{id}",
+      "oldPermission": "manager:schedule:update",
+      "newMethodsAndPaths": [
+        "PATCH /api/manager/store-course-schedules/{scheduleId}"
+      ],
+      "targetStep": 14,
+      "changeReason": "旧PUT改PATCH，null清空教练/教室；排除自身后完整区间冲突及快照校验",
+      "newPermission": "有效会话 AND roleId=2 AND manager:schedule:update AND 当前本店归属"
+    },
+    {
+      "controller": "ManagerController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/ManagerController.java",
+      "sourceLine": 371,
+      "javaMethod": "deleteStoreCourseSchedule",
+      "oldMethod": "DELETE",
+      "oldPath": "/api/manager/store-course-schedules/{id}",
+      "oldPermission": "manager:schedule:delete",
+      "newMethodsAndPaths": [
+        "DELETE /api/manager/store-course-schedules/{scheduleId}"
+      ],
+      "targetStep": 14,
+      "changeReason": "保留真实本店排期删除，不虚构预约级联",
+      "newPermission": "有效会话 AND roleId=2 AND manager:schedule:delete AND 当前本店归属"
+    },
+    {
+      "controller": "MemberController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/MemberController.java",
+      "sourceLine": 58,
+      "javaMethod": "changePassword",
+      "oldMethod": "PUT",
+      "oldPath": "/api/member/users/{id}/password",
+      "oldPermission": "member:self:update",
+      "newMethodsAndPaths": [
+        "PUT /api/me/password"
+      ],
+      "targetStep": 8,
+      "changeReason": "去掉客户端本人ID，凭据仅改本人；保留旧member/manager专用本人修改权；不扩为重置他人凭据",
+      "newPermission": "有效会话 AND (profile:update OR (roleId=2 AND manager:self:update) OR (roleId IN [3,4] AND member:self:update))（本人）"
+    },
+    {
+      "controller": "MemberController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/MemberController.java",
+      "sourceLine": 91,
+      "javaMethod": "changePhone",
+      "oldMethod": "PUT",
+      "oldPath": "/api/member/users/{id}/phone",
+      "oldPermission": "member:self:update",
+      "newMethodsAndPaths": [
+        "PATCH /api/me/profile"
+      ],
+      "targetStep": 8,
+      "changeReason": "去掉客户端本人ID，凭据仅改本人；保留旧member/manager专用本人修改权；不扩为重置他人凭据",
+      "newPermission": "有效会话 AND (profile:update OR (roleId=2 AND manager:self:update) OR (roleId IN [3,4] AND member:self:update))（本人）"
+    },
+    {
+      "controller": "MemberController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/MemberController.java",
+      "sourceLine": 122,
+      "javaMethod": "getActionFavorites",
+      "oldMethod": "GET",
+      "oldPath": "/api/member/users/{id}/action-favorites",
+      "oldPermission": "member:select",
+      "newMethodsAndPaths": [
+        "GET /api/me/action-favorites"
+      ],
+      "targetStep": 11,
+      "changeReason": "旧关系/目标双数组合并一个含关系和目标详情的分页项，保留精确本人读取权限并集",
+      "newPermission": "有效会话 AND (profile:all OR (roleId=2 AND manager:select) OR (roleId IN [3,4] AND member:select))（本人）"
+    },
+    {
+      "controller": "MemberController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/MemberController.java",
+      "sourceLine": 131,
+      "javaMethod": "getActionFavoriteActions",
+      "oldMethod": "GET",
+      "oldPath": "/api/member/users/{id}/action-favorites/actions",
+      "oldPermission": "member:select",
+      "newMethodsAndPaths": [
+        "GET /api/me/action-favorites"
+      ],
+      "targetStep": 11,
+      "changeReason": "旧关系/目标双数组合并一个含关系和目标详情的分页项，保留精确本人读取权限并集",
+      "newPermission": "有效会话 AND (profile:all OR (roleId=2 AND manager:select) OR (roleId IN [3,4] AND member:select))（本人）"
+    },
+    {
+      "controller": "MemberController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/MemberController.java",
+      "sourceLine": 138,
+      "javaMethod": "getCourseFavorites",
+      "oldMethod": "GET",
+      "oldPath": "/api/member/users/{id}/course-favorites",
+      "oldPermission": "member:select",
+      "newMethodsAndPaths": [
+        "GET /api/me/course-favorites"
+      ],
+      "targetStep": 11,
+      "changeReason": "旧关系/目标双数组合并一个含关系和目标详情的分页项，保留精确本人读取权限并集",
+      "newPermission": "有效会话 AND (profile:all OR (roleId=2 AND manager:select) OR (roleId IN [3,4] AND member:select))（本人）"
+    },
+    {
+      "controller": "MemberController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/MemberController.java",
+      "sourceLine": 147,
+      "javaMethod": "getCourseFavoriteCourses",
+      "oldMethod": "GET",
+      "oldPath": "/api/member/users/{id}/course-favorites/courses",
+      "oldPermission": "member:select",
+      "newMethodsAndPaths": [
+        "GET /api/me/course-favorites"
+      ],
+      "targetStep": 11,
+      "changeReason": "旧关系/目标双数组合并一个含关系和目标详情的分页项，保留精确本人读取权限并集",
+      "newPermission": "有效会话 AND (profile:all OR (roleId=2 AND manager:select) OR (roleId IN [3,4] AND member:select))（本人）"
+    },
+    {
+      "controller": "MemberController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/MemberController.java",
+      "sourceLine": 154,
+      "javaMethod": "getUserStore",
+      "oldMethod": "GET",
+      "oldPath": "/api/member/users/{id}/store",
+      "oldPermission": "member:select",
+      "newMethodsAndPaths": [
+        "GET /api/me/store"
+      ],
+      "targetStep": 8,
+      "changeReason": "可信会话当前店按关联MAX(id)，无店null，历史保留；当前先取MAX(id)，最新null为明确未绑定，不回退旧店",
+      "newPermission": "有效会话 AND (profile:all OR (roleId=2 AND manager:select) OR (roleId IN [3,4] AND member:select))（本人）"
+    },
+    {
+      "controller": "MemberController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/MemberController.java",
+      "sourceLine": 174,
+      "javaMethod": "getUserStoreCourseSchedules",
+      "oldMethod": "GET",
+      "oldPath": "/api/member/users/{id}/store-course-schedules",
+      "oldPermission": "member:select",
+      "newMethodsAndPaths": [
+        "GET /api/me/store-course-schedules"
+      ],
+      "targetStep": 14,
+      "changeReason": "本人当前店七天课表改真实分页、上海日期窗口和有效时长快照；无店空页；不扩大profile:all",
+      "newPermission": "有效会话 AND roleId IN [3,4] AND member:select（本人当前店）"
+    },
+    {
+      "controller": "MemberController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/MemberController.java",
+      "sourceLine": 220,
+      "javaMethod": "getUserForumLikes",
+      "oldMethod": "GET",
+      "oldPath": "/api/member/users/{id}/forum/likes",
+      "oldPermission": "member:select",
+      "newMethodsAndPaths": [
+        "GET /api/me/forum/likes"
+      ],
+      "targetStep": 12,
+      "changeReason": "本人点赞历史重复入口合并分页，保留旧精确权限并集",
+      "newPermission": "有效会话 AND (profile:all OR (roleId=2 AND manager:select) OR (roleId IN [3,4] AND member:select))（本人）"
+    },
+    {
+      "controller": "UploadController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/UploadController.java",
+      "sourceLine": 17,
+      "javaMethod": "upload",
+      "oldMethod": "POST",
+      "oldPath": "/upload",
+      "oldPermission": "profile:upload",
+      "newMethodsAndPaths": [
+        "POST /api/uploads/images"
+      ],
+      "targetStep": 9,
+      "changeReason": "旧/upload迁入规范api；真实图片重编码、路径边界/配额；旧avatar读取别名保留",
+      "newPermission": "有效会话 AND profile:upload（本人）"
+    },
+    {
+      "controller": "UserProfileController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/UserProfileController.java",
+      "sourceLine": 69,
+      "javaMethod": "getByUserId",
+      "oldMethod": "GET",
+      "oldPath": "/api/user/profile",
+      "oldPermission": "profile:all",
+      "newMethodsAndPaths": [
+        "GET /api/me/profile"
+      ],
+      "targetStep": 8,
+      "changeReason": "去掉客户端userId，可信会话只读本人；重复查询合并，可增长列表数据库分页",
+      "newPermission": "有效会话 AND (profile:all OR (roleId=1 AND admin:select))（仅本人完整档案）"
+    },
+    {
+      "controller": "UserProfileController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/UserProfileController.java",
+      "sourceLine": 80,
+      "javaMethod": "getByUserIdPath",
+      "oldMethod": "GET",
+      "oldPath": "/api/user/profile/{userId}",
+      "oldPermission": "profile:all",
+      "newMethodsAndPaths": [
+        "GET /api/me/profile"
+      ],
+      "targetStep": 8,
+      "changeReason": "去掉客户端userId，可信会话只读本人；重复查询合并，可增长列表数据库分页",
+      "newPermission": "有效会话 AND (profile:all OR (roleId=1 AND admin:select))（仅本人完整档案）"
+    },
+    {
+      "controller": "UserProfileController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/UserProfileController.java",
+      "sourceLine": 91,
+      "javaMethod": "getUserStores",
+      "oldMethod": "GET",
+      "oldPath": "/api/user/profile/stores",
+      "oldPermission": "profile:all",
+      "newMethodsAndPaths": [
+        "GET /api/me/store-relations"
+      ],
+      "targetStep": 8,
+      "changeReason": "去掉客户端userId，可信会话只读本人；重复查询合并，可增长列表数据库分页；历史门店关联完整保留且不作当前授权；当前先取MAX(id)，最新null为明确未绑定，不回退旧店",
+      "newPermission": "有效会话 AND profile:all（本人）"
+    },
+    {
+      "controller": "UserProfileController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/UserProfileController.java",
+      "sourceLine": 106,
+      "javaMethod": "getCourseFavorites",
+      "oldMethod": "GET",
+      "oldPath": "/api/user/profile/course-favorites",
+      "oldPermission": "profile:all",
+      "newMethodsAndPaths": [
+        "GET /api/me/course-favorites"
+      ],
+      "targetStep": 11,
+      "changeReason": "去掉客户端userId，可信会话只读本人；重复查询合并，可增长列表数据库分页",
+      "newPermission": "有效会话 AND (profile:all OR (roleId=2 AND manager:select) OR (roleId IN [3,4] AND member:select))（本人）"
+    },
+    {
+      "controller": "UserProfileController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/UserProfileController.java",
+      "sourceLine": 121,
+      "javaMethod": "getActionFavorites",
+      "oldMethod": "GET",
+      "oldPath": "/api/user/profile/action-favorites",
+      "oldPermission": "profile:all",
+      "newMethodsAndPaths": [
+        "GET /api/me/action-favorites"
+      ],
+      "targetStep": 11,
+      "changeReason": "去掉客户端userId，可信会话只读本人；重复查询合并，可增长列表数据库分页",
+      "newPermission": "有效会话 AND (profile:all OR (roleId=2 AND manager:select) OR (roleId IN [3,4] AND member:select))（本人）"
+    },
+    {
+      "controller": "UserProfileController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/UserProfileController.java",
+      "sourceLine": 136,
+      "javaMethod": "getForumPosts",
+      "oldMethod": "GET",
+      "oldPath": "/api/user/profile/forum-posts",
+      "oldPermission": "profile:all",
+      "newMethodsAndPaths": [
+        "GET /api/me/forum/posts"
+      ],
+      "targetStep": 12,
+      "changeReason": "去掉客户端userId，可信会话只读本人；重复查询合并，可增长列表数据库分页",
+      "newPermission": "有效会话 AND profile:all（本人）"
+    },
+    {
+      "controller": "UserProfileController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/UserProfileController.java",
+      "sourceLine": 151,
+      "javaMethod": "getForumComments",
+      "oldMethod": "GET",
+      "oldPath": "/api/user/profile/forum-comments",
+      "oldPermission": "profile:all",
+      "newMethodsAndPaths": [
+        "GET /api/me/forum/comments"
+      ],
+      "targetStep": 12,
+      "changeReason": "去掉客户端userId，可信会话只读本人；重复查询合并，可增长列表数据库分页",
+      "newPermission": "有效会话 AND profile:all（本人）"
+    },
+    {
+      "controller": "UserProfileController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/UserProfileController.java",
+      "sourceLine": 166,
+      "javaMethod": "getForumLikes",
+      "oldMethod": "GET",
+      "oldPath": "/api/user/profile/forum-likes",
+      "oldPermission": "profile:all",
+      "newMethodsAndPaths": [
+        "GET /api/me/forum/likes"
+      ],
+      "targetStep": 12,
+      "changeReason": "去掉客户端userId，可信会话只读本人；重复查询合并，可增长列表数据库分页",
+      "newPermission": "有效会话 AND (profile:all OR (roleId=2 AND manager:select) OR (roleId IN [3,4] AND member:select))（本人）"
+    },
+    {
+      "controller": "UserProfileController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/UserProfileController.java",
+      "sourceLine": 181,
+      "javaMethod": "getAllUserInfo",
+      "oldMethod": "GET",
+      "oldPath": "/api/user/profile/all",
+      "oldPermission": "profile:all",
+      "newMethodsAndPaths": [
+        "GET /api/me",
+        "GET /api/me/profile",
+        "GET /api/me/store-relations",
+        "GET /api/me/action-favorites",
+        "GET /api/me/course-favorites",
+        "GET /api/me/forum/posts",
+        "GET /api/me/forum/comments",
+        "GET /api/me/forum/likes"
+      ],
+      "targetStep": 8,
+      "changeReason": "旧all无界聚合拆为安全bootstrap和独立分页；不通过聚合突破各功能权限",
+      "newPermission": "GET /me仅有效会话；独立资源按P/R精确权限"
+    },
+    {
+      "controller": "UserProfileController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/UserProfileController.java",
+      "sourceLine": 204,
+      "javaMethod": "updateSelfProfile",
+      "oldMethod": "PUT",
+      "oldPath": "/api/user/profile/self",
+      "oldPermission": "profile:update",
+      "newMethodsAndPaths": [
+        "PATCH /api/me/profile",
+        "PUT /api/me/password"
+      ],
+      "targetStep": 8,
+      "changeReason": "本人资料PATCH与密码PUT分离，保留缺失/null清空，禁改角色/会员字段；用户名密码变化持久失效",
+      "newPermission": "其他档案profile:update；phone-only及password按U精确权限并集"
+    },
+    {
+      "controller": "UserProfileFavoriteController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/UserProfileFavoriteController.java",
+      "sourceLine": 53,
+      "javaMethod": "toggleActionFavorite",
+      "oldMethod": "POST",
+      "oldPath": "/api/user/profile/users/{id}/action-favorites",
+      "oldPermission": "profile:favorite:write",
+      "newMethodsAndPaths": [
+        "PUT /api/me/action-favorites/{actionId}",
+        "DELETE /api/me/action-favorites/{actionId}"
+      ],
+      "targetStep": 11,
+      "changeReason": "去掉本人ID，target移path；关系唯一且PUT/DELETE幂等，明确目标状态；旧POST toggle不保留，新前端按期望状态调用PUT或DELETE",
+      "newPermission": "有效会话 AND profile:favorite:write（本人）"
+    },
+    {
+      "controller": "UserProfileFavoriteController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/UserProfileFavoriteController.java",
+      "sourceLine": 91,
+      "javaMethod": "toggleCourseFavorite",
+      "oldMethod": "POST",
+      "oldPath": "/api/user/profile/users/{id}/course-favorites",
+      "oldPermission": "profile:favorite:write",
+      "newMethodsAndPaths": [
+        "PUT /api/me/course-favorites/{courseId}",
+        "DELETE /api/me/course-favorites/{courseId}"
+      ],
+      "targetStep": 11,
+      "changeReason": "去掉本人ID，target移path；关系唯一且PUT/DELETE幂等，明确目标状态；旧POST toggle不保留，新前端按期望状态调用PUT或DELETE",
+      "newPermission": "有效会话 AND profile:favorite:write（本人）"
+    },
+    {
+      "controller": "UserProfileFavoriteController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/UserProfileFavoriteController.java",
+      "sourceLine": 130,
+      "javaMethod": "setActionFavorite",
+      "oldMethod": "PUT",
+      "oldPath": "/api/user/profile/users/{id}/action-favorites",
+      "oldPermission": "profile:favorite:write",
+      "newMethodsAndPaths": [
+        "PUT /api/me/action-favorites/{actionId}"
+      ],
+      "targetStep": 11,
+      "changeReason": "去掉本人ID，target移path；关系唯一且PUT/DELETE幂等，明确目标状态",
+      "newPermission": "有效会话 AND profile:favorite:write（本人）"
+    },
+    {
+      "controller": "UserProfileFavoriteController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/UserProfileFavoriteController.java",
+      "sourceLine": 136,
+      "javaMethod": "removeActionFavorite",
+      "oldMethod": "DELETE",
+      "oldPath": "/api/user/profile/users/{id}/action-favorites/{targetId}",
+      "oldPermission": "profile:favorite:write",
+      "newMethodsAndPaths": [
+        "DELETE /api/me/action-favorites/{actionId}"
+      ],
+      "targetStep": 11,
+      "changeReason": "去掉本人ID，target移path；关系唯一且PUT/DELETE幂等，明确目标状态",
+      "newPermission": "有效会话 AND profile:favorite:write（本人）"
+    },
+    {
+      "controller": "UserProfileFavoriteController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/UserProfileFavoriteController.java",
+      "sourceLine": 144,
+      "javaMethod": "setCourseFavorite",
+      "oldMethod": "PUT",
+      "oldPath": "/api/user/profile/users/{id}/course-favorites",
+      "oldPermission": "profile:favorite:write",
+      "newMethodsAndPaths": [
+        "PUT /api/me/course-favorites/{courseId}"
+      ],
+      "targetStep": 11,
+      "changeReason": "去掉本人ID，target移path；关系唯一且PUT/DELETE幂等，明确目标状态",
+      "newPermission": "有效会话 AND profile:favorite:write（本人）"
+    },
+    {
+      "controller": "UserProfileFavoriteController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/UserProfileFavoriteController.java",
+      "sourceLine": 150,
+      "javaMethod": "removeCourseFavorite",
+      "oldMethod": "DELETE",
+      "oldPath": "/api/user/profile/users/{id}/course-favorites/{targetId}",
+      "oldPermission": "profile:favorite:write",
+      "newMethodsAndPaths": [
+        "DELETE /api/me/course-favorites/{courseId}"
+      ],
+      "targetStep": 11,
+      "changeReason": "去掉本人ID，target移path；关系唯一且PUT/DELETE幂等，明确目标状态",
+      "newPermission": "有效会话 AND profile:favorite:write（本人）"
+    },
+    {
+      "controller": "UserProfileForumController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/UserProfileForumController.java",
+      "sourceLine": 52,
+      "javaMethod": "createForumPost",
+      "oldMethod": "POST",
+      "oldPath": "/api/user/profile/users/{id}/forum/posts",
+      "oldPermission": "profile:post:create",
+      "newMethodsAndPaths": [
+        "POST /api/forum/posts"
+      ],
+      "targetStep": 12,
+      "changeReason": "作者取可信会话，禁止输入userId/status/计数，显式创建Schema",
+      "newPermission": "有效会话 AND profile:post:create（本人）"
+    },
+    {
+      "controller": "UserProfileForumController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/UserProfileForumController.java",
+      "sourceLine": 83,
+      "javaMethod": "createForumComment",
+      "oldMethod": "POST",
+      "oldPath": "/api/user/profile/users/{id}/forum/comments",
+      "oldPermission": "profile:comment:create",
+      "newMethodsAndPaths": [
+        "POST /api/forum/posts/{postId}/comments"
+      ],
+      "targetStep": 12,
+      "changeReason": "作者会话、postId移path；父评论必须可见同帖，任意深度parentId，计数同事务",
+      "newPermission": "有效会话 AND profile:comment:create（本人）"
+    },
+    {
+      "controller": "UserProfileForumController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/UserProfileForumController.java",
+      "sourceLine": 129,
+      "javaMethod": "toggleForumLike",
+      "oldMethod": "POST",
+      "oldPath": "/api/user/profile/users/{id}/forum/posts/{postId}/like",
+      "oldPermission": "profile:like:write",
+      "newMethodsAndPaths": [
+        "PUT /api/forum/posts/{postId}/like",
+        "DELETE /api/forum/posts/{postId}/like"
+      ],
+      "targetStep": 12,
+      "changeReason": "去本人ID；旧POST toggle取消，PUT/DELETE显式期望状态、关系唯一、计数一致且幂等",
+      "newPermission": "有效会话 AND profile:like:write（本人）"
+    },
+    {
+      "controller": "UserProfileForumController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/UserProfileForumController.java",
+      "sourceLine": 136,
+      "javaMethod": "like",
+      "oldMethod": "PUT",
+      "oldPath": "/api/user/profile/users/{id}/forum/posts/{postId}/like",
+      "oldPermission": "profile:like:write",
+      "newMethodsAndPaths": [
+        "PUT /api/forum/posts/{postId}/like"
+      ],
+      "targetStep": 12,
+      "changeReason": "去本人ID；旧POST toggle取消，PUT/DELETE显式期望状态、关系唯一、计数一致且幂等",
+      "newPermission": "有效会话 AND profile:like:write（本人）"
+    },
+    {
+      "controller": "UserProfileForumController",
+      "sourceFile": "JoyFit/src/main/java/com/joyfit/controller/UserProfileForumController.java",
+      "sourceLine": 141,
+      "javaMethod": "unlike",
+      "oldMethod": "DELETE",
+      "oldPath": "/api/user/profile/users/{id}/forum/posts/{postId}/like",
+      "oldPermission": "profile:like:write",
+      "newMethodsAndPaths": [
+        "DELETE /api/forum/posts/{postId}/like"
+      ],
+      "targetStep": 12,
+      "changeReason": "去本人ID；旧POST toggle取消，PUT/DELETE显式期望状态、关系唯一、计数一致且幂等",
+      "newPermission": "有效会话 AND profile:like:write（本人）"
+    }
+  ]
+}

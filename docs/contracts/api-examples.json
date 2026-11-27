@@ -1,0 +1,5209 @@
+{
+  "contractVersion": "2026-11-27-step01",
+  "notice": "全部资料、ID、坐标、手机号及密码是合成例子，不是已建账号、可用凭据或真实运行证据；Token是不可执行占位符。$ref为本文件JSON Pointer，递归替换后构成完整示例。request.bodyMode=none表示不发送body，不是JSON null。合成手机号仅供格式演示，不得拨打或发短信。",
+  "schemas": {
+    "SafeUser": {
+      "userId": 101,
+      "roleId": 3,
+      "username": "示例会员",
+      "realName": "合成会员",
+      "phone": null,
+      "status": 1
+    },
+    "Profile": {
+      "profileId": 201,
+      "userId": 101,
+      "level": 1,
+      "gender": 0,
+      "birthday": "2000-01-01",
+      "heightCm": 170.25,
+      "weightKg": 65.5,
+      "avatarUrl": null,
+      "intro": "仅用于契约演示的合成档案",
+      "createTime": "2026-11-27T04:00:00Z",
+      "joinTime": "2026-11-27T12:00:00+08:00",
+      "expireDate": "2027-11-27"
+    },
+    "Me": {
+      "user": {
+        "userId": 101,
+        "roleId": 3,
+        "username": "示例会员",
+        "realName": "合成会员",
+        "phone": null,
+        "status": 1
+      },
+      "permissions": [
+        "member:select",
+        "profile:all"
+      ]
+    },
+    "AuthSession": {
+      "token": "<运行时动态生成的Token占位符，不可直接使用>",
+      "tokenType": "Bearer",
+      "expiresAt": "2026-11-27T06:00:00Z",
+      "user": {
+        "userId": 101,
+        "roleId": 3,
+        "username": "示例会员",
+        "realName": "合成会员",
+        "phone": null,
+        "status": 1
+      },
+      "permissions": [
+        "member:select",
+        "profile:all"
+      ]
+    },
+    "ReauthProfile": {
+      "user": {
+        "userId": 101,
+        "roleId": 3,
+        "username": "示例会员",
+        "realName": "合成会员",
+        "phone": null,
+        "status": 1
+      },
+      "profile": {
+        "profileId": 201,
+        "userId": 101,
+        "level": 1,
+        "gender": 0,
+        "birthday": "2000-01-01",
+        "heightCm": 170.25,
+        "weightKg": 65.5,
+        "avatarUrl": null,
+        "intro": "仅用于契约演示的合成档案",
+        "createTime": "2026-11-27T04:00:00Z",
+        "joinTime": "2026-11-27T12:00:00+08:00",
+        "expireDate": "2027-11-27"
+      },
+      "reauthRequired": false
+    },
+    "Slogan": {
+      "sloganId": 301,
+      "sloganName": "示例标语",
+      "sloganContent": "为每一次进步喝彩",
+      "sloganImageUrl": null,
+      "status": 1
+    },
+    "Activity": {
+      "eventId": 401,
+      "title": "合成公开活动",
+      "eventDate": "2026-12-06",
+      "location": "示例场馆",
+      "status": "预告",
+      "description": "仅展示活动资讯，不提供报名。",
+      "tags": "训练,交流",
+      "prize": null,
+      "scale": null,
+      "createdAt": "2026-11-27T04:00:00Z",
+      "updatedAt": "2026-11-27T04:00:00Z"
+    },
+    "Province": {
+      "provinceId": 11,
+      "provinceName": "合成省份",
+      "centerLng": 121.123456,
+      "centerLat": 31.123456
+    },
+    "Store": {
+      "storeId": 501,
+      "storeName": "合成门店",
+      "storeType": 1,
+      "provinceId": 11,
+      "provinceName": "合成省份",
+      "city": "示例市",
+      "district": null,
+      "address": "合成路示例号",
+      "storePhone": null,
+      "storeImageUrl": null,
+      "storeIntroduction": "合成门店说明",
+      "businessHours": "06:00-22:00",
+      "isOperating": 1,
+      "storeLng": 121.123456,
+      "storeLat": 31.123456
+    },
+    "StoreRelation": {
+      "id": 1402,
+      "userId": 101,
+      "roleId": 1,
+      "storeId": null,
+      "createdAt": "2026-11-27T04:00:00Z"
+    },
+    "ActionCategory": {
+      "categoryId": 601,
+      "categoryName": "合成动作分类",
+      "categoryImageUrl": null
+    },
+    "Action": {
+      "actionId": 701,
+      "actionName": "合成动作",
+      "categoryId": 601,
+      "actionDifficulty": 1,
+      "actionImageUrl": null,
+      "actionSteps": "按教练指导进行演示动作",
+      "attentionPoints": "仅作契约样例",
+      "applicableEquipment": null,
+      "applicableStoreType": 1
+    },
+    "CourseCategory": {
+      "categoryId": 801,
+      "categoryName": "合成课程分类",
+      "categoryUrl": null,
+      "description": "示例分类说明",
+      "status": 1
+    },
+    "Course": {
+      "courseId": 901,
+      "courseName": "合成课程",
+      "categoryId": 801,
+      "courseDifficulty": 1,
+      "durationMinutes": 90,
+      "maxParticipants": 20,
+      "scheduleInfo": null,
+      "description": "示例课程说明",
+      "status": 1
+    },
+    "Schedule": {
+      "scheduleId": 1001,
+      "storeId": 501,
+      "courseId": 901,
+      "courseName": "合成课程",
+      "coachId": 102,
+      "coachName": "合成教练",
+      "courseDate": "2026-12-01",
+      "startTime": "2026-12-01T08:00:00+08:00",
+      "endTime": "2026-12-01T09:30:00+08:00",
+      "durationMinutes": 90,
+      "classroomName": "示例教室",
+      "status": 1,
+      "createdAt": "2026-11-27T04:00:00Z",
+      "updatedAt": "2026-11-27T04:00:00Z"
+    },
+    "FavoriteAction": {
+      "favoriteId": 1501,
+      "userId": 101,
+      "actionId": 701,
+      "createdAt": "2026-11-27T04:00:00Z",
+      "action": {
+        "actionId": 701,
+        "actionName": "合成动作",
+        "categoryId": 601,
+        "actionDifficulty": 1,
+        "actionImageUrl": null,
+        "actionSteps": "按教练指导进行演示动作",
+        "attentionPoints": "仅作契约样例",
+        "applicableEquipment": null,
+        "applicableStoreType": 1
+      }
+    },
+    "FavoriteCourse": {
+      "favoriteId": 1601,
+      "userId": 101,
+      "courseId": 901,
+      "createdAt": "2026-11-27T04:00:00Z",
+      "course": {
+        "courseId": 901,
+        "courseName": "合成课程",
+        "categoryId": 801,
+        "courseDifficulty": 1,
+        "durationMinutes": 90,
+        "maxParticipants": 20,
+        "scheduleInfo": null,
+        "description": "示例课程说明",
+        "status": 1
+      }
+    },
+    "PostSummary": {
+      "postId": 1101,
+      "userId": 101,
+      "authorNickname": "合成会员",
+      "title": "合成训练分享",
+      "likeCount": 1,
+      "commentCount": 1,
+      "createdAt": "2026-11-27T04:00:00Z",
+      "status": 1,
+      "excerpt": "这是契约示例，不是真实用户帖子。"
+    },
+    "PostDetail": {
+      "postId": 1101,
+      "userId": 101,
+      "authorNickname": "合成会员",
+      "title": "合成训练分享",
+      "content": "这是契约示例，不是真实用户帖子。",
+      "likeCount": 1,
+      "commentCount": 1,
+      "createdAt": "2026-11-27T04:00:00Z",
+      "status": 1
+    },
+    "Comment": {
+      "commentId": 1201,
+      "postId": 1101,
+      "userId": 101,
+      "authorNickname": "合成会员",
+      "parentId": null,
+      "content": "这是一条合成评论。",
+      "createdAt": "2026-11-27T04:00:00Z",
+      "status": 1
+    },
+    "PostLike": {
+      "likeId": 1301,
+      "postId": 1101,
+      "userId": 101,
+      "authorNickname": "合成会员",
+      "createdAt": "2026-11-27T04:00:00Z"
+    },
+    "OwnLike": {
+      "likeId": 1301,
+      "postId": 1101,
+      "userId": 101,
+      "createdAt": "2026-11-27T04:00:00Z",
+      "postTitle": "合成训练分享"
+    },
+    "AdminUser": {
+      "user": {
+        "userId": 101,
+        "roleId": 3,
+        "username": "示例会员",
+        "realName": "合成会员",
+        "phone": null,
+        "status": 1
+      },
+      "profile": {
+        "profileId": 201,
+        "userId": 101,
+        "level": 1,
+        "gender": 0,
+        "birthday": "2000-01-01",
+        "heightCm": 170.25,
+        "weightKg": 65.5,
+        "avatarUrl": null,
+        "intro": "仅用于契约演示的合成档案",
+        "createTime": "2026-11-27T04:00:00Z",
+        "joinTime": "2026-11-27T12:00:00+08:00",
+        "expireDate": "2027-11-27"
+      },
+      "currentStore": {
+        "storeId": 501,
+        "storeName": "合成门店",
+        "storeType": 1,
+        "provinceId": 11,
+        "provinceName": "合成省份",
+        "city": "示例市",
+        "district": null,
+        "address": "合成路示例号",
+        "storePhone": null,
+        "storeImageUrl": null,
+        "storeIntroduction": "合成门店说明",
+        "businessHours": "06:00-22:00",
+        "isOperating": 1,
+        "storeLng": 121.123456,
+        "storeLat": 31.123456
+      }
+    },
+    "StorePerson": {
+      "userId": 101,
+      "roleId": 3,
+      "username": "示例会员",
+      "realName": "合成会员",
+      "phone": null,
+      "status": 1,
+      "level": 1,
+      "avatarUrl": null,
+      "joinTime": "2026-11-27T12:00:00+08:00",
+      "expireDate": "2027-11-27"
+    },
+    "UploadImage": {
+      "imageId": "contract-example.png",
+      "url": "/uploads/avatar/contract-example.png",
+      "contentType": "image/png",
+      "width": 32,
+      "height": 32,
+      "size": 128
+    }
+  },
+  "requests": {
+    "Register": {
+      "username": "合成新会员",
+      "password": "<合成示例密码6字以上，实际测试从环境提供>",
+      "confirmPassword": "<合成示例密码6字以上，实际测试从环境提供>",
+      "phone": "13900000001",
+      "realName": null
+    },
+    "Login": {
+      "username": "示例会员",
+      "password": "<合成示例密码6字以上，实际测试从环境提供>"
+    },
+    "ProfilePatch": {
+      "intro": null,
+      "heightCm": 172.5
+    },
+    "Password": {
+      "oldPassword": "<合成示例密码6字以上，实际测试从环境提供>",
+      "newPassword": "<另一个合成示例密码>",
+      "confirmNewPassword": "<另一个合成示例密码>"
+    },
+    "AdminUserCreate": {
+      "user": {
+        "username": "合成新账号",
+        "password": "<合成示例密码6字以上，实际测试从环境提供>",
+        "roleId": 3,
+        "realName": null,
+        "phone": null,
+        "status": 1
+      },
+      "profile": {
+        "level": 0,
+        "intro": null
+      }
+    },
+    "AdminUserPatch": {
+      "user": {
+        "realName": "合成改名"
+      },
+      "profile": {
+        "intro": null
+      }
+    },
+    "AdminUserBatch": {
+      "items": [
+        {
+          "userId": 101,
+          "user": {
+            "realName": "合成改名"
+          },
+          "profile": {
+            "intro": null
+          }
+        },
+        {
+          "userId": 102,
+          "profile": {
+            "weightKg": null
+          }
+        }
+      ]
+    },
+    "StoreAssign": {
+      "storeId": 501
+    },
+    "Membership": {
+      "joinTime": "2026-11-27T12:00:00+08:00",
+      "expireDate": "2027-11-27"
+    },
+    "ScheduleCreate": {
+      "courseId": 901,
+      "coachId": 102,
+      "courseDate": "2026-12-01",
+      "startTime": "2026-12-01T08:00:00+08:00",
+      "classroomName": "示例教室",
+      "status": 1
+    },
+    "SchedulePatch": {
+      "coachId": null,
+      "classroomName": null
+    },
+    "PostCreate": {
+      "title": "合成训练分享",
+      "content": "这是契约示例，不是真实用户帖子。"
+    },
+    "CommentCreate": {
+      "content": "这是一条合成回复。",
+      "parentId": 1201
+    },
+    "ManagerStorePatch": {
+      "storeIntroduction": null,
+      "businessHours": "07:00-22:00"
+    },
+    "SloganCreate": {
+      "sloganName": "示例标语",
+      "sloganContent": "为每一次进步喝彩",
+      "sloganImageUrl": null,
+      "status": 1
+    },
+    "SloganPatch": {
+      "sloganContent": "合成修改文本"
+    },
+    "ActivityCreate": {
+      "title": "合成公开活动",
+      "eventDate": "2026-12-06",
+      "location": "示例场馆",
+      "status": "预告",
+      "description": "仅展示活动资讯，不提供报名。",
+      "tags": "训练,交流",
+      "prize": null,
+      "scale": null
+    },
+    "ActivityPatch": {
+      "title": "合成修改文本"
+    },
+    "ProvinceCreate": {
+      "provinceName": "合成省份",
+      "centerLng": 121.123456,
+      "centerLat": 31.123456
+    },
+    "ProvincePatch": {
+      "provinceName": "合成修改文本"
+    },
+    "StoreCreate": {
+      "storeName": "合成门店",
+      "storeType": 1,
+      "provinceId": 11,
+      "city": "示例市",
+      "district": null,
+      "address": "合成路示例号",
+      "storePhone": null,
+      "storeImageUrl": null,
+      "storeIntroduction": "合成门店说明",
+      "businessHours": "06:00-22:00",
+      "isOperating": 1,
+      "storeLng": 121.123456,
+      "storeLat": 31.123456
+    },
+    "StorePatch": {
+      "storeName": "合成修改文本"
+    },
+    "ActionCategoryCreate": {
+      "categoryName": "合成动作分类",
+      "categoryImageUrl": null
+    },
+    "ActionCategoryPatch": {
+      "categoryName": "合成修改文本"
+    },
+    "ActionCreate": {
+      "actionName": "合成动作",
+      "categoryId": 601,
+      "actionDifficulty": 1,
+      "actionImageUrl": null,
+      "actionSteps": "按教练指导进行演示动作",
+      "attentionPoints": "仅作契约样例",
+      "applicableEquipment": null,
+      "applicableStoreType": 1
+    },
+    "ActionPatch": {
+      "actionName": "合成修改文本"
+    },
+    "CourseCategoryCreate": {
+      "categoryName": "合成课程分类",
+      "categoryUrl": null,
+      "description": "示例分类说明",
+      "status": 1
+    },
+    "CourseCategoryPatch": {
+      "categoryName": "合成修改文本"
+    },
+    "CourseCreate": {
+      "courseName": "合成课程",
+      "categoryId": 801,
+      "courseDifficulty": 1,
+      "durationMinutes": 90,
+      "maxParticipants": 20,
+      "scheduleInfo": null,
+      "description": "示例课程说明",
+      "status": 1
+    },
+    "CoursePatch": {
+      "courseName": "合成修改文本"
+    }
+  },
+  "responses": {
+    "Profile": {
+      "code": 200,
+      "message": "操作成功",
+      "data": {
+        "profileId": 201,
+        "userId": 101,
+        "level": 1,
+        "gender": 0,
+        "birthday": "2000-01-01",
+        "heightCm": 170.25,
+        "weightKg": 65.5,
+        "avatarUrl": null,
+        "intro": "仅用于契约演示的合成档案",
+        "createTime": "2026-11-27T04:00:00Z",
+        "joinTime": "2026-11-27T12:00:00+08:00",
+        "expireDate": "2027-11-27"
+      },
+      "timestamp": "2026-11-27T04:00:00Z"
+    },
+    "Me": {
+      "code": 200,
+      "message": "操作成功",
+      "data": {
+        "user": {
+          "userId": 101,
+          "roleId": 3,
+          "username": "示例会员",
+          "realName": "合成会员",
+          "phone": null,
+          "status": 1
+        },
+        "permissions": [
+          "member:select",
+          "profile:all"
+        ]
+      },
+      "timestamp": "2026-11-27T04:00:00Z"
+    },
+    "AuthSession": {
+      "code": 200,
+      "message": "操作成功",
+      "data": {
+        "token": "<运行时动态生成的Token占位符，不可直接使用>",
+        "tokenType": "Bearer",
+        "expiresAt": "2026-11-27T06:00:00Z",
+        "user": {
+          "userId": 101,
+          "roleId": 3,
+          "username": "示例会员",
+          "realName": "合成会员",
+          "phone": null,
+          "status": 1
+        },
+        "permissions": [
+          "member:select",
+          "profile:all"
+        ]
+      },
+      "timestamp": "2026-11-27T04:00:00Z"
+    },
+    "Slogan": {
+      "code": 200,
+      "message": "操作成功",
+      "data": {
+        "sloganId": 301,
+        "sloganName": "示例标语",
+        "sloganContent": "为每一次进步喝彩",
+        "sloganImageUrl": null,
+        "status": 1
+      },
+      "timestamp": "2026-11-27T04:00:00Z"
+    },
+    "Activity": {
+      "code": 200,
+      "message": "操作成功",
+      "data": {
+        "eventId": 401,
+        "title": "合成公开活动",
+        "eventDate": "2026-12-06",
+        "location": "示例场馆",
+        "status": "预告",
+        "description": "仅展示活动资讯，不提供报名。",
+        "tags": "训练,交流",
+        "prize": null,
+        "scale": null,
+        "createdAt": "2026-11-27T04:00:00Z",
+        "updatedAt": "2026-11-27T04:00:00Z"
+      },
+      "timestamp": "2026-11-27T04:00:00Z"
+    },
+    "Province": {
+      "code": 200,
+      "message": "操作成功",
+      "data": {
+        "provinceId": 11,
+        "provinceName": "合成省份",
+        "centerLng": 121.123456,
+        "centerLat": 31.123456
+      },
+      "timestamp": "2026-11-27T04:00:00Z"
+    },
+    "Store": {
+      "code": 200,
+      "message": "操作成功",
+      "data": {
+        "storeId": 501,
+        "storeName": "合成门店",
+        "storeType": 1,
+        "provinceId": 11,
+        "provinceName": "合成省份",
+        "city": "示例市",
+        "district": null,
+        "address": "合成路示例号",
+        "storePhone": null,
+        "storeImageUrl": null,
+        "storeIntroduction": "合成门店说明",
+        "businessHours": "06:00-22:00",
+        "isOperating": 1,
+        "storeLng": 121.123456,
+        "storeLat": 31.123456
+      },
+      "timestamp": "2026-11-27T04:00:00Z"
+    },
+    "ActionCategory": {
+      "code": 200,
+      "message": "操作成功",
+      "data": {
+        "categoryId": 601,
+        "categoryName": "合成动作分类",
+        "categoryImageUrl": null
+      },
+      "timestamp": "2026-11-27T04:00:00Z"
+    },
+    "Action": {
+      "code": 200,
+      "message": "操作成功",
+      "data": {
+        "actionId": 701,
+        "actionName": "合成动作",
+        "categoryId": 601,
+        "actionDifficulty": 1,
+        "actionImageUrl": null,
+        "actionSteps": "按教练指导进行演示动作",
+        "attentionPoints": "仅作契约样例",
+        "applicableEquipment": null,
+        "applicableStoreType": 1
+      },
+      "timestamp": "2026-11-27T04:00:00Z"
+    },
+    "CourseCategory": {
+      "code": 200,
+      "message": "操作成功",
+      "data": {
+        "categoryId": 801,
+        "categoryName": "合成课程分类",
+        "categoryUrl": null,
+        "description": "示例分类说明",
+        "status": 1
+      },
+      "timestamp": "2026-11-27T04:00:00Z"
+    },
+    "Course": {
+      "code": 200,
+      "message": "操作成功",
+      "data": {
+        "courseId": 901,
+        "courseName": "合成课程",
+        "categoryId": 801,
+        "courseDifficulty": 1,
+        "durationMinutes": 90,
+        "maxParticipants": 20,
+        "scheduleInfo": null,
+        "description": "示例课程说明",
+        "status": 1
+      },
+      "timestamp": "2026-11-27T04:00:00Z"
+    },
+    "Schedule": {
+      "code": 200,
+      "message": "操作成功",
+      "data": {
+        "scheduleId": 1001,
+        "storeId": 501,
+        "courseId": 901,
+        "courseName": "合成课程",
+        "coachId": 102,
+        "coachName": "合成教练",
+        "courseDate": "2026-12-01",
+        "startTime": "2026-12-01T08:00:00+08:00",
+        "endTime": "2026-12-01T09:30:00+08:00",
+        "durationMinutes": 90,
+        "classroomName": "示例教室",
+        "status": 1,
+        "createdAt": "2026-11-27T04:00:00Z",
+        "updatedAt": "2026-11-27T04:00:00Z"
+      },
+      "timestamp": "2026-11-27T04:00:00Z"
+    },
+    "PostDetail": {
+      "code": 200,
+      "message": "操作成功",
+      "data": {
+        "postId": 1101,
+        "userId": 101,
+        "authorNickname": "合成会员",
+        "title": "合成训练分享",
+        "content": "这是契约示例，不是真实用户帖子。",
+        "likeCount": 1,
+        "commentCount": 1,
+        "createdAt": "2026-11-27T04:00:00Z",
+        "status": 1
+      },
+      "timestamp": "2026-11-27T04:00:00Z"
+    },
+    "AdminUser": {
+      "code": 200,
+      "message": "操作成功",
+      "data": {
+        "user": {
+          "userId": 101,
+          "roleId": 3,
+          "username": "示例会员",
+          "realName": "合成会员",
+          "phone": null,
+          "status": 1
+        },
+        "profile": {
+          "profileId": 201,
+          "userId": 101,
+          "level": 1,
+          "gender": 0,
+          "birthday": "2000-01-01",
+          "heightCm": 170.25,
+          "weightKg": 65.5,
+          "avatarUrl": null,
+          "intro": "仅用于契约演示的合成档案",
+          "createTime": "2026-11-27T04:00:00Z",
+          "joinTime": "2026-11-27T12:00:00+08:00",
+          "expireDate": "2027-11-27"
+        },
+        "currentStore": {
+          "storeId": 501,
+          "storeName": "合成门店",
+          "storeType": 1,
+          "provinceId": 11,
+          "provinceName": "合成省份",
+          "city": "示例市",
+          "district": null,
+          "address": "合成路示例号",
+          "storePhone": null,
+          "storeImageUrl": null,
+          "storeIntroduction": "合成门店说明",
+          "businessHours": "06:00-22:00",
+          "isOperating": 1,
+          "storeLng": 121.123456,
+          "storeLat": 31.123456
+        }
+      },
+      "timestamp": "2026-11-27T04:00:00Z"
+    },
+    "UploadImage": {
+      "code": 200,
+      "message": "操作成功",
+      "data": {
+        "imageId": "contract-example.png",
+        "url": "/uploads/avatar/contract-example.png",
+        "contentType": "image/png",
+        "width": 32,
+        "height": 32,
+        "size": 128
+      },
+      "timestamp": "2026-11-27T04:00:00Z"
+    },
+    "Page_Slogan": {
+      "code": 200,
+      "message": "操作成功",
+      "data": {
+        "records": [
+          {
+            "sloganId": 301,
+            "sloganName": "示例标语",
+            "sloganContent": "为每一次进步喝彩",
+            "sloganImageUrl": null,
+            "status": 1
+          }
+        ],
+        "total": 1,
+        "totalPages": 1,
+        "page": 1,
+        "size": 10
+      },
+      "timestamp": "2026-11-27T04:00:00Z"
+    },
+    "Page_Activity": {
+      "code": 200,
+      "message": "操作成功",
+      "data": {
+        "records": [
+          {
+            "eventId": 401,
+            "title": "合成公开活动",
+            "eventDate": "2026-12-06",
+            "location": "示例场馆",
+            "status": "预告",
+            "description": "仅展示活动资讯，不提供报名。",
+            "tags": "训练,交流",
+            "prize": null,
+            "scale": null,
+            "createdAt": "2026-11-27T04:00:00Z",
+            "updatedAt": "2026-11-27T04:00:00Z"
+          }
+        ],
+        "total": 1,
+        "totalPages": 1,
+        "page": 1,
+        "size": 10
+      },
+      "timestamp": "2026-11-27T04:00:00Z"
+    },
+    "Page_Province": {
+      "code": 200,
+      "message": "操作成功",
+      "data": {
+        "records": [
+          {
+            "provinceId": 11,
+            "provinceName": "合成省份",
+            "centerLng": 121.123456,
+            "centerLat": 31.123456
+          }
+        ],
+        "total": 1,
+        "totalPages": 1,
+        "page": 1,
+        "size": 10
+      },
+      "timestamp": "2026-11-27T04:00:00Z"
+    },
+    "Page_Store": {
+      "code": 200,
+      "message": "操作成功",
+      "data": {
+        "records": [
+          {
+            "storeId": 501,
+            "storeName": "合成门店",
+            "storeType": 1,
+            "provinceId": 11,
+            "provinceName": "合成省份",
+            "city": "示例市",
+            "district": null,
+            "address": "合成路示例号",
+            "storePhone": null,
+            "storeImageUrl": null,
+            "storeIntroduction": "合成门店说明",
+            "businessHours": "06:00-22:00",
+            "isOperating": 1,
+            "storeLng": 121.123456,
+            "storeLat": 31.123456
+          }
+        ],
+        "total": 1,
+        "totalPages": 1,
+        "page": 1,
+        "size": 10
+      },
+      "timestamp": "2026-11-27T04:00:00Z"
+    },
+    "Page_StoreRelation": {
+      "code": 200,
+      "message": "操作成功",
+      "data": {
+        "records": [
+          {
+            "id": 1402,
+            "userId": 101,
+            "roleId": 1,
+            "storeId": null,
+            "createdAt": "2026-11-27T04:00:00Z"
+          },
+          {
+            "id": 1401,
+            "userId": 101,
+            "roleId": 3,
+            "storeId": 501,
+            "createdAt": "2026-11-27T04:00:00Z"
+          }
+        ],
+        "total": 2,
+        "totalPages": 1,
+        "page": 1,
+        "size": 10
+      },
+      "timestamp": "2026-11-27T04:00:00Z"
+    },
+    "Page_ActionCategory": {
+      "code": 200,
+      "message": "操作成功",
+      "data": {
+        "records": [
+          {
+            "categoryId": 601,
+            "categoryName": "合成动作分类",
+            "categoryImageUrl": null
+          }
+        ],
+        "total": 1,
+        "totalPages": 1,
+        "page": 1,
+        "size": 10
+      },
+      "timestamp": "2026-11-27T04:00:00Z"
+    },
+    "Page_Action": {
+      "code": 200,
+      "message": "操作成功",
+      "data": {
+        "records": [
+          {
+            "actionId": 701,
+            "actionName": "合成动作",
+            "categoryId": 601,
+            "actionDifficulty": 1,
+            "actionImageUrl": null,
+            "actionSteps": "按教练指导进行演示动作",
+            "attentionPoints": "仅作契约样例",
+            "applicableEquipment": null,
+            "applicableStoreType": 1
+          }
+        ],
+        "total": 1,
+        "totalPages": 1,
+        "page": 1,
+        "size": 10
+      },
+      "timestamp": "2026-11-27T04:00:00Z"
+    },
+    "Page_CourseCategory": {
+      "code": 200,
+      "message": "操作成功",
+      "data": {
+        "records": [
+          {
+            "categoryId": 801,
+            "categoryName": "合成课程分类",
+            "categoryUrl": null,
+            "description": "示例分类说明",
+            "status": 1
+          }
+        ],
+        "total": 1,
+        "totalPages": 1,
+        "page": 1,
+        "size": 10
+      },
+      "timestamp": "2026-11-27T04:00:00Z"
+    },
+    "Page_Course": {
+      "code": 200,
+      "message": "操作成功",
+      "data": {
+        "records": [
+          {
+            "courseId": 901,
+            "courseName": "合成课程",
+            "categoryId": 801,
+            "courseDifficulty": 1,
+            "durationMinutes": 90,
+            "maxParticipants": 20,
+            "scheduleInfo": null,
+            "description": "示例课程说明",
+            "status": 1
+          }
+        ],
+        "total": 1,
+        "totalPages": 1,
+        "page": 1,
+        "size": 10
+      },
+      "timestamp": "2026-11-27T04:00:00Z"
+    },
+    "Page_Schedule": {
+      "code": 200,
+      "message": "操作成功",
+      "data": {
+        "records": [
+          {
+            "scheduleId": 1001,
+            "storeId": 501,
+            "courseId": 901,
+            "courseName": "合成课程",
+            "coachId": 102,
+            "coachName": "合成教练",
+            "courseDate": "2026-12-01",
+            "startTime": "2026-12-01T08:00:00+08:00",
+            "endTime": "2026-12-01T09:30:00+08:00",
+            "durationMinutes": 90,
+            "classroomName": "示例教室",
+            "status": 1,
+            "createdAt": "2026-11-27T04:00:00Z",
+            "updatedAt": "2026-11-27T04:00:00Z"
+          }
+        ],
+        "total": 1,
+        "totalPages": 1,
+        "page": 1,
+        "size": 10
+      },
+      "timestamp": "2026-11-27T04:00:00Z"
+    },
+    "Page_FavoriteAction": {
+      "code": 200,
+      "message": "操作成功",
+      "data": {
+        "records": [
+          {
+            "favoriteId": 1501,
+            "userId": 101,
+            "actionId": 701,
+            "createdAt": "2026-11-27T04:00:00Z",
+            "action": {
+              "actionId": 701,
+              "actionName": "合成动作",
+              "categoryId": 601,
+              "actionDifficulty": 1,
+              "actionImageUrl": null,
+              "actionSteps": "按教练指导进行演示动作",
+              "attentionPoints": "仅作契约样例",
+              "applicableEquipment": null,
+              "applicableStoreType": 1
+            }
+          }
+        ],
+        "total": 1,
+        "totalPages": 1,
+        "page": 1,
+        "size": 10
+      },
+      "timestamp": "2026-11-27T04:00:00Z"
+    },
+    "Page_FavoriteCourse": {
+      "code": 200,
+      "message": "操作成功",
+      "data": {
+        "records": [
+          {
+            "favoriteId": 1601,
+            "userId": 101,
+            "courseId": 901,
+            "createdAt": "2026-11-27T04:00:00Z",
+            "course": {
+              "courseId": 901,
+              "courseName": "合成课程",
+              "categoryId": 801,
+              "courseDifficulty": 1,
+              "durationMinutes": 90,
+              "maxParticipants": 20,
+              "scheduleInfo": null,
+              "description": "示例课程说明",
+              "status": 1
+            }
+          }
+        ],
+        "total": 1,
+        "totalPages": 1,
+        "page": 1,
+        "size": 10
+      },
+      "timestamp": "2026-11-27T04:00:00Z"
+    },
+    "Page_PostSummary": {
+      "code": 200,
+      "message": "操作成功",
+      "data": {
+        "records": [
+          {
+            "postId": 1101,
+            "userId": 101,
+            "authorNickname": "合成会员",
+            "title": "合成训练分享",
+            "likeCount": 1,
+            "commentCount": 1,
+            "createdAt": "2026-11-27T04:00:00Z",
+            "status": 1,
+            "excerpt": "这是契约示例，不是真实用户帖子。"
+          }
+        ],
+        "total": 1,
+        "totalPages": 1,
+        "page": 1,
+        "size": 10
+      },
+      "timestamp": "2026-11-27T04:00:00Z"
+    },
+    "Page_PostDetail": {
+      "code": 200,
+      "message": "操作成功",
+      "data": {
+        "records": [
+          {
+            "postId": 1101,
+            "userId": 101,
+            "authorNickname": "合成会员",
+            "title": "合成训练分享",
+            "content": "这是契约示例，不是真实用户帖子。",
+            "likeCount": 1,
+            "commentCount": 1,
+            "createdAt": "2026-11-27T04:00:00Z",
+            "status": 1
+          }
+        ],
+        "total": 1,
+        "totalPages": 1,
+        "page": 1,
+        "size": 10
+      },
+      "timestamp": "2026-11-27T04:00:00Z"
+    },
+    "Page_Comment": {
+      "code": 200,
+      "message": "操作成功",
+      "data": {
+        "records": [
+          {
+            "commentId": 1201,
+            "postId": 1101,
+            "userId": 101,
+            "authorNickname": "合成会员",
+            "parentId": null,
+            "content": "这是一条合成评论。",
+            "createdAt": "2026-11-27T04:00:00Z",
+            "status": 1
+          }
+        ],
+        "total": 1,
+        "totalPages": 1,
+        "page": 1,
+        "size": 10
+      },
+      "timestamp": "2026-11-27T04:00:00Z"
+    },
+    "Page_PostLike": {
+      "code": 200,
+      "message": "操作成功",
+      "data": {
+        "records": [
+          {
+            "likeId": 1301,
+            "postId": 1101,
+            "userId": 101,
+            "authorNickname": "合成会员",
+            "createdAt": "2026-11-27T04:00:00Z"
+          }
+        ],
+        "total": 1,
+        "totalPages": 1,
+        "page": 1,
+        "size": 10
+      },
+      "timestamp": "2026-11-27T04:00:00Z"
+    },
+    "Page_OwnLike": {
+      "code": 200,
+      "message": "操作成功",
+      "data": {
+        "records": [
+          {
+            "likeId": 1301,
+            "postId": 1101,
+            "userId": 101,
+            "createdAt": "2026-11-27T04:00:00Z",
+            "postTitle": "合成训练分享"
+          }
+        ],
+        "total": 1,
+        "totalPages": 1,
+        "page": 1,
+        "size": 10
+      },
+      "timestamp": "2026-11-27T04:00:00Z"
+    },
+    "Page_AdminUser": {
+      "code": 200,
+      "message": "操作成功",
+      "data": {
+        "records": [
+          {
+            "user": {
+              "userId": 101,
+              "roleId": 3,
+              "username": "示例会员",
+              "realName": "合成会员",
+              "phone": null,
+              "status": 1
+            },
+            "profile": {
+              "profileId": 201,
+              "userId": 101,
+              "level": 1,
+              "gender": 0,
+              "birthday": "2000-01-01",
+              "heightCm": 170.25,
+              "weightKg": 65.5,
+              "avatarUrl": null,
+              "intro": "仅用于契约演示的合成档案",
+              "createTime": "2026-11-27T04:00:00Z",
+              "joinTime": "2026-11-27T12:00:00+08:00",
+              "expireDate": "2027-11-27"
+            },
+            "currentStore": {
+              "storeId": 501,
+              "storeName": "合成门店",
+              "storeType": 1,
+              "provinceId": 11,
+              "provinceName": "合成省份",
+              "city": "示例市",
+              "district": null,
+              "address": "合成路示例号",
+              "storePhone": null,
+              "storeImageUrl": null,
+              "storeIntroduction": "合成门店说明",
+              "businessHours": "06:00-22:00",
+              "isOperating": 1,
+              "storeLng": 121.123456,
+              "storeLat": 31.123456
+            }
+          }
+        ],
+        "total": 1,
+        "totalPages": 1,
+        "page": 1,
+        "size": 10
+      },
+      "timestamp": "2026-11-27T04:00:00Z"
+    },
+    "Page_StorePerson": {
+      "code": 200,
+      "message": "操作成功",
+      "data": {
+        "records": [
+          {
+            "userId": 101,
+            "roleId": 3,
+            "username": "示例会员",
+            "realName": "合成会员",
+            "phone": null,
+            "status": 1,
+            "level": 1,
+            "avatarUrl": null,
+            "joinTime": "2026-11-27T12:00:00+08:00",
+            "expireDate": "2027-11-27"
+          }
+        ],
+        "total": 1,
+        "totalPages": 1,
+        "page": 1,
+        "size": 10
+      },
+      "timestamp": "2026-11-27T04:00:00Z"
+    },
+    "Array_Province": {
+      "code": 200,
+      "message": "操作成功",
+      "data": [
+        {
+          "provinceId": 11,
+          "provinceName": "合成省份",
+          "centerLng": 121.123456,
+          "centerLat": 31.123456
+        }
+      ],
+      "timestamp": "2026-11-27T04:00:00Z"
+    },
+    "Array_ActionCategory": {
+      "code": 200,
+      "message": "操作成功",
+      "data": [
+        {
+          "categoryId": 601,
+          "categoryName": "合成动作分类",
+          "categoryImageUrl": null
+        }
+      ],
+      "timestamp": "2026-11-27T04:00:00Z"
+    },
+    "Array_CourseCategory": {
+      "code": 200,
+      "message": "操作成功",
+      "data": [
+        {
+          "categoryId": 801,
+          "categoryName": "合成课程分类",
+          "categoryUrl": null,
+          "description": "示例分类说明",
+          "status": 1
+        }
+      ],
+      "timestamp": "2026-11-27T04:00:00Z"
+    },
+    "Null": {
+      "code": 200,
+      "message": "操作成功",
+      "data": null,
+      "timestamp": "2026-11-27T04:00:00Z"
+    },
+    "PasswordChanged": {
+      "code": 200,
+      "message": "操作成功",
+      "data": {
+        "reauthRequired": true
+      },
+      "timestamp": "2026-11-27T04:00:00Z"
+    },
+    "BatchUpdated": {
+      "code": 200,
+      "message": "操作成功",
+      "data": {
+        "updatedCount": 2,
+        "records": [
+          {
+            "user": {
+              "userId": 101,
+              "roleId": 3,
+              "username": "示例会员",
+              "realName": "合成改名",
+              "phone": null,
+              "status": 1
+            },
+            "profile": {
+              "profileId": 201,
+              "userId": 101,
+              "level": 1,
+              "gender": 0,
+              "birthday": "2000-01-01",
+              "heightCm": 170.25,
+              "weightKg": 65.5,
+              "avatarUrl": null,
+              "intro": null,
+              "createTime": "2026-11-27T04:00:00Z",
+              "joinTime": "2026-11-27T12:00:00+08:00",
+              "expireDate": "2027-11-27"
+            },
+            "currentStore": {
+              "storeId": 501,
+              "storeName": "合成门店",
+              "storeType": 1,
+              "provinceId": 11,
+              "provinceName": "合成省份",
+              "city": "示例市",
+              "district": null,
+              "address": "合成路示例号",
+              "storePhone": null,
+              "storeImageUrl": null,
+              "storeIntroduction": "合成门店说明",
+              "businessHours": "06:00-22:00",
+              "isOperating": 1,
+              "storeLng": 121.123456,
+              "storeLat": 31.123456
+            }
+          },
+          {
+            "user": {
+              "userId": 102,
+              "roleId": 4,
+              "username": "合成教练",
+              "realName": "合成会员",
+              "phone": null,
+              "status": 1
+            },
+            "profile": {
+              "profileId": 202,
+              "userId": 102,
+              "level": 1,
+              "gender": 0,
+              "birthday": "2000-01-01",
+              "heightCm": 170.25,
+              "weightKg": null,
+              "avatarUrl": null,
+              "intro": "仅用于契约演示的合成档案",
+              "createTime": "2026-11-27T04:00:00Z",
+              "joinTime": "2026-11-27T12:00:00+08:00",
+              "expireDate": "2027-11-27"
+            },
+            "currentStore": {
+              "storeId": 501,
+              "storeName": "合成门店",
+              "storeType": 1,
+              "provinceId": 11,
+              "provinceName": "合成省份",
+              "city": "示例市",
+              "district": null,
+              "address": "合成路示例号",
+              "storePhone": null,
+              "storeImageUrl": null,
+              "storeIntroduction": "合成门店说明",
+              "businessHours": "06:00-22:00",
+              "isOperating": 1,
+              "storeLng": 121.123456,
+              "storeLat": 31.123456
+            }
+          }
+        ]
+      },
+      "timestamp": "2026-11-27T04:00:00Z"
+    },
+    "StoreAssigned": {
+      "code": 200,
+      "message": "操作成功",
+      "data": {
+        "userId": 101,
+        "storeId": 501,
+        "relationId": 1401
+      },
+      "timestamp": "2026-11-27T04:00:00Z"
+    },
+    "Membership": {
+      "code": 200,
+      "message": "操作成功",
+      "data": {
+        "userId": 101,
+        "joinTime": "2026-11-27T12:00:00+08:00",
+        "expireDate": "2027-11-27"
+      },
+      "timestamp": "2026-11-27T04:00:00Z"
+    },
+    "StoreCounts": {
+      "code": 200,
+      "message": "操作成功",
+      "data": {
+        "total": 2,
+        "members": 1,
+        "coaches": 1
+      },
+      "timestamp": "2026-11-27T04:00:00Z"
+    },
+    "RoleCounts": {
+      "code": 200,
+      "message": "操作成功",
+      "data": {
+        "total": 2,
+        "records": [
+          {
+            "roleId": 1,
+            "count": 0
+          },
+          {
+            "roleId": 2,
+            "count": 0
+          },
+          {
+            "roleId": 3,
+            "count": 1
+          },
+          {
+            "roleId": 4,
+            "count": 1
+          }
+        ]
+      },
+      "timestamp": "2026-11-27T04:00:00Z"
+    },
+    "Statistics": {
+      "code": 200,
+      "message": "操作成功",
+      "data": {
+        "userTotal": 2,
+        "roleCounts": [
+          {
+            "roleId": 1,
+            "count": 0
+          },
+          {
+            "roleId": 2,
+            "count": 0
+          },
+          {
+            "roleId": 3,
+            "count": 1
+          },
+          {
+            "roleId": 4,
+            "count": 1
+          }
+        ],
+        "resourceCounts": {
+          "slogans": 1,
+          "activities": 1,
+          "storeProvinces": 1,
+          "stores": 1,
+          "actionCategories": 1,
+          "actions": 1,
+          "courseCategories": 1,
+          "courses": 1
+        }
+      },
+      "timestamp": "2026-11-27T04:00:00Z"
+    },
+    "Live": {
+      "code": 200,
+      "message": "操作成功",
+      "data": {
+        "status": "ok"
+      },
+      "timestamp": "2026-11-27T04:00:00Z"
+    },
+    "Ready": {
+      "code": 200,
+      "message": "操作成功",
+      "data": {
+        "status": "ready"
+      },
+      "timestamp": "2026-11-27T04:00:00Z"
+    },
+    "action_On": {
+      "code": 200,
+      "message": "操作成功",
+      "data": {
+        "actionId": 701,
+        "favorited": true
+      },
+      "timestamp": "2026-11-27T04:00:00Z"
+    },
+    "action_Off": {
+      "code": 200,
+      "message": "操作成功",
+      "data": {
+        "actionId": 701,
+        "favorited": false
+      },
+      "timestamp": "2026-11-27T04:00:00Z"
+    },
+    "action_Status": {
+      "code": 200,
+      "message": "操作成功",
+      "data": {
+        "records": [
+          {
+            "actionId": 701,
+            "favorited": true
+          }
+        ]
+      },
+      "timestamp": "2026-11-27T04:00:00Z"
+    },
+    "course_On": {
+      "code": 200,
+      "message": "操作成功",
+      "data": {
+        "courseId": 901,
+        "favorited": true
+      },
+      "timestamp": "2026-11-27T04:00:00Z"
+    },
+    "course_Off": {
+      "code": 200,
+      "message": "操作成功",
+      "data": {
+        "courseId": 901,
+        "favorited": false
+      },
+      "timestamp": "2026-11-27T04:00:00Z"
+    },
+    "course_Status": {
+      "code": 200,
+      "message": "操作成功",
+      "data": {
+        "records": [
+          {
+            "courseId": 901,
+            "favorited": true
+          }
+        ]
+      },
+      "timestamp": "2026-11-27T04:00:00Z"
+    },
+    "Like_On": {
+      "code": 200,
+      "message": "操作成功",
+      "data": {
+        "postId": 1101,
+        "liked": true,
+        "likeCount": 1
+      },
+      "timestamp": "2026-11-27T04:00:00Z"
+    },
+    "Like_Off": {
+      "code": 200,
+      "message": "操作成功",
+      "data": {
+        "postId": 1101,
+        "liked": false,
+        "likeCount": 0
+      },
+      "timestamp": "2026-11-27T04:00:00Z"
+    },
+    "LikeStatus": {
+      "code": 200,
+      "message": "操作成功",
+      "data": {
+        "records": [
+          {
+            "postId": 1101,
+            "liked": true
+          }
+        ]
+      },
+      "timestamp": "2026-11-27T04:00:00Z"
+    },
+    "Error_400": {
+      "code": 400,
+      "message": "请求参数无效",
+      "data": null,
+      "timestamp": "2026-11-27T04:00:00Z"
+    },
+    "Error_401": {
+      "code": 401,
+      "message": "登录状态无效",
+      "data": null,
+      "timestamp": "2026-11-27T04:00:00Z"
+    },
+    "Error_403": {
+      "code": 403,
+      "message": "没有操作权限",
+      "data": null,
+      "timestamp": "2026-11-27T04:00:00Z"
+    },
+    "Error_404": {
+      "code": 404,
+      "message": "资源不存在",
+      "data": null,
+      "timestamp": "2026-11-27T04:00:00Z"
+    },
+    "Error_405": {
+      "code": 405,
+      "message": "请求方法不支持",
+      "data": null,
+      "timestamp": "2026-11-27T04:00:00Z"
+    },
+    "Error_409": {
+      "code": 409,
+      "message": "操作与当前状态冲突",
+      "data": null,
+      "timestamp": "2026-11-27T04:00:00Z"
+    },
+    "Error_413": {
+      "code": 413,
+      "message": "文件超过大小限制",
+      "data": null,
+      "timestamp": "2026-11-27T04:00:00Z"
+    },
+    "Error_415": {
+      "code": 415,
+      "message": "仅支持有效PNG或JPEG图片",
+      "data": null,
+      "timestamp": "2026-11-27T04:00:00Z"
+    },
+    "Error_429": {
+      "code": 429,
+      "message": "请求过于频繁",
+      "data": null,
+      "timestamp": "2026-11-27T04:00:00Z"
+    },
+    "Error_500": {
+      "code": 500,
+      "message": "服务内部错误",
+      "data": null,
+      "timestamp": "2026-11-27T04:00:00Z"
+    },
+    "Error_503": {
+      "code": 503,
+      "message": "服务暂不可用",
+      "data": null,
+      "timestamp": "2026-11-27T04:00:00Z"
+    },
+    "Error_507": {
+      "code": 507,
+      "message": "图片存储空间不足",
+      "data": null,
+      "timestamp": "2026-11-27T04:00:00Z"
+    },
+    "RegisteredUser": {
+      "code": 200,
+      "message": "操作成功",
+      "data": {
+        "userId": 103,
+        "roleId": 3,
+        "username": "合成新会员",
+        "realName": null,
+        "phone": "13900000001",
+        "status": 1
+      },
+      "timestamp": "2026-11-27T04:00:00Z"
+    },
+    "ProfilePatched": {
+      "code": 200,
+      "message": "操作成功",
+      "data": {
+        "user": {
+          "userId": 101,
+          "roleId": 3,
+          "username": "示例会员",
+          "realName": "合成会员",
+          "phone": null,
+          "status": 1
+        },
+        "profile": {
+          "profileId": 201,
+          "userId": 101,
+          "level": 1,
+          "gender": 0,
+          "birthday": "2000-01-01",
+          "heightCm": 172.5,
+          "weightKg": 65.5,
+          "avatarUrl": null,
+          "intro": null,
+          "createTime": "2026-11-27T04:00:00Z",
+          "joinTime": "2026-11-27T12:00:00+08:00",
+          "expireDate": "2027-11-27"
+        },
+        "reauthRequired": false
+      },
+      "timestamp": "2026-11-27T04:00:00Z"
+    },
+    "AdminUserCreated": {
+      "code": 200,
+      "message": "操作成功",
+      "data": {
+        "user": {
+          "username": "合成新账号",
+          "roleId": 3,
+          "realName": null,
+          "phone": null,
+          "status": 1,
+          "userId": 104
+        },
+        "profile": {
+          "profileId": 204,
+          "userId": 104,
+          "level": 0,
+          "gender": null,
+          "birthday": null,
+          "heightCm": null,
+          "weightKg": null,
+          "avatarUrl": null,
+          "intro": null,
+          "createTime": "2026-11-27T04:00:00Z",
+          "joinTime": null,
+          "expireDate": null
+        },
+        "currentStore": null
+      },
+      "timestamp": "2026-11-27T04:00:00Z"
+    },
+    "AdminUserPatched": {
+      "code": 200,
+      "message": "操作成功",
+      "data": {
+        "user": {
+          "userId": 101,
+          "roleId": 3,
+          "username": "示例会员",
+          "realName": "合成改名",
+          "phone": null,
+          "status": 1
+        },
+        "profile": {
+          "profileId": 201,
+          "userId": 101,
+          "level": 1,
+          "gender": 0,
+          "birthday": "2000-01-01",
+          "heightCm": 170.25,
+          "weightKg": 65.5,
+          "avatarUrl": null,
+          "intro": null,
+          "createTime": "2026-11-27T04:00:00Z",
+          "joinTime": "2026-11-27T12:00:00+08:00",
+          "expireDate": "2027-11-27"
+        },
+        "currentStore": {
+          "storeId": 501,
+          "storeName": "合成门店",
+          "storeType": 1,
+          "provinceId": 11,
+          "provinceName": "合成省份",
+          "city": "示例市",
+          "district": null,
+          "address": "合成路示例号",
+          "storePhone": null,
+          "storeImageUrl": null,
+          "storeIntroduction": "合成门店说明",
+          "businessHours": "06:00-22:00",
+          "isOperating": 1,
+          "storeLng": 121.123456,
+          "storeLat": 31.123456
+        }
+      },
+      "timestamp": "2026-11-27T04:00:00Z"
+    },
+    "ManagerStorePatched": {
+      "code": 200,
+      "message": "操作成功",
+      "data": {
+        "storeId": 501,
+        "storeName": "合成门店",
+        "storeType": 1,
+        "provinceId": 11,
+        "provinceName": "合成省份",
+        "city": "示例市",
+        "district": null,
+        "address": "合成路示例号",
+        "storePhone": null,
+        "storeImageUrl": null,
+        "storeIntroduction": null,
+        "businessHours": "07:00-22:00",
+        "isOperating": 1,
+        "storeLng": 121.123456,
+        "storeLat": 31.123456
+      },
+      "timestamp": "2026-11-27T04:00:00Z"
+    },
+    "SchedulePatched": {
+      "code": 200,
+      "message": "操作成功",
+      "data": {
+        "scheduleId": 1001,
+        "storeId": 501,
+        "courseId": 901,
+        "courseName": "合成课程",
+        "coachId": null,
+        "coachName": null,
+        "courseDate": "2026-12-01",
+        "startTime": "2026-12-01T08:00:00+08:00",
+        "endTime": "2026-12-01T09:30:00+08:00",
+        "durationMinutes": 90,
+        "classroomName": null,
+        "status": 1,
+        "createdAt": "2026-11-27T04:00:00Z",
+        "updatedAt": "2026-11-27T04:00:00Z"
+      },
+      "timestamp": "2026-11-27T04:00:00Z"
+    },
+    "CommentCreated": {
+      "code": 200,
+      "message": "操作成功",
+      "data": {
+        "commentId": 1202,
+        "postId": 1101,
+        "userId": 101,
+        "authorNickname": "合成会员",
+        "parentId": 1201,
+        "content": "这是一条合成回复。",
+        "createdAt": "2026-11-27T04:00:00Z",
+        "status": 1
+      },
+      "timestamp": "2026-11-27T04:00:00Z"
+    },
+    "SloganPatched": {
+      "code": 200,
+      "message": "操作成功",
+      "data": {
+        "sloganId": 301,
+        "sloganName": "示例标语",
+        "sloganContent": "合成修改文本",
+        "sloganImageUrl": null,
+        "status": 1
+      },
+      "timestamp": "2026-11-27T04:00:00Z"
+    },
+    "ActivityPatched": {
+      "code": 200,
+      "message": "操作成功",
+      "data": {
+        "eventId": 401,
+        "title": "合成修改文本",
+        "eventDate": "2026-12-06",
+        "location": "示例场馆",
+        "status": "预告",
+        "description": "仅展示活动资讯，不提供报名。",
+        "tags": "训练,交流",
+        "prize": null,
+        "scale": null,
+        "createdAt": "2026-11-27T04:00:00Z",
+        "updatedAt": "2026-11-27T04:00:00Z"
+      },
+      "timestamp": "2026-11-27T04:00:00Z"
+    },
+    "ProvincePatched": {
+      "code": 200,
+      "message": "操作成功",
+      "data": {
+        "provinceId": 11,
+        "provinceName": "合成修改文本",
+        "centerLng": 121.123456,
+        "centerLat": 31.123456
+      },
+      "timestamp": "2026-11-27T04:00:00Z"
+    },
+    "StorePatched": {
+      "code": 200,
+      "message": "操作成功",
+      "data": {
+        "storeId": 501,
+        "storeName": "合成修改文本",
+        "storeType": 1,
+        "provinceId": 11,
+        "provinceName": "合成省份",
+        "city": "示例市",
+        "district": null,
+        "address": "合成路示例号",
+        "storePhone": null,
+        "storeImageUrl": null,
+        "storeIntroduction": "合成门店说明",
+        "businessHours": "06:00-22:00",
+        "isOperating": 1,
+        "storeLng": 121.123456,
+        "storeLat": 31.123456
+      },
+      "timestamp": "2026-11-27T04:00:00Z"
+    },
+    "ActionCategoryPatched": {
+      "code": 200,
+      "message": "操作成功",
+      "data": {
+        "categoryId": 601,
+        "categoryName": "合成修改文本",
+        "categoryImageUrl": null
+      },
+      "timestamp": "2026-11-27T04:00:00Z"
+    },
+    "ActionPatched": {
+      "code": 200,
+      "message": "操作成功",
+      "data": {
+        "actionId": 701,
+        "actionName": "合成修改文本",
+        "categoryId": 601,
+        "actionDifficulty": 1,
+        "actionImageUrl": null,
+        "actionSteps": "按教练指导进行演示动作",
+        "attentionPoints": "仅作契约样例",
+        "applicableEquipment": null,
+        "applicableStoreType": 1
+      },
+      "timestamp": "2026-11-27T04:00:00Z"
+    },
+    "CourseCategoryPatched": {
+      "code": 200,
+      "message": "操作成功",
+      "data": {
+        "categoryId": 801,
+        "categoryName": "合成修改文本",
+        "categoryUrl": null,
+        "description": "示例分类说明",
+        "status": 1
+      },
+      "timestamp": "2026-11-27T04:00:00Z"
+    },
+    "CoursePatched": {
+      "code": 200,
+      "message": "操作成功",
+      "data": {
+        "courseId": 901,
+        "courseName": "合成修改文本",
+        "categoryId": 801,
+        "courseDifficulty": 1,
+        "durationMinutes": 90,
+        "maxParticipants": 20,
+        "scheduleInfo": null,
+        "description": "示例课程说明",
+        "status": 1
+      },
+      "timestamp": "2026-11-27T04:00:00Z"
+    }
+  },
+  "endpoints": [
+    {
+      "id": "E001",
+      "method": "GET",
+      "path": "/api/admin/action-categories",
+      "request": {
+        "path": "/api/admin/action-categories",
+        "pathParameters": {},
+        "query": {
+          "page": 1,
+          "size": 10
+        },
+        "headers": {
+          "Authorization": "Bearer <运行时有效Token占位符>"
+        },
+        "bodyMode": "none"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/Page_ActionCategory"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_401"
+      }
+    },
+    {
+      "id": "E002",
+      "method": "POST",
+      "path": "/api/admin/action-categories",
+      "request": {
+        "path": "/api/admin/action-categories",
+        "pathParameters": {},
+        "query": {},
+        "headers": {
+          "Authorization": "Bearer <运行时有效Token占位符>",
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/requests/ActionCategoryCreate"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/ActionCategory"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_401"
+      }
+    },
+    {
+      "id": "E003",
+      "method": "DELETE",
+      "path": "/api/admin/action-categories/{categoryId}",
+      "request": {
+        "path": "/api/admin/action-categories/601",
+        "pathParameters": {
+          "categoryId": 601
+        },
+        "query": {},
+        "headers": {
+          "Authorization": "Bearer <运行时有效Token占位符>"
+        },
+        "bodyMode": "none"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/Null"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_401"
+      }
+    },
+    {
+      "id": "E004",
+      "method": "GET",
+      "path": "/api/admin/action-categories/{categoryId}",
+      "request": {
+        "path": "/api/admin/action-categories/601",
+        "pathParameters": {
+          "categoryId": 601
+        },
+        "query": {},
+        "headers": {
+          "Authorization": "Bearer <运行时有效Token占位符>"
+        },
+        "bodyMode": "none"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/ActionCategory"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_401"
+      }
+    },
+    {
+      "id": "E005",
+      "method": "PATCH",
+      "path": "/api/admin/action-categories/{categoryId}",
+      "request": {
+        "path": "/api/admin/action-categories/601",
+        "pathParameters": {
+          "categoryId": 601
+        },
+        "query": {},
+        "headers": {
+          "Authorization": "Bearer <运行时有效Token占位符>",
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/requests/ActionCategoryPatch"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/ActionCategoryPatched"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_401"
+      }
+    },
+    {
+      "id": "E006",
+      "method": "GET",
+      "path": "/api/admin/actions",
+      "request": {
+        "path": "/api/admin/actions",
+        "pathParameters": {},
+        "query": {
+          "page": 1,
+          "size": 10
+        },
+        "headers": {
+          "Authorization": "Bearer <运行时有效Token占位符>"
+        },
+        "bodyMode": "none"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/Page_Action"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_401"
+      }
+    },
+    {
+      "id": "E007",
+      "method": "POST",
+      "path": "/api/admin/actions",
+      "request": {
+        "path": "/api/admin/actions",
+        "pathParameters": {},
+        "query": {},
+        "headers": {
+          "Authorization": "Bearer <运行时有效Token占位符>",
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/requests/ActionCreate"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/Action"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_401"
+      }
+    },
+    {
+      "id": "E008",
+      "method": "DELETE",
+      "path": "/api/admin/actions/{actionId}",
+      "request": {
+        "path": "/api/admin/actions/701",
+        "pathParameters": {
+          "actionId": 701
+        },
+        "query": {},
+        "headers": {
+          "Authorization": "Bearer <运行时有效Token占位符>"
+        },
+        "bodyMode": "none"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/Null"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_401"
+      }
+    },
+    {
+      "id": "E009",
+      "method": "GET",
+      "path": "/api/admin/actions/{actionId}",
+      "request": {
+        "path": "/api/admin/actions/701",
+        "pathParameters": {
+          "actionId": 701
+        },
+        "query": {},
+        "headers": {
+          "Authorization": "Bearer <运行时有效Token占位符>"
+        },
+        "bodyMode": "none"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/Action"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_401"
+      }
+    },
+    {
+      "id": "E010",
+      "method": "PATCH",
+      "path": "/api/admin/actions/{actionId}",
+      "request": {
+        "path": "/api/admin/actions/701",
+        "pathParameters": {
+          "actionId": 701
+        },
+        "query": {},
+        "headers": {
+          "Authorization": "Bearer <运行时有效Token占位符>",
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/requests/ActionPatch"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/ActionPatched"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_401"
+      }
+    },
+    {
+      "id": "E011",
+      "method": "GET",
+      "path": "/api/admin/activities",
+      "request": {
+        "path": "/api/admin/activities",
+        "pathParameters": {},
+        "query": {
+          "page": 1,
+          "size": 10
+        },
+        "headers": {
+          "Authorization": "Bearer <运行时有效Token占位符>"
+        },
+        "bodyMode": "none"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/Page_Activity"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_401"
+      }
+    },
+    {
+      "id": "E012",
+      "method": "POST",
+      "path": "/api/admin/activities",
+      "request": {
+        "path": "/api/admin/activities",
+        "pathParameters": {},
+        "query": {},
+        "headers": {
+          "Authorization": "Bearer <运行时有效Token占位符>",
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/requests/ActivityCreate"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/Activity"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_401"
+      }
+    },
+    {
+      "id": "E013",
+      "method": "DELETE",
+      "path": "/api/admin/activities/{eventId}",
+      "request": {
+        "path": "/api/admin/activities/401",
+        "pathParameters": {
+          "eventId": 401
+        },
+        "query": {},
+        "headers": {
+          "Authorization": "Bearer <运行时有效Token占位符>"
+        },
+        "bodyMode": "none"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/Null"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_401"
+      }
+    },
+    {
+      "id": "E014",
+      "method": "GET",
+      "path": "/api/admin/activities/{eventId}",
+      "request": {
+        "path": "/api/admin/activities/401",
+        "pathParameters": {
+          "eventId": 401
+        },
+        "query": {},
+        "headers": {
+          "Authorization": "Bearer <运行时有效Token占位符>"
+        },
+        "bodyMode": "none"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/Activity"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_401"
+      }
+    },
+    {
+      "id": "E015",
+      "method": "PATCH",
+      "path": "/api/admin/activities/{eventId}",
+      "request": {
+        "path": "/api/admin/activities/401",
+        "pathParameters": {
+          "eventId": 401
+        },
+        "query": {},
+        "headers": {
+          "Authorization": "Bearer <运行时有效Token占位符>",
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/requests/ActivityPatch"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/ActivityPatched"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_401"
+      }
+    },
+    {
+      "id": "E016",
+      "method": "GET",
+      "path": "/api/admin/course-categories",
+      "request": {
+        "path": "/api/admin/course-categories",
+        "pathParameters": {},
+        "query": {
+          "page": 1,
+          "size": 10
+        },
+        "headers": {
+          "Authorization": "Bearer <运行时有效Token占位符>"
+        },
+        "bodyMode": "none"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/Page_CourseCategory"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_401"
+      }
+    },
+    {
+      "id": "E017",
+      "method": "POST",
+      "path": "/api/admin/course-categories",
+      "request": {
+        "path": "/api/admin/course-categories",
+        "pathParameters": {},
+        "query": {},
+        "headers": {
+          "Authorization": "Bearer <运行时有效Token占位符>",
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/requests/CourseCategoryCreate"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/CourseCategory"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_401"
+      }
+    },
+    {
+      "id": "E018",
+      "method": "DELETE",
+      "path": "/api/admin/course-categories/{categoryId}",
+      "request": {
+        "path": "/api/admin/course-categories/801",
+        "pathParameters": {
+          "categoryId": 801
+        },
+        "query": {},
+        "headers": {
+          "Authorization": "Bearer <运行时有效Token占位符>"
+        },
+        "bodyMode": "none"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/Null"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_401"
+      }
+    },
+    {
+      "id": "E019",
+      "method": "GET",
+      "path": "/api/admin/course-categories/{categoryId}",
+      "request": {
+        "path": "/api/admin/course-categories/801",
+        "pathParameters": {
+          "categoryId": 801
+        },
+        "query": {},
+        "headers": {
+          "Authorization": "Bearer <运行时有效Token占位符>"
+        },
+        "bodyMode": "none"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/CourseCategory"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_401"
+      }
+    },
+    {
+      "id": "E020",
+      "method": "PATCH",
+      "path": "/api/admin/course-categories/{categoryId}",
+      "request": {
+        "path": "/api/admin/course-categories/801",
+        "pathParameters": {
+          "categoryId": 801
+        },
+        "query": {},
+        "headers": {
+          "Authorization": "Bearer <运行时有效Token占位符>",
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/requests/CourseCategoryPatch"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/CourseCategoryPatched"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_401"
+      }
+    },
+    {
+      "id": "E021",
+      "method": "GET",
+      "path": "/api/admin/courses",
+      "request": {
+        "path": "/api/admin/courses",
+        "pathParameters": {},
+        "query": {
+          "page": 1,
+          "size": 10
+        },
+        "headers": {
+          "Authorization": "Bearer <运行时有效Token占位符>"
+        },
+        "bodyMode": "none"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/Page_Course"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_401"
+      }
+    },
+    {
+      "id": "E022",
+      "method": "POST",
+      "path": "/api/admin/courses",
+      "request": {
+        "path": "/api/admin/courses",
+        "pathParameters": {},
+        "query": {},
+        "headers": {
+          "Authorization": "Bearer <运行时有效Token占位符>",
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/requests/CourseCreate"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/Course"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_401"
+      }
+    },
+    {
+      "id": "E023",
+      "method": "DELETE",
+      "path": "/api/admin/courses/{courseId}",
+      "request": {
+        "path": "/api/admin/courses/901",
+        "pathParameters": {
+          "courseId": 901
+        },
+        "query": {},
+        "headers": {
+          "Authorization": "Bearer <运行时有效Token占位符>"
+        },
+        "bodyMode": "none"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/Null"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_401"
+      }
+    },
+    {
+      "id": "E024",
+      "method": "GET",
+      "path": "/api/admin/courses/{courseId}",
+      "request": {
+        "path": "/api/admin/courses/901",
+        "pathParameters": {
+          "courseId": 901
+        },
+        "query": {},
+        "headers": {
+          "Authorization": "Bearer <运行时有效Token占位符>"
+        },
+        "bodyMode": "none"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/Course"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_401"
+      }
+    },
+    {
+      "id": "E025",
+      "method": "PATCH",
+      "path": "/api/admin/courses/{courseId}",
+      "request": {
+        "path": "/api/admin/courses/901",
+        "pathParameters": {
+          "courseId": 901
+        },
+        "query": {},
+        "headers": {
+          "Authorization": "Bearer <运行时有效Token占位符>",
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/requests/CoursePatch"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/CoursePatched"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_401"
+      }
+    },
+    {
+      "id": "E026",
+      "method": "GET",
+      "path": "/api/admin/slogans",
+      "request": {
+        "path": "/api/admin/slogans",
+        "pathParameters": {},
+        "query": {
+          "page": 1,
+          "size": 10
+        },
+        "headers": {
+          "Authorization": "Bearer <运行时有效Token占位符>"
+        },
+        "bodyMode": "none"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/Page_Slogan"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_401"
+      }
+    },
+    {
+      "id": "E027",
+      "method": "POST",
+      "path": "/api/admin/slogans",
+      "request": {
+        "path": "/api/admin/slogans",
+        "pathParameters": {},
+        "query": {},
+        "headers": {
+          "Authorization": "Bearer <运行时有效Token占位符>",
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/requests/SloganCreate"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/Slogan"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_401"
+      }
+    },
+    {
+      "id": "E028",
+      "method": "DELETE",
+      "path": "/api/admin/slogans/{sloganId}",
+      "request": {
+        "path": "/api/admin/slogans/301",
+        "pathParameters": {
+          "sloganId": 301
+        },
+        "query": {},
+        "headers": {
+          "Authorization": "Bearer <运行时有效Token占位符>"
+        },
+        "bodyMode": "none"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/Null"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_401"
+      }
+    },
+    {
+      "id": "E029",
+      "method": "GET",
+      "path": "/api/admin/slogans/{sloganId}",
+      "request": {
+        "path": "/api/admin/slogans/301",
+        "pathParameters": {
+          "sloganId": 301
+        },
+        "query": {},
+        "headers": {
+          "Authorization": "Bearer <运行时有效Token占位符>"
+        },
+        "bodyMode": "none"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/Slogan"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_401"
+      }
+    },
+    {
+      "id": "E030",
+      "method": "PATCH",
+      "path": "/api/admin/slogans/{sloganId}",
+      "request": {
+        "path": "/api/admin/slogans/301",
+        "pathParameters": {
+          "sloganId": 301
+        },
+        "query": {},
+        "headers": {
+          "Authorization": "Bearer <运行时有效Token占位符>",
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/requests/SloganPatch"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/SloganPatched"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_401"
+      }
+    },
+    {
+      "id": "E031",
+      "method": "GET",
+      "path": "/api/admin/statistics",
+      "request": {
+        "path": "/api/admin/statistics",
+        "pathParameters": {},
+        "query": {},
+        "headers": {
+          "Authorization": "Bearer <运行时有效Token占位符>"
+        },
+        "bodyMode": "none"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/Statistics"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_401"
+      }
+    },
+    {
+      "id": "E032",
+      "method": "GET",
+      "path": "/api/admin/store-provinces",
+      "request": {
+        "path": "/api/admin/store-provinces",
+        "pathParameters": {},
+        "query": {
+          "page": 1,
+          "size": 10
+        },
+        "headers": {
+          "Authorization": "Bearer <运行时有效Token占位符>"
+        },
+        "bodyMode": "none"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/Page_Province"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_401"
+      }
+    },
+    {
+      "id": "E033",
+      "method": "POST",
+      "path": "/api/admin/store-provinces",
+      "request": {
+        "path": "/api/admin/store-provinces",
+        "pathParameters": {},
+        "query": {},
+        "headers": {
+          "Authorization": "Bearer <运行时有效Token占位符>",
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/requests/ProvinceCreate"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/Province"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_401"
+      }
+    },
+    {
+      "id": "E034",
+      "method": "DELETE",
+      "path": "/api/admin/store-provinces/{provinceId}",
+      "request": {
+        "path": "/api/admin/store-provinces/11",
+        "pathParameters": {
+          "provinceId": 11
+        },
+        "query": {},
+        "headers": {
+          "Authorization": "Bearer <运行时有效Token占位符>"
+        },
+        "bodyMode": "none"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/Null"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_401"
+      }
+    },
+    {
+      "id": "E035",
+      "method": "GET",
+      "path": "/api/admin/store-provinces/{provinceId}",
+      "request": {
+        "path": "/api/admin/store-provinces/11",
+        "pathParameters": {
+          "provinceId": 11
+        },
+        "query": {},
+        "headers": {
+          "Authorization": "Bearer <运行时有效Token占位符>"
+        },
+        "bodyMode": "none"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/Province"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_401"
+      }
+    },
+    {
+      "id": "E036",
+      "method": "PATCH",
+      "path": "/api/admin/store-provinces/{provinceId}",
+      "request": {
+        "path": "/api/admin/store-provinces/11",
+        "pathParameters": {
+          "provinceId": 11
+        },
+        "query": {},
+        "headers": {
+          "Authorization": "Bearer <运行时有效Token占位符>",
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/requests/ProvincePatch"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/ProvincePatched"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_401"
+      }
+    },
+    {
+      "id": "E037",
+      "method": "GET",
+      "path": "/api/admin/stores",
+      "request": {
+        "path": "/api/admin/stores",
+        "pathParameters": {},
+        "query": {
+          "page": 1,
+          "size": 10
+        },
+        "headers": {
+          "Authorization": "Bearer <运行时有效Token占位符>"
+        },
+        "bodyMode": "none"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/Page_Store"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_401"
+      }
+    },
+    {
+      "id": "E038",
+      "method": "POST",
+      "path": "/api/admin/stores",
+      "request": {
+        "path": "/api/admin/stores",
+        "pathParameters": {},
+        "query": {},
+        "headers": {
+          "Authorization": "Bearer <运行时有效Token占位符>",
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/requests/StoreCreate"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/Store"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_401"
+      }
+    },
+    {
+      "id": "E039",
+      "method": "DELETE",
+      "path": "/api/admin/stores/{storeId}",
+      "request": {
+        "path": "/api/admin/stores/501",
+        "pathParameters": {
+          "storeId": 501
+        },
+        "query": {},
+        "headers": {
+          "Authorization": "Bearer <运行时有效Token占位符>"
+        },
+        "bodyMode": "none"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/Null"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_401"
+      }
+    },
+    {
+      "id": "E040",
+      "method": "GET",
+      "path": "/api/admin/stores/{storeId}",
+      "request": {
+        "path": "/api/admin/stores/501",
+        "pathParameters": {
+          "storeId": 501
+        },
+        "query": {},
+        "headers": {
+          "Authorization": "Bearer <运行时有效Token占位符>"
+        },
+        "bodyMode": "none"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/Store"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_401"
+      }
+    },
+    {
+      "id": "E041",
+      "method": "PATCH",
+      "path": "/api/admin/stores/{storeId}",
+      "request": {
+        "path": "/api/admin/stores/501",
+        "pathParameters": {
+          "storeId": 501
+        },
+        "query": {},
+        "headers": {
+          "Authorization": "Bearer <运行时有效Token占位符>",
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/requests/StorePatch"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/StorePatched"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_401"
+      }
+    },
+    {
+      "id": "E042",
+      "method": "GET",
+      "path": "/api/admin/users",
+      "request": {
+        "path": "/api/admin/users",
+        "pathParameters": {},
+        "query": {
+          "page": 1,
+          "size": 10,
+          "status": "all"
+        },
+        "headers": {
+          "Authorization": "Bearer <运行时有效Token占位符>"
+        },
+        "bodyMode": "none"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/Page_AdminUser"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_401"
+      }
+    },
+    {
+      "id": "E043",
+      "method": "POST",
+      "path": "/api/admin/users",
+      "request": {
+        "path": "/api/admin/users",
+        "pathParameters": {},
+        "query": {},
+        "headers": {
+          "Authorization": "Bearer <运行时有效Token占位符>",
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/requests/AdminUserCreate"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/AdminUserCreated"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_401"
+      }
+    },
+    {
+      "id": "E044",
+      "method": "PATCH",
+      "path": "/api/admin/users/batch",
+      "request": {
+        "path": "/api/admin/users/batch",
+        "pathParameters": {},
+        "query": {},
+        "headers": {
+          "Authorization": "Bearer <运行时有效Token占位符>",
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/requests/AdminUserBatch"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/BatchUpdated"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_401"
+      }
+    },
+    {
+      "id": "E045",
+      "method": "GET",
+      "path": "/api/admin/users/role-counts",
+      "request": {
+        "path": "/api/admin/users/role-counts",
+        "pathParameters": {},
+        "query": {
+          "status": "all"
+        },
+        "headers": {
+          "Authorization": "Bearer <运行时有效Token占位符>"
+        },
+        "bodyMode": "none"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/RoleCounts"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_401"
+      }
+    },
+    {
+      "id": "E046",
+      "method": "DELETE",
+      "path": "/api/admin/users/{userId}",
+      "request": {
+        "path": "/api/admin/users/101",
+        "pathParameters": {
+          "userId": 101
+        },
+        "query": {},
+        "headers": {
+          "Authorization": "Bearer <运行时有效Token占位符>"
+        },
+        "bodyMode": "none"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/Null"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_401"
+      }
+    },
+    {
+      "id": "E047",
+      "method": "GET",
+      "path": "/api/admin/users/{userId}",
+      "request": {
+        "path": "/api/admin/users/101",
+        "pathParameters": {
+          "userId": 101
+        },
+        "query": {},
+        "headers": {
+          "Authorization": "Bearer <运行时有效Token占位符>"
+        },
+        "bodyMode": "none"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/AdminUser"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_401"
+      }
+    },
+    {
+      "id": "E048",
+      "method": "PATCH",
+      "path": "/api/admin/users/{userId}",
+      "request": {
+        "path": "/api/admin/users/101",
+        "pathParameters": {
+          "userId": 101
+        },
+        "query": {},
+        "headers": {
+          "Authorization": "Bearer <运行时有效Token占位符>",
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/requests/AdminUserPatch"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/AdminUserPatched"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_401"
+      }
+    },
+    {
+      "id": "E049",
+      "method": "PUT",
+      "path": "/api/admin/users/{userId}/store",
+      "request": {
+        "path": "/api/admin/users/101/store",
+        "pathParameters": {
+          "userId": 101
+        },
+        "query": {},
+        "headers": {
+          "Authorization": "Bearer <运行时有效Token占位符>",
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/requests/StoreAssign"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/StoreAssigned"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_401"
+      }
+    },
+    {
+      "id": "E050",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "request": {
+        "path": "/api/auth/login",
+        "pathParameters": {},
+        "query": {},
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/requests/Login"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/AuthSession"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_400"
+      }
+    },
+    {
+      "id": "E051",
+      "method": "POST",
+      "path": "/api/auth/logout",
+      "request": {
+        "path": "/api/auth/logout",
+        "pathParameters": {},
+        "query": {},
+        "headers": {
+          "Authorization": "Bearer <运行时有效Token占位符>"
+        },
+        "bodyMode": "none"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/Null"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_401"
+      }
+    },
+    {
+      "id": "E052",
+      "method": "POST",
+      "path": "/api/auth/refresh",
+      "request": {
+        "path": "/api/auth/refresh",
+        "pathParameters": {},
+        "query": {},
+        "headers": {
+          "Authorization": "Bearer <运行时有效Token占位符>"
+        },
+        "bodyMode": "none"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/AuthSession"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_401"
+      }
+    },
+    {
+      "id": "E053",
+      "method": "POST",
+      "path": "/api/auth/register",
+      "request": {
+        "path": "/api/auth/register",
+        "pathParameters": {},
+        "query": {},
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/requests/Register"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/RegisteredUser"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_400"
+      }
+    },
+    {
+      "id": "E054",
+      "method": "POST",
+      "path": "/api/forum/posts",
+      "request": {
+        "path": "/api/forum/posts",
+        "pathParameters": {},
+        "query": {},
+        "headers": {
+          "Authorization": "Bearer <运行时有效Token占位符>",
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/requests/PostCreate"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/PostDetail"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_401"
+      }
+    },
+    {
+      "id": "E055",
+      "method": "POST",
+      "path": "/api/forum/posts/{postId}/comments",
+      "request": {
+        "path": "/api/forum/posts/1101/comments",
+        "pathParameters": {
+          "postId": 1101
+        },
+        "query": {},
+        "headers": {
+          "Authorization": "Bearer <运行时有效Token占位符>",
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/requests/CommentCreate"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/CommentCreated"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_401"
+      }
+    },
+    {
+      "id": "E056",
+      "method": "DELETE",
+      "path": "/api/forum/posts/{postId}/like",
+      "request": {
+        "path": "/api/forum/posts/1101/like",
+        "pathParameters": {
+          "postId": 1101
+        },
+        "query": {},
+        "headers": {
+          "Authorization": "Bearer <运行时有效Token占位符>"
+        },
+        "bodyMode": "none"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/Like_Off"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_401"
+      }
+    },
+    {
+      "id": "E057",
+      "method": "PUT",
+      "path": "/api/forum/posts/{postId}/like",
+      "request": {
+        "path": "/api/forum/posts/1101/like",
+        "pathParameters": {
+          "postId": 1101
+        },
+        "query": {},
+        "headers": {
+          "Authorization": "Bearer <运行时有效Token占位符>"
+        },
+        "bodyMode": "none"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/Like_On"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_401"
+      }
+    },
+    {
+      "id": "E058",
+      "method": "GET",
+      "path": "/api/health/live",
+      "request": {
+        "path": "/api/health/live",
+        "pathParameters": {},
+        "query": {},
+        "headers": {},
+        "bodyMode": "none"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/Live"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_400"
+      }
+    },
+    {
+      "id": "E059",
+      "method": "GET",
+      "path": "/api/health/ready",
+      "request": {
+        "path": "/api/health/ready",
+        "pathParameters": {},
+        "query": {},
+        "headers": {},
+        "bodyMode": "none"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/Ready"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_503"
+      }
+    },
+    {
+      "id": "E060",
+      "method": "GET",
+      "path": "/api/index/action-categories",
+      "request": {
+        "path": "/api/index/action-categories",
+        "pathParameters": {},
+        "query": {},
+        "headers": {},
+        "bodyMode": "none"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/Array_ActionCategory"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_400"
+      }
+    },
+    {
+      "id": "E061",
+      "method": "GET",
+      "path": "/api/index/actions",
+      "request": {
+        "path": "/api/index/actions",
+        "pathParameters": {},
+        "query": {
+          "page": 1,
+          "size": 10,
+          "categoryId": 601,
+          "actionDifficulty": 1,
+          "keyword": "合成"
+        },
+        "headers": {},
+        "bodyMode": "none"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/Page_Action"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_400"
+      }
+    },
+    {
+      "id": "E062",
+      "method": "GET",
+      "path": "/api/index/actions/{actionId}",
+      "request": {
+        "path": "/api/index/actions/701",
+        "pathParameters": {
+          "actionId": 701
+        },
+        "query": {},
+        "headers": {},
+        "bodyMode": "none"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/Action"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_400"
+      }
+    },
+    {
+      "id": "E063",
+      "method": "GET",
+      "path": "/api/index/activities",
+      "request": {
+        "path": "/api/index/activities",
+        "pathParameters": {},
+        "query": {
+          "page": 1,
+          "size": 10
+        },
+        "headers": {},
+        "bodyMode": "none"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/Page_Activity"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_400"
+      }
+    },
+    {
+      "id": "E064",
+      "method": "GET",
+      "path": "/api/index/activities/{eventId}",
+      "request": {
+        "path": "/api/index/activities/401",
+        "pathParameters": {
+          "eventId": 401
+        },
+        "query": {},
+        "headers": {},
+        "bodyMode": "none"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/Activity"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_400"
+      }
+    },
+    {
+      "id": "E065",
+      "method": "GET",
+      "path": "/api/index/course-categories",
+      "request": {
+        "path": "/api/index/course-categories",
+        "pathParameters": {},
+        "query": {},
+        "headers": {},
+        "bodyMode": "none"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/Array_CourseCategory"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_400"
+      }
+    },
+    {
+      "id": "E066",
+      "method": "GET",
+      "path": "/api/index/courses",
+      "request": {
+        "path": "/api/index/courses",
+        "pathParameters": {},
+        "query": {
+          "page": 1,
+          "size": 10
+        },
+        "headers": {},
+        "bodyMode": "none"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/Page_Course"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_400"
+      }
+    },
+    {
+      "id": "E067",
+      "method": "GET",
+      "path": "/api/index/courses/{courseId}",
+      "request": {
+        "path": "/api/index/courses/901",
+        "pathParameters": {
+          "courseId": 901
+        },
+        "query": {},
+        "headers": {},
+        "bodyMode": "none"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/Course"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_400"
+      }
+    },
+    {
+      "id": "E068",
+      "method": "GET",
+      "path": "/api/index/forum/posts",
+      "request": {
+        "path": "/api/index/forum/posts",
+        "pathParameters": {},
+        "query": {
+          "page": 1,
+          "size": 10
+        },
+        "headers": {},
+        "bodyMode": "none"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/Page_PostSummary"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_400"
+      }
+    },
+    {
+      "id": "E069",
+      "method": "GET",
+      "path": "/api/index/forum/posts/{postId}",
+      "request": {
+        "path": "/api/index/forum/posts/1101",
+        "pathParameters": {
+          "postId": 1101
+        },
+        "query": {},
+        "headers": {},
+        "bodyMode": "none"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/PostDetail"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_400"
+      }
+    },
+    {
+      "id": "E070",
+      "method": "GET",
+      "path": "/api/index/forum/posts/{postId}/comments",
+      "request": {
+        "path": "/api/index/forum/posts/1101/comments",
+        "pathParameters": {
+          "postId": 1101
+        },
+        "query": {
+          "page": 1,
+          "size": 10
+        },
+        "headers": {},
+        "bodyMode": "none"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/Page_Comment"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_400"
+      }
+    },
+    {
+      "id": "E071",
+      "method": "GET",
+      "path": "/api/index/forum/posts/{postId}/likes",
+      "request": {
+        "path": "/api/index/forum/posts/1101/likes",
+        "pathParameters": {
+          "postId": 1101
+        },
+        "query": {
+          "page": 1,
+          "size": 10
+        },
+        "headers": {},
+        "bodyMode": "none"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/Page_PostLike"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_400"
+      }
+    },
+    {
+      "id": "E072",
+      "method": "GET",
+      "path": "/api/index/provinces",
+      "request": {
+        "path": "/api/index/provinces",
+        "pathParameters": {},
+        "query": {},
+        "headers": {},
+        "bodyMode": "none"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/Array_Province"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_400"
+      }
+    },
+    {
+      "id": "E073",
+      "method": "GET",
+      "path": "/api/index/slogans",
+      "request": {
+        "path": "/api/index/slogans",
+        "pathParameters": {},
+        "query": {
+          "page": 1,
+          "size": 10
+        },
+        "headers": {},
+        "bodyMode": "none"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/Page_Slogan"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_400"
+      }
+    },
+    {
+      "id": "E074",
+      "method": "GET",
+      "path": "/api/index/stores",
+      "request": {
+        "path": "/api/index/stores",
+        "pathParameters": {},
+        "query": {
+          "page": 1,
+          "size": 10
+        },
+        "headers": {},
+        "bodyMode": "none"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/Page_Store"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_400"
+      }
+    },
+    {
+      "id": "E075",
+      "method": "GET",
+      "path": "/api/index/stores/{storeId}",
+      "request": {
+        "path": "/api/index/stores/501",
+        "pathParameters": {
+          "storeId": 501
+        },
+        "query": {},
+        "headers": {},
+        "bodyMode": "none"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/Store"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_400"
+      }
+    },
+    {
+      "id": "E076",
+      "method": "PUT",
+      "path": "/api/manager/members/{userId}/membership",
+      "request": {
+        "path": "/api/manager/members/101/membership",
+        "pathParameters": {
+          "userId": 101
+        },
+        "query": {},
+        "headers": {
+          "Authorization": "Bearer <运行时有效Token占位符>",
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/requests/Membership"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/Membership"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_401"
+      }
+    },
+    {
+      "id": "E077",
+      "method": "GET",
+      "path": "/api/manager/store",
+      "request": {
+        "path": "/api/manager/store",
+        "pathParameters": {},
+        "query": {},
+        "headers": {
+          "Authorization": "Bearer <运行时有效Token占位符>"
+        },
+        "bodyMode": "none"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/Store"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_401"
+      }
+    },
+    {
+      "id": "E078",
+      "method": "PATCH",
+      "path": "/api/manager/store",
+      "request": {
+        "path": "/api/manager/store",
+        "pathParameters": {},
+        "query": {},
+        "headers": {
+          "Authorization": "Bearer <运行时有效Token占位符>",
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/requests/ManagerStorePatch"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/ManagerStorePatched"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_401"
+      }
+    },
+    {
+      "id": "E079",
+      "method": "GET",
+      "path": "/api/manager/store-course-schedules",
+      "request": {
+        "path": "/api/manager/store-course-schedules",
+        "pathParameters": {},
+        "query": {
+          "page": 1,
+          "size": 10,
+          "fromDate": "2026-12-01",
+          "toDate": "2026-12-07",
+          "status": "all"
+        },
+        "headers": {
+          "Authorization": "Bearer <运行时有效Token占位符>"
+        },
+        "bodyMode": "none"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/Page_Schedule"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_401"
+      }
+    },
+    {
+      "id": "E080",
+      "method": "POST",
+      "path": "/api/manager/store-course-schedules",
+      "request": {
+        "path": "/api/manager/store-course-schedules",
+        "pathParameters": {},
+        "query": {},
+        "headers": {
+          "Authorization": "Bearer <运行时有效Token占位符>",
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/requests/ScheduleCreate"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/Schedule"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_401"
+      }
+    },
+    {
+      "id": "E081",
+      "method": "DELETE",
+      "path": "/api/manager/store-course-schedules/{scheduleId}",
+      "request": {
+        "path": "/api/manager/store-course-schedules/1001",
+        "pathParameters": {
+          "scheduleId": 1001
+        },
+        "query": {},
+        "headers": {
+          "Authorization": "Bearer <运行时有效Token占位符>"
+        },
+        "bodyMode": "none"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/Null"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_401"
+      }
+    },
+    {
+      "id": "E082",
+      "method": "GET",
+      "path": "/api/manager/store-course-schedules/{scheduleId}",
+      "request": {
+        "path": "/api/manager/store-course-schedules/1001",
+        "pathParameters": {
+          "scheduleId": 1001
+        },
+        "query": {},
+        "headers": {
+          "Authorization": "Bearer <运行时有效Token占位符>"
+        },
+        "bodyMode": "none"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/Schedule"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_401"
+      }
+    },
+    {
+      "id": "E083",
+      "method": "PATCH",
+      "path": "/api/manager/store-course-schedules/{scheduleId}",
+      "request": {
+        "path": "/api/manager/store-course-schedules/1001",
+        "pathParameters": {
+          "scheduleId": 1001
+        },
+        "query": {},
+        "headers": {
+          "Authorization": "Bearer <运行时有效Token占位符>",
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/requests/SchedulePatch"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/SchedulePatched"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_401"
+      }
+    },
+    {
+      "id": "E084",
+      "method": "GET",
+      "path": "/api/manager/store/user-counts",
+      "request": {
+        "path": "/api/manager/store/user-counts",
+        "pathParameters": {},
+        "query": {
+          "status": "1"
+        },
+        "headers": {
+          "Authorization": "Bearer <运行时有效Token占位符>"
+        },
+        "bodyMode": "none"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/StoreCounts"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_401"
+      }
+    },
+    {
+      "id": "E085",
+      "method": "GET",
+      "path": "/api/manager/store/users",
+      "request": {
+        "path": "/api/manager/store/users",
+        "pathParameters": {},
+        "query": {
+          "page": 1,
+          "size": 10,
+          "status": "1"
+        },
+        "headers": {
+          "Authorization": "Bearer <运行时有效Token占位符>"
+        },
+        "bodyMode": "none"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/Page_StorePerson"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_401"
+      }
+    },
+    {
+      "id": "E086",
+      "method": "GET",
+      "path": "/api/me",
+      "request": {
+        "path": "/api/me",
+        "pathParameters": {},
+        "query": {},
+        "headers": {
+          "Authorization": "Bearer <运行时有效Token占位符>"
+        },
+        "bodyMode": "none"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/Me"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_401"
+      }
+    },
+    {
+      "id": "E087",
+      "method": "GET",
+      "path": "/api/me/action-favorites",
+      "request": {
+        "path": "/api/me/action-favorites",
+        "pathParameters": {},
+        "query": {
+          "page": 1,
+          "size": 10
+        },
+        "headers": {
+          "Authorization": "Bearer <运行时有效Token占位符>"
+        },
+        "bodyMode": "none"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/Page_FavoriteAction"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_401"
+      }
+    },
+    {
+      "id": "E088",
+      "method": "GET",
+      "path": "/api/me/action-favorites/status",
+      "request": {
+        "path": "/api/me/action-favorites/status",
+        "pathParameters": {},
+        "query": {
+          "ids": "701"
+        },
+        "headers": {
+          "Authorization": "Bearer <运行时有效Token占位符>"
+        },
+        "bodyMode": "none"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/action_Status"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_401"
+      }
+    },
+    {
+      "id": "E089",
+      "method": "DELETE",
+      "path": "/api/me/action-favorites/{actionId}",
+      "request": {
+        "path": "/api/me/action-favorites/701",
+        "pathParameters": {
+          "actionId": 701
+        },
+        "query": {},
+        "headers": {
+          "Authorization": "Bearer <运行时有效Token占位符>"
+        },
+        "bodyMode": "none"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/action_Off"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_401"
+      }
+    },
+    {
+      "id": "E090",
+      "method": "PUT",
+      "path": "/api/me/action-favorites/{actionId}",
+      "request": {
+        "path": "/api/me/action-favorites/701",
+        "pathParameters": {
+          "actionId": 701
+        },
+        "query": {},
+        "headers": {
+          "Authorization": "Bearer <运行时有效Token占位符>"
+        },
+        "bodyMode": "none"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/action_On"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_401"
+      }
+    },
+    {
+      "id": "E091",
+      "method": "GET",
+      "path": "/api/me/course-favorites",
+      "request": {
+        "path": "/api/me/course-favorites",
+        "pathParameters": {},
+        "query": {
+          "page": 1,
+          "size": 10
+        },
+        "headers": {
+          "Authorization": "Bearer <运行时有效Token占位符>"
+        },
+        "bodyMode": "none"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/Page_FavoriteCourse"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_401"
+      }
+    },
+    {
+      "id": "E092",
+      "method": "GET",
+      "path": "/api/me/course-favorites/status",
+      "request": {
+        "path": "/api/me/course-favorites/status",
+        "pathParameters": {},
+        "query": {
+          "ids": "901"
+        },
+        "headers": {
+          "Authorization": "Bearer <运行时有效Token占位符>"
+        },
+        "bodyMode": "none"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/course_Status"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_401"
+      }
+    },
+    {
+      "id": "E093",
+      "method": "DELETE",
+      "path": "/api/me/course-favorites/{courseId}",
+      "request": {
+        "path": "/api/me/course-favorites/901",
+        "pathParameters": {
+          "courseId": 901
+        },
+        "query": {},
+        "headers": {
+          "Authorization": "Bearer <运行时有效Token占位符>"
+        },
+        "bodyMode": "none"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/course_Off"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_401"
+      }
+    },
+    {
+      "id": "E094",
+      "method": "PUT",
+      "path": "/api/me/course-favorites/{courseId}",
+      "request": {
+        "path": "/api/me/course-favorites/901",
+        "pathParameters": {
+          "courseId": 901
+        },
+        "query": {},
+        "headers": {
+          "Authorization": "Bearer <运行时有效Token占位符>"
+        },
+        "bodyMode": "none"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/course_On"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_401"
+      }
+    },
+    {
+      "id": "E095",
+      "method": "GET",
+      "path": "/api/me/forum/comments",
+      "request": {
+        "path": "/api/me/forum/comments",
+        "pathParameters": {},
+        "query": {
+          "page": 1,
+          "size": 10
+        },
+        "headers": {
+          "Authorization": "Bearer <运行时有效Token占位符>"
+        },
+        "bodyMode": "none"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/Page_Comment"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_401"
+      }
+    },
+    {
+      "id": "E096",
+      "method": "GET",
+      "path": "/api/me/forum/like-status",
+      "request": {
+        "path": "/api/me/forum/like-status",
+        "pathParameters": {},
+        "query": {
+          "postIds": "1101"
+        },
+        "headers": {
+          "Authorization": "Bearer <运行时有效Token占位符>"
+        },
+        "bodyMode": "none"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/LikeStatus"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_401"
+      }
+    },
+    {
+      "id": "E097",
+      "method": "GET",
+      "path": "/api/me/forum/likes",
+      "request": {
+        "path": "/api/me/forum/likes",
+        "pathParameters": {},
+        "query": {
+          "page": 1,
+          "size": 10
+        },
+        "headers": {
+          "Authorization": "Bearer <运行时有效Token占位符>"
+        },
+        "bodyMode": "none"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/Page_OwnLike"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_401"
+      }
+    },
+    {
+      "id": "E098",
+      "method": "GET",
+      "path": "/api/me/forum/posts",
+      "request": {
+        "path": "/api/me/forum/posts",
+        "pathParameters": {},
+        "query": {
+          "page": 1,
+          "size": 10
+        },
+        "headers": {
+          "Authorization": "Bearer <运行时有效Token占位符>"
+        },
+        "bodyMode": "none"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/Page_PostDetail"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_401"
+      }
+    },
+    {
+      "id": "E099",
+      "method": "PUT",
+      "path": "/api/me/password",
+      "request": {
+        "path": "/api/me/password",
+        "pathParameters": {},
+        "query": {},
+        "headers": {
+          "Authorization": "Bearer <运行时有效Token占位符>",
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/requests/Password"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/PasswordChanged"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_401"
+      }
+    },
+    {
+      "id": "E100",
+      "method": "GET",
+      "path": "/api/me/profile",
+      "request": {
+        "path": "/api/me/profile",
+        "pathParameters": {},
+        "query": {},
+        "headers": {
+          "Authorization": "Bearer <运行时有效Token占位符>"
+        },
+        "bodyMode": "none"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/Profile"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_401"
+      }
+    },
+    {
+      "id": "E101",
+      "method": "PATCH",
+      "path": "/api/me/profile",
+      "request": {
+        "path": "/api/me/profile",
+        "pathParameters": {},
+        "query": {},
+        "headers": {
+          "Authorization": "Bearer <运行时有效Token占位符>",
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/requests/ProfilePatch"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/ProfilePatched"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_401"
+      }
+    },
+    {
+      "id": "E102",
+      "method": "GET",
+      "path": "/api/me/store",
+      "request": {
+        "path": "/api/me/store",
+        "pathParameters": {},
+        "query": {},
+        "headers": {
+          "Authorization": "Bearer <运行时有效Token占位符>"
+        },
+        "bodyMode": "none"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/Store"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_401"
+      }
+    },
+    {
+      "id": "E103",
+      "method": "GET",
+      "path": "/api/me/store-course-schedules",
+      "request": {
+        "path": "/api/me/store-course-schedules",
+        "pathParameters": {},
+        "query": {
+          "page": 1,
+          "size": 10,
+          "fromDate": "2026-12-01",
+          "toDate": "2026-12-07"
+        },
+        "headers": {
+          "Authorization": "Bearer <运行时有效Token占位符>"
+        },
+        "bodyMode": "none"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/Page_Schedule"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_401"
+      }
+    },
+    {
+      "id": "E104",
+      "method": "GET",
+      "path": "/api/me/store-relations",
+      "request": {
+        "path": "/api/me/store-relations",
+        "pathParameters": {},
+        "query": {
+          "page": 1,
+          "size": 10
+        },
+        "headers": {
+          "Authorization": "Bearer <运行时有效Token占位符>"
+        },
+        "bodyMode": "none"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/Page_StoreRelation"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_401"
+      }
+    },
+    {
+      "id": "E105",
+      "method": "POST",
+      "path": "/api/uploads/images",
+      "request": {
+        "path": "/api/uploads/images",
+        "pathParameters": {},
+        "query": {},
+        "headers": {
+          "Authorization": "Bearer <运行时有效Token占位符>"
+        },
+        "bodyMode": "multipart",
+        "multipart": {
+          "file": {
+            "fileName": "synthetic.png",
+            "contentType": "image/png",
+            "fixture": "由测试现场生成32x32合法PNG，非真实用户图片"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyMode": "json",
+        "body": {
+          "$ref": "#/responses/UploadImage"
+        }
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_401"
+      }
+    },
+    {
+      "id": "E106",
+      "method": "GET",
+      "path": "/avatar/{imageId}",
+      "request": {
+        "path": "/avatar/contract-example.png",
+        "pathParameters": {
+          "imageId": "contract-example.png"
+        },
+        "query": {},
+        "headers": {},
+        "bodyMode": "none"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "image/png",
+          "Content-Length": "128"
+        },
+        "bodyMode": "binary",
+        "bodyExample": "<合法PNG二进制，非JSON文本>"
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_404"
+      }
+    },
+    {
+      "id": "E107",
+      "method": "HEAD",
+      "path": "/avatar/{imageId}",
+      "request": {
+        "path": "/avatar/contract-example.png",
+        "pathParameters": {
+          "imageId": "contract-example.png"
+        },
+        "query": {},
+        "headers": {},
+        "bodyMode": "none"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "image/png",
+          "Content-Length": "128"
+        },
+        "bodyMode": "none",
+        "bodyExample": null
+      },
+      "errorExample": {
+        "status": 404,
+        "headers": {},
+        "bodyMode": "none"
+      }
+    },
+    {
+      "id": "E108",
+      "method": "GET",
+      "path": "/uploads/avatar/{imageId}",
+      "request": {
+        "path": "/uploads/avatar/contract-example.png",
+        "pathParameters": {
+          "imageId": "contract-example.png"
+        },
+        "query": {},
+        "headers": {},
+        "bodyMode": "none"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "image/png",
+          "Content-Length": "128"
+        },
+        "bodyMode": "binary",
+        "bodyExample": "<合法PNG二进制，非JSON文本>"
+      },
+      "errorExample": {
+        "$ref": "#/responses/Error_404"
+      }
+    },
+    {
+      "id": "E109",
+      "method": "HEAD",
+      "path": "/uploads/avatar/{imageId}",
+      "request": {
+        "path": "/uploads/avatar/contract-example.png",
+        "pathParameters": {
+          "imageId": "contract-example.png"
+        },
+        "query": {},
+        "headers": {},
+        "bodyMode": "none"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "image/png",
+          "Content-Length": "128"
+        },
+        "bodyMode": "none",
+        "bodyExample": null
+      },
+      "errorExample": {
+        "status": 404,
+        "headers": {},
+        "bodyMode": "none"
+      }
+    }
+  ]
+}
