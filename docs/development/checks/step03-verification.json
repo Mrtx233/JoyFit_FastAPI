@@ -1,0 +1,566 @@
+{
+  "step": "03",
+  "checkedAt": "2026-11-27T15:49:41.356700+08:00",
+  "timezone": "Asia/Shanghai",
+  "parentCommit": "ee45c3cde96126d73ae8ecc085f65a6f1b09d9c3",
+  "runtime": {
+    "python": "3.12.9",
+    "sqlite": "3.45.3"
+  },
+  "schema": {
+    "businessAndSecurityTables": 21,
+    "alembicAndInternalTablesCounted": false,
+    "numericIntegerPrimaryKeys": 20,
+    "textPrimaryKeyException": "sys_token_revocation.token_hash",
+    "constraints": {
+      "primaryKey": 21,
+      "unique": 10,
+      "check": 147,
+      "foreignKey": 23,
+      "explicitIndexes": 33
+    },
+    "totalConstraintsExcludingNotNull": 201,
+    "revision": "0001",
+    "foreignKeyViolations": 0,
+    "pragma": {
+      "foreign_keys": 1,
+      "busy_timeout": 5000,
+      "journal_mode": "wal"
+    },
+    "seeded": false,
+    "inventory": [
+      {
+        "table": "sys_permission",
+        "columns": [
+          "id",
+          "permission_code",
+          "permission_name",
+          "menu_path"
+        ],
+        "primaryKey": [
+          "id"
+        ],
+        "uniqueConstraints": [
+          "uq_sys_permission_code"
+        ],
+        "checkConstraintCount": 4,
+        "foreignKeyCount": 0,
+        "indexes": []
+      },
+      {
+        "table": "sys_role",
+        "columns": [
+          "id",
+          "role_code",
+          "role_name"
+        ],
+        "primaryKey": [
+          "id"
+        ],
+        "uniqueConstraints": [
+          "uq_sys_role_code"
+        ],
+        "checkConstraintCount": 4,
+        "foreignKeyCount": 0,
+        "indexes": []
+      },
+      {
+        "table": "sys_role_permission",
+        "columns": [
+          "id",
+          "role_id",
+          "permission_id"
+        ],
+        "primaryKey": [
+          "id"
+        ],
+        "uniqueConstraints": [
+          "uq_sys_role_permission_pair"
+        ],
+        "checkConstraintCount": 3,
+        "foreignKeyCount": 2,
+        "indexes": [
+          "ix_sys_role_permission_permission"
+        ]
+      },
+      {
+        "table": "sys_token_revocation",
+        "columns": [
+          "token_hash",
+          "expires_at"
+        ],
+        "primaryKey": [
+          "token_hash"
+        ],
+        "uniqueConstraints": [],
+        "checkConstraintCount": 2,
+        "foreignKeyCount": 0,
+        "indexes": [
+          "ix_sys_token_revocation_expiry"
+        ]
+      },
+      {
+        "table": "sys_user",
+        "columns": [
+          "user_id",
+          "role_id",
+          "username",
+          "username_key",
+          "password",
+          "real_name",
+          "phone",
+          "status",
+          "auth_version"
+        ],
+        "primaryKey": [
+          "user_id"
+        ],
+        "uniqueConstraints": [
+          "uq_sys_user_phone",
+          "uq_sys_user_username_key"
+        ],
+        "checkConstraintCount": 10,
+        "foreignKeyCount": 1,
+        "indexes": [
+          "ix_sys_user_role_status"
+        ]
+      },
+      {
+        "table": "sys_user_profile",
+        "columns": [
+          "profile_id",
+          "user_id",
+          "level",
+          "gender",
+          "birthday",
+          "height_cm_x100",
+          "weight_kg_x100",
+          "avatar_url",
+          "intro",
+          "create_time",
+          "join_time",
+          "expire_date"
+        ],
+        "primaryKey": [
+          "profile_id"
+        ],
+        "uniqueConstraints": [
+          "uq_sys_user_profile_user"
+        ],
+        "checkConstraintCount": 13,
+        "foreignKeyCount": 1,
+        "indexes": []
+      },
+      {
+        "table": "t_action",
+        "columns": [
+          "action_id",
+          "action_name",
+          "category_id",
+          "action_difficulty",
+          "action_image_url",
+          "action_steps",
+          "attention_points",
+          "applicable_equipment",
+          "applicable_store_type"
+        ],
+        "primaryKey": [
+          "action_id"
+        ],
+        "uniqueConstraints": [],
+        "checkConstraintCount": 9,
+        "foreignKeyCount": 1,
+        "indexes": [
+          "ix_t_action_difficulty_page",
+          "ix_t_action_filter"
+        ]
+      },
+      {
+        "table": "t_action_category",
+        "columns": [
+          "category_id",
+          "category_name",
+          "category_image_url"
+        ],
+        "primaryKey": [
+          "category_id"
+        ],
+        "uniqueConstraints": [],
+        "checkConstraintCount": 3,
+        "foreignKeyCount": 0,
+        "indexes": []
+      },
+      {
+        "table": "t_activity_event",
+        "columns": [
+          "event_id",
+          "title",
+          "event_date",
+          "location",
+          "status",
+          "description",
+          "tags",
+          "prize",
+          "scale",
+          "updated_at",
+          "created_at"
+        ],
+        "primaryKey": [
+          "event_id"
+        ],
+        "uniqueConstraints": [],
+        "checkConstraintCount": 11,
+        "foreignKeyCount": 0,
+        "indexes": [
+          "ix_t_activity_event_page"
+        ]
+      },
+      {
+        "table": "t_course",
+        "columns": [
+          "course_id",
+          "course_name",
+          "category_id",
+          "course_difficulty",
+          "duration_minutes",
+          "max_participants",
+          "schedule_info",
+          "description",
+          "status"
+        ],
+        "primaryKey": [
+          "course_id"
+        ],
+        "uniqueConstraints": [],
+        "checkConstraintCount": 9,
+        "foreignKeyCount": 1,
+        "indexes": [
+          "ix_t_course_category",
+          "ix_t_course_filter",
+          "ix_t_course_public_page"
+        ]
+      },
+      {
+        "table": "t_course_category",
+        "columns": [
+          "category_id",
+          "category_name",
+          "category_url",
+          "description",
+          "status"
+        ],
+        "primaryKey": [
+          "category_id"
+        ],
+        "uniqueConstraints": [],
+        "checkConstraintCount": 5,
+        "foreignKeyCount": 0,
+        "indexes": [
+          "ix_t_course_category_public"
+        ]
+      },
+      {
+        "table": "t_forum_comment",
+        "columns": [
+          "comment_id",
+          "post_id",
+          "user_id",
+          "parent_id",
+          "content",
+          "status",
+          "created_at"
+        ],
+        "primaryKey": [
+          "comment_id"
+        ],
+        "uniqueConstraints": [
+          "uq_t_forum_comment_post_comment"
+        ],
+        "checkConstraintCount": 8,
+        "foreignKeyCount": 3,
+        "indexes": [
+          "ix_t_forum_comment_parent",
+          "ix_t_forum_comment_post_page",
+          "ix_t_forum_comment_user_page"
+        ]
+      },
+      {
+        "table": "t_forum_like",
+        "columns": [
+          "like_id",
+          "post_id",
+          "user_id",
+          "created_at"
+        ],
+        "primaryKey": [
+          "like_id"
+        ],
+        "uniqueConstraints": [
+          "uq_t_forum_like_post_user"
+        ],
+        "checkConstraintCount": 4,
+        "foreignKeyCount": 2,
+        "indexes": [
+          "ix_t_forum_like_post_page",
+          "ix_t_forum_like_user_page"
+        ]
+      },
+      {
+        "table": "t_forum_post",
+        "columns": [
+          "post_id",
+          "user_id",
+          "title",
+          "content",
+          "like_count",
+          "comment_count",
+          "status",
+          "created_at"
+        ],
+        "primaryKey": [
+          "post_id"
+        ],
+        "uniqueConstraints": [],
+        "checkConstraintCount": 8,
+        "foreignKeyCount": 1,
+        "indexes": [
+          "ix_t_forum_post_public_page",
+          "ix_t_forum_post_user_page"
+        ]
+      },
+      {
+        "table": "t_slogan_info",
+        "columns": [
+          "slogan_id",
+          "slogan_name",
+          "slogan_content",
+          "slogan_image_url",
+          "status"
+        ],
+        "primaryKey": [
+          "slogan_id"
+        ],
+        "uniqueConstraints": [],
+        "checkConstraintCount": 5,
+        "foreignKeyCount": 0,
+        "indexes": [
+          "ix_t_slogan_info_public_page"
+        ]
+      },
+      {
+        "table": "t_store",
+        "columns": [
+          "store_id",
+          "store_name",
+          "store_type",
+          "province_id",
+          "province_name",
+          "city",
+          "district",
+          "address",
+          "store_phone",
+          "store_image_url",
+          "store_introduction",
+          "business_hours",
+          "is_operating",
+          "store_lng_x1e6",
+          "store_lat_x1e6"
+        ],
+        "primaryKey": [
+          "store_id"
+        ],
+        "uniqueConstraints": [],
+        "checkConstraintCount": 16,
+        "foreignKeyCount": 1,
+        "indexes": [
+          "ix_t_store_province_type",
+          "ix_t_store_public_page",
+          "ix_t_store_type_page"
+        ]
+      },
+      {
+        "table": "t_store_course_schedule",
+        "columns": [
+          "schedule_id",
+          "store_id",
+          "course_id",
+          "coach_id",
+          "course_date",
+          "start_time",
+          "end_time",
+          "duration_minutes",
+          "classroom_name",
+          "status",
+          "updated_at",
+          "created_at"
+        ],
+        "primaryKey": [
+          "schedule_id"
+        ],
+        "uniqueConstraints": [],
+        "checkConstraintCount": 15,
+        "foreignKeyCount": 3,
+        "indexes": [
+          "ix_t_store_course_schedule_coach_conflict",
+          "ix_t_store_course_schedule_course_time",
+          "ix_t_store_course_schedule_room_conflict",
+          "ix_t_store_course_schedule_store_date",
+          "uq_t_store_course_schedule_active_start"
+        ]
+      },
+      {
+        "table": "t_store_province",
+        "columns": [
+          "province_id",
+          "province_name",
+          "center_lng_x1e6",
+          "center_lat_x1e6"
+        ],
+        "primaryKey": [
+          "province_id"
+        ],
+        "uniqueConstraints": [],
+        "checkConstraintCount": 5,
+        "foreignKeyCount": 0,
+        "indexes": []
+      },
+      {
+        "table": "y_user_action_favorite",
+        "columns": [
+          "favorite_id",
+          "user_id",
+          "action_id",
+          "created_at"
+        ],
+        "primaryKey": [
+          "favorite_id"
+        ],
+        "uniqueConstraints": [
+          "uq_y_user_action_favorite_pair"
+        ],
+        "checkConstraintCount": 4,
+        "foreignKeyCount": 2,
+        "indexes": [
+          "ix_y_user_action_favorite_action",
+          "ix_y_user_action_favorite_page"
+        ]
+      },
+      {
+        "table": "y_user_course_favorite",
+        "columns": [
+          "favorite_id",
+          "user_id",
+          "course_id",
+          "created_at"
+        ],
+        "primaryKey": [
+          "favorite_id"
+        ],
+        "uniqueConstraints": [
+          "uq_y_user_course_favorite_pair"
+        ],
+        "checkConstraintCount": 4,
+        "foreignKeyCount": 2,
+        "indexes": [
+          "ix_y_user_course_favorite_course",
+          "ix_y_user_course_favorite_page"
+        ]
+      },
+      {
+        "table": "y_user_store",
+        "columns": [
+          "id",
+          "user_id",
+          "role_id",
+          "store_id",
+          "created_at"
+        ],
+        "primaryKey": [
+          "id"
+        ],
+        "uniqueConstraints": [],
+        "checkConstraintCount": 5,
+        "foreignKeyCount": 3,
+        "indexes": [
+          "ix_y_user_store_role",
+          "ix_y_user_store_store_latest",
+          "ix_y_user_store_user_latest"
+        ]
+      }
+    ]
+  },
+  "validation": {
+    "backend": {
+      "command": "./scripts/Test-Backend.ps1",
+      "formatFiles": 36,
+      "ruff": "passed",
+      "mypySourceFiles": 32,
+      "mypy": "passed",
+      "pytestPassed": 192,
+      "pytestFailed": 0,
+      "warnings": 1,
+      "warning": "Starlette TestClient HTTPX deprecation (retained)"
+    },
+    "databaseTestFiles": {
+      "passed": 155,
+      "failed": 0,
+      "evidence": "formal Alembic on isolated real SQLite files",
+      "scope": [
+        "upgrade and replay",
+        "deep/cyclic comment downgrade and rebuild",
+        "upgrade/downgrade failure atomicity",
+        "independent connection pragmas",
+        "request session rollback",
+        "unique/check/fk/restrict",
+        "precise decimals and timezone/calendar boundaries",
+        "schedule datetime overflow",
+        "query index prefixes and EXPLAIN"
+      ]
+    },
+    "frontend": {
+      "format": "passed",
+      "lint": "passed",
+      "typecheck": "passed",
+      "vitestFiles": 2,
+      "vitestPassed": 10,
+      "build": "passed",
+      "newBrowserRun": false
+    },
+    "realHttp": {
+      "beforeMigrationReady": 503,
+      "afterMigrationReady": 200,
+      "directAndViteProxy": true,
+      "foreignCwdMigration": true,
+      "repeatedUpgrade": true,
+      "alembicCheck": "No new upgrade operations detected.",
+      "processIdentityCleanup": "passed",
+      "testPortsClosed": true
+    },
+    "ddlReview": {
+      "legacyTablesAndColumnsMapped": true,
+      "modelAndFrozenMigrationMatch": true,
+      "allForeignKeysRestrict": true
+    }
+  },
+  "lockSha256": {
+    "backend/uv.lock": "4662504157b24d4c820361d34a09e4d8e8f5c6e2e6e0dd72b9c26d9a0ad1457d",
+    "frontend/package-lock.json": "de3b804e0f5f4d69825d665efcb2afd38c2b01841d0ca0dc7624e5784b500b9a"
+  },
+  "initialMigrationSha256": "39c75dd2208c7a5619822bbff26be69a9e5ede8732222634fd28e539d2cbbd30",
+  "notPerformed": [
+    "default-runtime-database-migration",
+    "legacy-data-import",
+    "seed-creation",
+    "business-services",
+    "new-browser-acceptance",
+    "new-dependency-audit",
+    "push-or-deployment"
+  ],
+  "knownPriorFindings": {
+    "step02FrontendAudit": {
+      "moderateDevOnly": 5,
+      "production": 0,
+      "rerunInStep03": false
+    }
+  }
+}

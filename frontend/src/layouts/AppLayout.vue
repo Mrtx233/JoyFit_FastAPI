@@ -6,7 +6,7 @@
           <span class="brand-mark" aria-hidden="true"></span>
           <span>JoyFit</span>
         </a>
-        <span class="stage-label">重构工程 · 步骤 02</span>
+        <span class="stage-label">重构工程 · 步骤 03</span>
       </div>
     </header>
     <main class="page-container"><slot /></main>

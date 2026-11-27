@@ -1,5 +1,6 @@
-from fastapi import APIRouter, Response
+from fastapi import APIRouter, Request, Response
 
+from app.db.health import database_is_ready
 from app.schemas.health import Envelope, LiveStatus, ReadyStatus
 
 router = APIRouter(prefix="/api/health", tags=["health"])
@@ -13,10 +14,10 @@ def live() -> Envelope[LiveStatus]:
 @router.get(
     "/ready",
     response_model=Envelope[ReadyStatus],
-    responses={503: {"model": Envelope[ReadyStatus], "description": "必要迁移尚未就绪"}},
+    responses={503: {"model": Envelope[ReadyStatus], "description": "数据库或必要迁移未就绪"}},
 )
-def ready(response: Response) -> Envelope[ReadyStatus]:
-    # 步骤02没有正式迁移，不能创建空库或 SELECT 1 后就宣称业务已就绪。
-    # 步骤03须用正式迁移版本与真实数据库检查替换这个明确的阶段门槛。
+def ready(request: Request, response: Response) -> Envelope[ReadyStatus]:
+    if database_is_ready(request.app.state.engine, request.app.state.settings.database_path):
+        return Envelope(code=200, message="操作成功", data=ReadyStatus(status="ready"))
     response.status_code = 503
     return Envelope(code=503, message="服务暂不可用", data=ReadyStatus(status="notReady"))

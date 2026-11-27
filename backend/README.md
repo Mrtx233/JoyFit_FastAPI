@@ -1,6 +1,6 @@
-# JoyFit 后端骨架（步骤02）
+# JoyFit 后端基础（步骤03）
 
-当前只有应用工厂、配置、lifespan、日志入口和两个健康接口；没有业务账号、正式数据库模型或迁移。分层目录只预留边界，不生成空壳业务类。
+当前包含应用工厂、配置、lifespan、日志入口、两个健康接口，以及 SQLite 模型、连接策略、请求级 Session 和正式 Alembic 迁移。数据库覆盖旧 20 张业务表及 `sys_token_revocation`，`alembic_version` 另计；没有业务账号、演示种子、旧数据导入或登录等业务接口。
 
 ## 安装与启动
 
@@ -18,12 +18,33 @@ python -c "import secrets; print(secrets.token_urlsafe(32))"
 
 `JOYFIT_RUNTIME_DIR` 相对路径以项目根目录为基准，默认 `runtime`，不是 cwd；显式绝对路径按配置解析，运维须确保其属于获准的私有持久目录。lifespan 只创建 data、uploads/avatar、logs、backups 目录，不创建空数据库。默认数据库位置为 `runtime/data/joyfit.db`。控制台应用日志使用 UTC，不打印配置值或磁盘路径。
 
+## 显式迁移与数据库检查
+
+配置好同一套本地环境后，从项目根目录显式运行迁移；脚本也支持从其他目录通过其绝对路径执行：
+
+```powershell
+./scripts/Migrate-Database.ps1
+```
+
+迁移通过 Alembic 创建或升级目标 SQLite 文件并初始化 WAL，不使用 `create_all`，不写入角色、权限、账号或演示业务种子。应用启动及健康探针不会代替迁移。目标只由 `JOYFIT_RUNTIME_DIR` / 固定定位的 `backend/.env` 决定，执行前确认使用的是预期运行目录。
+
+以下在 `backend` 目录执行，可查看版本和检查模型差异；`check` 无差异才以 0 退出：
+
+```powershell
+& .venv/Scripts/python.exe -X utf8 -m alembic -c alembic.ini current
+& .venv/Scripts/python.exe -X utf8 -m alembic -c alembic.ini check
+```
+
+每个连接启用并验证 `foreign_keys=ON`、`busy_timeout=5000`；正式迁移初始化 WAL，普通连接只核验而不修复非 WAL 数据库。驱动关闭自动 BEGIN，由 SQLAlchemy 的单一 begin 事件控制事务；默认 DEFERRED，后续受控写工作单元须在首条 SQL 之前选择 IMMEDIATE。Session 不跨请求共享，依赖关闭会回滚未提交事务，repository 不提交。
+
+降级会删除业务结构及其中数据，只能对独立临时测试库执行隔离验收；不要在现有运行库尝试 `downgrade base`。正式运行数据的备份、恢复及版本回退流程在步骤22交付。
+
 ## 当前接口
 
 | 接口 | 当前真实状态 |
 | --- | --- |
 | `GET /api/health/live` | 200，`data.status=ok`，仅证明HTTP存活 |
-| `GET /api/health/ready` | 503，`data.status=notReady`；步骤03尚未提供必要迁移，不能假就绪 |
+| `GET /api/health/ready` | 缺库、迁移或连接完整性未就绪时 503 / `notReady`；显式迁移成功且检查通过时 200 / `ready` |
 
 两个接口使用 `code/message/data/timestamp`，timestamp 为 UTC Z。不返回数据库路径、配置或诊断细节。未知路径404、错误方法405已采用安全envelope并保留Allow；完整业务校验、异常及OpenAPI基础按步骤05扩展。当前OpenAPI只有这两个健康路由，不挂空成功业务接口。
 
@@ -34,14 +55,14 @@ python -c "import secrets; print(secrets.token_urlsafe(32))"
 以下在 `backend` 目录运行；也可从任意目录运行 `scripts/Test-Backend.ps1`，该脚本遇到任一失败立即退出。
 
 ```powershell
-& .venv/Scripts/python.exe -m ruff format app tests run.py
-& .venv/Scripts/python.exe -m ruff format --check app tests run.py
-& .venv/Scripts/python.exe -m ruff check app tests run.py
+& .venv/Scripts/python.exe -m ruff format app tests migrations run.py
+& .venv/Scripts/python.exe -m ruff format --check app tests migrations run.py
+& .venv/Scripts/python.exe -m ruff check app tests migrations run.py
 & .venv/Scripts/python.exe -m mypy
 & .venv/Scripts/python.exe -m pytest -q
 ```
 
-测试显式注入合成测试密钥、独立临时运行目录；不会依赖本地 `.env`、真实账户或业务库。测试包括应用工厂/lifespan、503门槛、无数据库副作用、CORS PATCH、启动子进程拒绝弱密钥及三个cwd的路径一致性。
+测试显式注入合成测试密钥、独立临时运行目录和真实临时文件 SQLite；不会依赖本地 `.env`、真实账户或运行业务库。验收覆盖应用工厂/lifespan、缺库503与迁移后200、探针无建库副作用、连接 PRAGMA、正式迁移及隔离降级回升、模型约束、请求 Session 回滚、CORS PATCH、弱密钥拒绝及不同 cwd 的路径一致性。各项实际执行结果及边界以对应步骤日志为准。
 
 ## 实测依赖与依据
 
@@ -51,7 +72,7 @@ python -c "import secrets; print(secrets.token_urlsafe(32))"
 | --- | --- | --- |
 | FastAPI / Uvicorn | 0.165.0 / 0.54.0 | 应用工厂、ASGI服务 |
 | Pydantic / pydantic-settings | 2.14.4 / 2.16.3 | schema、安全环境配置 |
-| SQLAlchemy / Alembic | 2.1.9 / 1.20.1 | 已锁定；正式持久层留步骤03 |
+| SQLAlchemy / Alembic | 2.1.9 / 1.20.1 | 已锁定；步骤03实现模型、连接与正式迁移 |
 | PyJWT / BCrypt | 2.15.1 / 5.0.0 | 已锁定；认证及Java兼容实测留步骤06 |
 | Pillow / python-multipart | 13.0.0 / 0.0.34 | 已锁定；真实上传留步骤09 |
 | pytest / HTTPX | 9.2.0 / 0.29.0 | 工厂/HTTP测试 |

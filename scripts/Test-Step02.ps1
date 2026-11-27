@@ -41,6 +41,7 @@ function Wait-Http([string]$Url, [Diagnostics.Process]$Process) {
             $response = Invoke-WebRequest -Uri $Url -SkipHttpErrorCheck -TimeoutSec 2
             if ($response.StatusCode -eq 200) { return }
         } catch [System.Net.Http.HttpRequestException] {}
+        catch [System.OperationCanceledException] {}
         Start-Sleep -Milliseconds 250
     }
     throw '等待本次验收服务超时。'
@@ -73,8 +74,15 @@ function Stop-OwnedProcess($Record) {
 
 function Register-OwnedProcess([int]$ProcessId, [string]$Identity) {
     if ($ownedProcesses | Where-Object { $_.pid -eq $ProcessId }) { return }
-    $info = Get-CimInstance Win32_Process -Filter "ProcessId=$ProcessId"
-    if ($null -eq $info -or -not $info.CommandLine.Contains($Identity, [StringComparison]::OrdinalIgnoreCase)) {
+    $info = $null
+    # Windows 进程刚创建时 CIM 可能尚未填充可执行路径，不能登记不完整的清理凭据。
+    for ($attempt = 0; $attempt -lt 20; $attempt++) {
+        $info = Get-CimInstance Win32_Process -Filter "ProcessId=$ProcessId"
+        if ($null -eq $info -or ($info.ExecutablePath -and $info.CommandLine)) { break }
+        Start-Sleep -Milliseconds 100
+    }
+    if ($null -eq $info -or -not $info.ExecutablePath -or -not $info.CommandLine -or
+        -not $info.CommandLine.Contains($Identity, [StringComparison]::OrdinalIgnoreCase)) {
         throw '无法确认本次启动的进程身份。'
     }
     $ownedProcesses.Add(@{pid = $ProcessId; identity = $Identity; executable = $info.ExecutablePath; createdAt = $info.CreationDate.ToUniversalTime().ToString('o')})

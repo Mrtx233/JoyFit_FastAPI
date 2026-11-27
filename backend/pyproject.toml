@@ -49,4 +49,4 @@ select = ["E", "F", "I", "UP", "B", "SIM"]
 python_version = "3.12"
 strict = true
 plugins = ["pydantic.mypy"]
-files = ["app", "tests", "run.py"]
+files = ["app", "tests", "migrations", "run.py"]

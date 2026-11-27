@@ -1,8 +1,14 @@
+import sqlite3
 from pathlib import Path
+from typing import NoReturn
 
+import pytest
+from alembic.script.revision import RevisionError
+from alembic.util.exc import CommandError
 from fastapi.testclient import TestClient
 
 from app.core.config import Settings
+from app.db.migrations import migrate_database
 from app.main import create_app
 from tests.conftest import TEST_KEY
 
@@ -79,3 +85,64 @@ def test_no_cors_by_default(settings: Settings) -> None:
     with TestClient(create_app(settings)) as client:
         response = client.get("/api/health/live", headers={"Origin": "https://other.invalid"})
         assert "access-control-allow-origin" not in response.headers
+
+
+def test_readiness_transitions_only_after_explicit_migration(settings: Settings) -> None:
+    with TestClient(create_app(settings)) as client:
+        assert client.get("/api/health/ready").status_code == 503
+        assert not settings.database_path.exists()
+        migrate_database(settings.database_path)
+        response = client.get("/api/health/ready")
+        assert response.status_code == response.json()["code"] == 200
+        assert response.json()["data"] == {"status": "ready"}
+        assert response.json()["timestamp"].endswith("Z")
+        assert str(settings.database_path) not in response.text
+        assert TEST_KEY not in response.text
+
+
+@pytest.mark.parametrize("damage", ["version", "table", "column", "orphan", "invalidFile"])
+def test_readiness_fails_closed_for_incomplete_or_invalid_database(
+    settings: Settings, damage: str
+) -> None:
+    migrate_database(settings.database_path)
+    if damage == "invalidFile":
+        settings.database_path.write_text("not a sqlite database", encoding="utf-8")
+    else:
+        # 仅在测试库注入损坏；生产连接从不关闭外键或伪造迁移版本。
+        with sqlite3.connect(settings.database_path) as connection:
+            if damage == "version":
+                connection.execute("UPDATE alembic_version SET version_num='unknown_revision'")
+            elif damage == "table":
+                connection.execute("DROP TABLE t_forum_like")
+            elif damage == "column":
+                connection.execute(
+                    "ALTER TABLE t_course RENAME COLUMN description TO missing_description"
+                )
+            elif damage == "orphan":
+                connection.execute(
+                    "INSERT INTO sys_role_permission(role_id, permission_id) VALUES (3,999)"
+                )
+    with TestClient(create_app(settings)) as client:
+        response = client.get("/api/health/ready")
+        assert response.status_code == response.json()["code"] == 503
+        assert response.json()["data"] == {"status": "notReady"}
+        assert str(settings.database_path) not in response.text
+        assert "unknown_revision" not in response.text
+        assert client.get("/api/health/live").status_code == 200
+
+
+@pytest.mark.parametrize("error_class", [CommandError, RevisionError])
+def test_readiness_hides_broken_migration_configuration(
+    settings: Settings, monkeypatch: pytest.MonkeyPatch, error_class: type[Exception]
+) -> None:
+    migrate_database(settings.database_path)
+
+    def fail_configuration(*args: object, **kwargs: object) -> NoReturn:
+        raise error_class("private migration directory must never reach HTTP")
+
+    monkeypatch.setattr("app.db.health.ScriptDirectory.from_config", fail_configuration)
+    with TestClient(create_app(settings)) as client:
+        response = client.get("/api/health/ready")
+        assert response.status_code == response.json()["code"] == 503
+        assert "private" not in response.text
+        assert "directory" not in response.text

@@ -13,6 +13,8 @@ from starlette.exceptions import HTTPException
 from app.api.health import router as health_router
 from app.core.config import Settings
 from app.core.logging import configure_logging
+from app.db.engine import create_sqlite_engine
+from app.db.session import create_session_factory
 from app.schemas.health import Envelope
 
 
@@ -20,16 +22,22 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     configuration = settings if settings is not None else Settings()
     configure_logging(configuration.log_level)
     logger = logging.getLogger("joyfit.lifecycle")
+    engine = create_sqlite_engine(configuration.database_path)
 
     @asynccontextmanager
     async def lifespan(application: FastAPI) -> AsyncIterator[None]:
         configuration.create_runtime_directories()
-        logger.info("应用已启动；当前为工程骨架，正式数据库迁移尚未就绪")
-        yield
-        logger.info("应用已停止")
+        logger.info("应用已启动；数据库就绪状态由健康探针核验，不自动执行迁移")
+        try:
+            yield
+        finally:
+            engine.dispose()
+            logger.info("应用已停止")
 
     application = FastAPI(title="JoyFit API", version="0.1.0", lifespan=lifespan)
     application.state.settings = configuration
+    application.state.engine = engine
+    application.state.session_factory = create_session_factory(engine)
     application.include_router(health_router)
 
     # 仅为骨架已有 HTTP 错误提供契约 envelope；完整业务错误设施在步骤05实现。

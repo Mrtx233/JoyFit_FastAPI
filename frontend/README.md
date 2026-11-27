@@ -1,6 +1,6 @@
 # JoyFit 前端工程骨架
 
-当前仅完成步骤 02：Vue 3、TypeScript、Vite、Router、Pinia、Element Plus、Axios，以及真实健康接口的可视化读取。没有登录、注册或业务工作台；页面不以静态数据模拟业务成功。品牌名称、橙色与深色页头来自旧首页，不在本步重新设计业务 UI。
+当前工程推进至步骤 03，前端继续使用步骤 02 建立的 Vue 3、TypeScript、Vite、Router、Pinia、Element Plus、Axios，以及真实健康接口的可视化读取。步骤 03 增加后端正式 SQLite 迁移和就绪检查；没有登录、注册或业务工作台，页面不以静态数据模拟业务成功。品牌名称、橙色与深色页头来自旧首页，不在本步重新设计业务 UI。
 
 ## 环境与依赖
 
@@ -57,7 +57,7 @@ npm run dev
 - 浏览器默认请求同源相对路径 `/api`，可用 `VITE_API_BASE_PATH` 配置同源绝对路径，拒绝外部 URL。生产包不写入开发代理目标或 localhost。VITE_ 变量会进入浏览器，禁止写任何密钥。
 - 开发服务器通过不带 VITE_ 的 `JOYFIT_FRONTEND_HOST`、`JOYFIT_FRONTEND_PORT`、`JOYFIT_BACKEND_PROXY_TARGET` 配置，默认 127.0.0.1:5173 → 127.0.0.1:8000。代理覆盖 `/api`、`/avatar`、`/uploads/avatar`；同源请求无需默认打开跨域。
 - 页面进入与“重新检查”按钮实际读取 `/api/health/live` 和 `/api/health/ready`，请求有 10 秒超时。不会发送模拟值，也不会为了 HTTP 503 清会话或显示虚假正常。当前尚未实现任何会话功能。
-- live 正确结构是 HTTP 200、code=200、data.status=ok；步骤 02 ready 是 HTTP 503、code=503、data.status=notReady。未来迁移完成后可读取 HTTP 200 / ready。所有响应要求安全 message 与 UTC Z timestamp。
+- live 正确结构是 HTTP 200、code=200、data.status=ok；步骤 03 的 ready 在缺库、必要迁移或连接完整性未就绪时返回 HTTP 503、code=503、data.status=notReady，显式迁移且检查通过后返回 HTTP 200、code=200、data.status=ready。所有响应要求安全 message 与 UTC Z timestamp。
 - ready 的预期 503 是可显示的“尚未就绪”，网络失败或响应结构错误单独显示“检查失败”；两项读取分别落状态，检查期间禁用重复点击。
-- 健康端点的完整规范仍以 `../docs/API_CONTRACT.md` 为准。Vitest 的 Mock 结果不是实际运行证据；真实后端、Vite 代理与浏览器验收由本步骤整体验证另行记录。
+- 健康端点的完整规范仍以 `../docs/API_CONTRACT.md` 为准。Vitest 的 Mock 结果不是实际运行证据；真实后端、Vite 代理与浏览器验收以对应步骤日志记录为准，步骤 02 的健康页验收不代表业务流程已经实现。
 - 依赖目录、构建产物和本地 .env 由仓库根忽略规则排除；package-lock.json、源码与安全示例必须入库。

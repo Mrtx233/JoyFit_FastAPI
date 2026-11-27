@@ -12,7 +12,7 @@ onMounted(() => void health.refresh())
   <section aria-labelledby="setup-heading">
     <div class="page-heading">
       <div>
-        <p class="eyebrow">STEP 02 / 工程基础</p>
+        <p class="eyebrow">STEP 03 / 持久层基础</p>
         <h1 id="setup-heading">服务连通性检查</h1>
         <p class="page-description">当前仅提供前后端骨架，登录与业务功能尚未实现。</p>
       </div>
@@ -28,8 +28,8 @@ onMounted(() => void health.refresh())
     </div>
 
     <ElAlert
-      title="当前为步骤 02，尚未建立正式数据库迁移。"
-      description="readiness 返回 503 / notReady 是本阶段的预期状态；下方只展示真实接口检查结果。"
+      title="当前为步骤 03，正式数据库迁移需显式执行。"
+      description="未迁移时显示 503 / notReady；数据库与必要迁移核验通过后显示 200 / ready。"
       type="info"
       :closable="false"
       show-icon
