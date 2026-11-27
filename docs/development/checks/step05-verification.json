@@ -1,0 +1,80 @@
+{
+  "step": "05",
+  "date": "2026-11-27",
+  "timezone": "Asia/Shanghai",
+  "branch": "codex/fastapi-rebuild",
+  "parentCommit": "f29b47b33d7f0a79b9c25d1808fa8b032be29245",
+  "environment": {
+    "python": "3.12.10",
+    "fastapi": "0.136.3",
+    "pydantic": "2.13.4",
+    "sqlalchemy": "2.0.50",
+    "projectLockedEnvironmentPresent": false,
+    "unavailableTools": ["pytest", "alembic", "ruff", "mypy", "uv", "pwsh"]
+  },
+  "checks": [
+    {
+      "name": "python compileall",
+      "command": "python3 -m compileall -q app tests",
+      "workingDirectory": "backend",
+      "result": "passed"
+    },
+    {
+      "name": "isolated FastAPI and Pydantic smoke checks",
+      "command": "python3 here-document using a standalone FastAPI app and temporary probe routes",
+      "scope": [
+        "400 validation envelope and camelCase safe field errors",
+        "400 OpenAPI response and removal of endpoint 422",
+        "400, 401, 403, 404, 405, 409, 413, 415, 429, 500, 503, and 507 status/code alignment",
+        "sensitive input/exception detail is not returned",
+        "UTC timestamp serialization"
+      ],
+      "result": "passed"
+    },
+    {
+      "name": "create_app wiring smoke check",
+      "command": "python3 here-document using create_app, temporary runtime, and a test stub for app.db.health",
+      "scope": [
+        "live endpoint returns 200",
+        "stubbed readiness returns 503",
+        "probe input validation returns 400",
+        "business conflict returns 409",
+        "OpenAPI declares 400 and removes endpoint 422"
+      ],
+      "result": "passed_with_explicit_health_probe_stub",
+      "limitation": "The real database readiness implementation and Alembic migration were not exercised."
+    },
+    {
+      "name": "SQLite transaction smoke checks",
+      "command": "python3 here-document using a temporary file database and project SQLite engine",
+      "scope": [
+        "transaction commit",
+        "whole-unit rollback after injected exception",
+        "reject already autobegun Session",
+        "BEGIN IMMEDIATE observed before first business SQL"
+      ],
+      "database": "temporary file SQLite; WAL and FK enabled by project engine; Alembic not run",
+      "result": "passed"
+    },
+    {
+      "name": "git diff whitespace check",
+      "command": "git diff --check",
+      "result": "passed"
+    }
+  ],
+  "notRun": [
+    {
+      "name": "backend pytest, Ruff, and mypy gates",
+      "reason": "The workspace has no project .venv or pwsh, and pytest, alembic, ruff, and mypy are not installed; installed FastAPI, Pydantic, and SQLAlchemy versions differ from the project lock. No dependencies were installed and no network access was used."
+    },
+    {
+      "name": "create_app integration smoke check",
+      "reason": "The full application-factory path with real app.db.health/Alembic readiness could not run because Alembic is not installed. A separate wiring smoke check used an explicit readiness stub and did not validate actual migration readiness."
+    },
+    {
+      "name": "formal Alembic migration-backed transaction tests",
+      "reason": "Alembic is unavailable in the current environment; smoke checks used a temporary SQLite file and disposable probe table without touching the default runtime database."
+    }
+  ],
+  "scope": "Application code, tests, and documentation only; no business endpoint, migration, dependency lock, or default runtime database changed."
+}
