@@ -45,7 +45,7 @@ BUSINESS_TABLES = {
     "t_forum_comment",
     "t_forum_like",
 }
-EXPECTED_TABLES = BUSINESS_TABLES | {"sys_token_revocation"}
+EXPECTED_TABLES = BUSINESS_TABLES | {"sys_token_revocation", "sys_data_batch"}
 
 
 @pytest.fixture

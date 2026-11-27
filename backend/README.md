@@ -1,6 +1,6 @@
-# JoyFit 后端基础（步骤03）
+# JoyFit 后端基础（步骤04）
 
-当前包含应用工厂、配置、lifespan、日志入口、两个健康接口，以及 SQLite 模型、连接策略、请求级 Session 和正式 Alembic 迁移。数据库覆盖旧 20 张业务表及 `sys_token_revocation`，`alembic_version` 另计；没有业务账号、演示种子、旧数据导入或登录等业务接口。
+当前包含应用工厂、配置、两个健康接口、SQLite持久层、正式Alembic，以及步骤04显式数据工具。数据库含旧20张业务表、sys_token_revocation和sys_data_batch，正式版本0002，版本表另计。清洁种子/严格旧导入工具已实现，登录等业务HTTP接口尚未实现；真实旧来源被严格预检阻断。
 
 ## 安装与启动
 
@@ -41,6 +41,8 @@ python -c "import secrets; print(secrets.token_urlsafe(32))"
 
 ## 当前接口
 
+步骤04数据工具入口为app.data_tools，PowerShell包装为scripts/Invoke-DataTool.ps1；支持init-catalog、init-demo、默认dry-run的import-legacy。种子显式读取进程环境JOYFIT_DEMO_PASSWORD，首次4角色/24权限/47授权，重跑不覆盖密码或补撤权；旧导入只写新隔离库，不执行MySQL脚本。用法、空字段策略、来源时区、旧源冲突、权限保留和资源切换边界见[数据迁移说明](../docs/数据迁移说明.md)。后端当前质量结果见[STEP_04](../docs/development/logs/STEP_04.md)。
+
 | 接口 | 当前真实状态 |
 | --- | --- |
 | `GET /api/health/live` | 200，`data.status=ok`，仅证明HTTP存活 |
@@ -73,7 +75,7 @@ python -c "import secrets; print(secrets.token_urlsafe(32))"
 | FastAPI / Uvicorn | 0.165.0 / 0.54.0 | 应用工厂、ASGI服务 |
 | Pydantic / pydantic-settings | 2.14.4 / 2.16.3 | schema、安全环境配置 |
 | SQLAlchemy / Alembic | 2.1.9 / 1.20.1 | 已锁定；步骤03实现模型、连接与正式迁移 |
-| PyJWT / BCrypt | 2.15.1 / 5.0.0 | 已锁定；认证及Java兼容实测留步骤06 |
+| PyJWT / BCrypt | 2.15.1 / 5.0.0 | 步骤04实测演示散列及旧$2a$原值导入校验；JWT/认证HTTP留06 |
 | Pillow / python-multipart | 13.0.0 / 0.0.34 | 已锁定；真实上传留步骤09 |
 | pytest / HTTPX | 9.2.0 / 0.29.0 | 工厂/HTTP测试 |
 | Ruff / mypy | 0.17.6 / 2.4.1 | 格式/静态/严格类型检查 |

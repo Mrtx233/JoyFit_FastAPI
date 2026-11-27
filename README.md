@@ -1,6 +1,6 @@
 # JoyFit · Vue + FastAPI + SQLite 重构
 
-本仓库用于逐步重构 JoyFit。当前完成步骤 **03：SQLite 模型、数据库约束与 Alembic 初始迁移**。可显式建立正式结构并运行真实健康检查；登录、演示种子、旧数据导入及业务流程尚未实现。
+本仓库用于逐步重构 JoyFit。当前完成步骤 **04：可复现演示种子、严格旧数据预检及隔离导入工具**。可建立清洁演示库；三种真实旧来源已完整dry-run并被脏数据阻断，未宣称全量导入成功。登录和业务HTTP流程尚未实现。
 
 ## 路径与工作方式
 
@@ -12,7 +12,7 @@
 
 ## 技术与范围
 
-已建立 Vue 3 + TypeScript + Vite + Vue Router + Pinia + Element Plus + Axios 前端，以及 FastAPI + Pydantic 2 后端骨架。SQLAlchemy 2、Alembic、SQLite 已覆盖20张业务表和1张会话吊销表，版本表另计；设计与字段映射见[数据库设计](docs/数据库设计.md)。依赖说明见 [后端](backend/README.md) 与 [前端](frontend/README.md)，直接及传递依赖分别通过 `backend/uv.lock` 和唯一的 `frontend/package-lock.json` 固定。
+已建立 Vue 3 + TypeScript + Vite + Vue Router + Pinia + Element Plus + Axios 前端，以及 FastAPI + Pydantic 2 后端骨架。SQLAlchemy 2、Alembic、SQLite 已覆盖20张业务表、会话吊销表和数据批次表，正式版本0002，版本表另计；设计与字段映射见[数据库设计](docs/数据库设计.md)。依赖说明见 [后端](backend/README.md) 与 [前端](frontend/README.md)，直接及传递依赖分别通过 `backend/uv.lock` 和唯一的 `frontend/package-lock.json` 固定。
 
 第一版覆盖游客六大模块、四角色入口、资料和头像、收藏、论坛、店长本店业务及排课、管理员账号和八类主数据。单角色编号固定为管理员 1、店长 2、会员 3、教练 4。活动报名、课程预约、支付、签到、消息推送和教练专属课表不在第一版。
 
@@ -35,6 +35,8 @@
 | [步骤 01 日志](docs/development/logs/STEP_01.md) | 当前源码复核、契约差异、静态验收和未验证范围 |
 | [步骤 02 日志](docs/development/logs/STEP_02.md) | 实际依赖、骨架、安全配置及真实服务/前端验收 |
 | [步骤 03 日志](docs/development/logs/STEP_03.md) | SQLite模型、约束、索引、正式迁移与真实文件库验收 |
+| [步骤 04 日志](docs/development/logs/STEP_04.md) / [数据迁移说明](docs/数据迁移说明.md) | 环境口令种子、严格SQL/CSV预检、隔离导入及真实旧数据阻断 |
+| [数据工具](scripts/Invoke-DataTool.ps1) | init-catalog、init-demo、默认dry-run的import-legacy |
 | [数据库设计](docs/数据库设计.md) | 旧字段映射、精度/时区策略、约束索引及迁移注意事项 |
 | [后端](backend/) / [前端](frontend/) | 应用工厂和明确标记阶段的健康页面；非业务完成证明 |
 | [开发安装](scripts/Install-Dev.ps1) | 项目内uv与前后端锁定安装 |
@@ -62,7 +64,7 @@ python -c "import secrets; print(secrets.token_urlsafe(32))"
 ./scripts/Migrate-Database.ps1
 ~~~
 
-迁移目标由固定定位的 `backend/.env` 或 `JOYFIT_RUNTIME_DIR` 决定，相对运行路径以项目根为基准。命令只执行 Alembic 升级，不生成演示账号或导入旧数据；重复执行不会重建已迁移结构。账号、角色权限和演示种子在步骤04实现。应用启动及健康探针均不执行迁移。
+迁移目标由固定定位的 `backend/.env` 或 `JOYFIT_RUNTIME_DIR` 决定，相对运行路径以项目根为基准。命令只执行 Alembic 升级，不生成演示账号或导入旧数据；重复执行不会重建已迁移结构。步骤04另提供显式数据工具：先按[数据迁移说明](docs/数据迁移说明.md)从本地环境提供演示密码，再运行init-demo；默认不写运行库。应用启动及健康探针均不执行迁移。
 
 分别在两个PowerShell终端前台启动：
 
@@ -79,7 +81,7 @@ python -c "import secrets; print(secrets.token_urlsafe(32))"
 
 步骤 00 验收独立仓库、Git 先于文件创建、忽略/保留及UTF-8/LF规则。步骤 01 只读复核旧提交 `8706dd000d746414b1ecb05ebcc77cb9d6e3acce` 的源码和数据资产，核对106个旧HTTP映射及109个新版待实现端点、24权限和全量迁移去向。合成示例和旧测试声明数量均不是运行通过证明。
 
-当前没有可登录账号或已通过的新业务流程。步骤02验证骨架和健康页面；步骤03以正式迁移创建独立临时文件库，验收SQLite约束和连接配置。未运行旧应用/旧测试、未导入旧MySQL/CSV、未验证外部地图。CSV已有重复手机号和作者孤儿，图片也有缺失，详见阅读基线；严格导入在步骤04完成，不能把现有资料当可直接使用的完整快照。实际命令和结果见各步骤日志。
+步骤04已建立可供后续认证使用的四类演示账号，7个散列通过真实BCrypt校验；尚未实现登录HTTP或完整业务流程。后端386通过、1跳过（Windows无创建符号链接权限）、1项HTTPX弃用提示；前端10测试及格式/静态/类型/构建通过。三种旧来源完整dry-run均严格拒绝：重复手机号、base-full/CSV论坛作者孤儿、计数不一致及10条课程难度4。旧数据未导入运行库，CSV不当作完整快照；未运行旧应用/旧测试或外部地图。命令、清洁demo与安全边界见[STEP_04](docs/development/logs/STEP_04.md)。
 
 可在 PowerShell 7 中复核工程基线（无需安装前后端依赖）：
 
@@ -105,4 +107,4 @@ HTTP冒烟默认独立端口18000/15173，从带中文和空格的异地cwd启�
 
 ## 下一步
 
-步骤 04：实现可复现角色权限/演示种子和严格旧数据预检、导入；保留未知密码散列、显式处理冲突与时区，不迁移旧JWT会话。本轮在步骤03独立本地提交后停止。
+步骤 05：统一响应、校验、异常与事务基础。本轮在步骤04独立本地提交后停止；旧源冲突与权限升级不得自动套用演示清洗或默认授权。

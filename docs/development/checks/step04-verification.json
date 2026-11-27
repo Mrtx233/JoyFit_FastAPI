@@ -1,0 +1,606 @@
+{
+  "step": 4,
+  "recordedAt": "2026-11-27T16:48:51+08:00",
+  "timezone": "Asia/Shanghai",
+  "parentCommit": "bd82ecdf3573b7f9e54139e4af922ff5fa70f387",
+  "legacyCommit": "8706dd000d746414b1ecb05ebcc77cb9d6e3acce",
+  "schema": {
+    "revision": "0002",
+    "businessTables": 20,
+    "allModelTables": 22,
+    "constraints": 209
+  },
+  "backend": {
+    "ruffFiles": 51,
+    "mypyFiles": 47,
+    "passed": 386,
+    "skipped": 1,
+    "warnings": 1,
+    "skipReason": "Windows当前账户不能创建符号链接",
+    "warningReason": "Starlette TestClient HTTPX弃用提示"
+  },
+  "newTestFiles": {
+    "test_demo_seed.py": {
+      "passed": 21
+    },
+    "test_legacy_sources.py": {
+      "passed": 113
+    },
+    "test_legacy_import.py": {
+      "passed": 37,
+      "skipped": 1
+    },
+    "test_data_tools_cli.py": {
+      "passed": 11
+    },
+    "test_data_batch.py": {
+      "passed": 12
+    }
+  },
+  "frontend": {
+    "testFiles": 2,
+    "passed": 10,
+    "format": true,
+    "lint": true,
+    "typecheck": true,
+    "build": true,
+    "sourceChanged": false,
+    "browserRunThisStep": false
+  },
+  "demo": {
+    "realFileDatabase": true,
+    "formalAlembicHead": "0002",
+    "differentWorkingDirectory": true,
+    "powershellWrapper": true,
+    "firstRunCounts": {
+      "action_categories": 2,
+      "action_favorites": 2,
+      "actions": 2,
+      "activities": 2,
+      "batches": 2,
+      "course_categories": 2,
+      "course_favorites": 2,
+      "courses": 2,
+      "forum_comments": 5,
+      "forum_likes": 3,
+      "forum_posts": 2,
+      "permissions": 24,
+      "provinces": 2,
+      "role_permissions": 47,
+      "roles": 4,
+      "schedules": 14,
+      "slogans": 2,
+      "stores": 2,
+      "user_profiles": 7,
+      "user_store_relations": 6,
+      "users": 7
+    },
+    "secondRunAllZero": true,
+    "catalogRerunAllZero": true,
+    "bcryptVerifiedAccounts": 7,
+    "rolesVerified": 4,
+    "productionBcryptCost": 12,
+    "changedPasswordPreserved": true,
+    "revokedGrantNotRestored": true,
+    "grantCountAfterRevocation": 46,
+    "batchCount": 2,
+    "foreignKeyCheck": "ok",
+    "integrityCheck": "ok",
+    "plaintextPasswordWritten": false
+  },
+  "legacyDryRuns": [
+    {
+      "mode": "base-full",
+      "policy": "strict",
+      "sourceTimezone": "Asia/Shanghai",
+      "valid": false,
+      "completeSnapshot": true,
+      "recordCount": 49760,
+      "counts": {
+        "sys_permission": 4,
+        "sys_role": 4,
+        "sys_role_permission": 8,
+        "sys_token_revocation": 0,
+        "sys_user": 16278,
+        "sys_user_profile": 16278,
+        "t_action": 434,
+        "t_action_category": 14,
+        "t_activity_event": 10,
+        "t_course": 210,
+        "t_course_category": 21,
+        "t_forum_comment": 10,
+        "t_forum_like": 0,
+        "t_forum_post": 5,
+        "t_slogan_info": 25,
+        "t_store": 155,
+        "t_store_course_schedule": 0,
+        "t_store_province": 7,
+        "y_user_action_favorite": 10,
+        "y_user_course_favorite": 10,
+        "y_user_store": 16277
+      },
+      "sourceDigest": "dd848e4da4547838a0c82f67e1bf27d693539539d7360d566bc17b662733815e",
+      "sourceFiles": [
+        {
+          "path": "JoyFit_Sql/seed_base.sql",
+          "sha256": "7fa6c038e53f67ecedeef0411598211d1dad5138e8f3787bd35e03a2021c166b"
+        },
+        {
+          "path": "JoyFit_Sql/seed_store_members.sql",
+          "sha256": "d8732544fbb306bcd1ab5bab4f60de0ae8d1857890dea6137637892f85d727f3"
+        },
+        {
+          "path": "JoyFit_Sql/seed_store_coaches.sql",
+          "sha256": "f5ba6020e78151c3f8afeb27e36d7e12177dd8b68348bb1164059a207a786110"
+        }
+      ],
+      "errorCount": 59,
+      "warningCounts": {
+        "external_image_not_downloaded": 624,
+        "image_missing": 1,
+        "source_grants_preserved_new_permissions_not_added": 1
+      },
+      "changeCounts": {
+        "legacy_image_relative_path": 1
+      },
+      "errorGroups": [
+        {
+          "code": "database_foreign_key",
+          "table": "sys_user_profile",
+          "field": "",
+          "constraint": "",
+          "count": 2
+        },
+        {
+          "code": "database_foreign_key",
+          "table": "t_forum_comment",
+          "field": "",
+          "constraint": "",
+          "count": 5
+        },
+        {
+          "code": "database_foreign_key",
+          "table": "t_forum_post",
+          "field": "",
+          "constraint": "",
+          "count": 5
+        },
+        {
+          "code": "database_foreign_key",
+          "table": "y_user_action_favorite",
+          "field": "",
+          "constraint": "",
+          "count": 7
+        },
+        {
+          "code": "database_foreign_key",
+          "table": "y_user_course_favorite",
+          "field": "",
+          "constraint": "",
+          "count": 8
+        },
+        {
+          "code": "database_foreign_key",
+          "table": "y_user_store",
+          "field": "",
+          "constraint": "",
+          "count": 2
+        },
+        {
+          "code": "duplicate_key",
+          "table": "sys_user",
+          "field": "phone",
+          "constraint": "",
+          "count": 3
+        },
+        {
+          "code": "forum_counter_mismatch",
+          "table": "t_forum_post",
+          "field": "comment_count",
+          "constraint": "",
+          "count": 5
+        },
+        {
+          "code": "forum_counter_mismatch",
+          "table": "t_forum_post",
+          "field": "like_count",
+          "constraint": "",
+          "count": 5
+        },
+        {
+          "code": "orphan_reference",
+          "table": "t_forum_post",
+          "field": "user_id",
+          "constraint": "",
+          "count": 5
+        },
+        {
+          "code": "schema_constraint",
+          "table": "sys_user",
+          "field": "",
+          "constraint": "",
+          "count": 2
+        },
+        {
+          "code": "schema_constraint",
+          "table": "t_course",
+          "field": "course_difficulty",
+          "constraint": "ck_t_course_course_difficulty_value",
+          "count": 10
+        }
+      ],
+      "imagesToCopy": 1
+    },
+    {
+      "mode": "snapshot",
+      "policy": "strict",
+      "sourceTimezone": "Asia/Shanghai",
+      "valid": false,
+      "completeSnapshot": true,
+      "recordCount": 1734,
+      "counts": {
+        "sys_permission": 4,
+        "sys_role": 4,
+        "sys_role_permission": 8,
+        "sys_token_revocation": 0,
+        "sys_user": 262,
+        "sys_user_profile": 259,
+        "t_action": 434,
+        "t_action_category": 14,
+        "t_activity_event": 0,
+        "t_course": 210,
+        "t_course_category": 21,
+        "t_forum_comment": 40,
+        "t_forum_like": 15,
+        "t_forum_post": 10,
+        "t_slogan_info": 25,
+        "t_store": 155,
+        "t_store_course_schedule": 1,
+        "t_store_province": 7,
+        "y_user_action_favorite": 4,
+        "y_user_course_favorite": 3,
+        "y_user_store": 258
+      },
+      "sourceDigest": "900e63b9029d0b4856260ae0b9010ae348d0a2362977c2d9771fee7a0d2d0b31",
+      "sourceFiles": [
+        {
+          "path": "JoyFit_Sql/seed_snapshot.sql",
+          "sha256": "3f3ad6de21edb29cd8940791fccf5f242094a3f70ac42094024128f3c3e60dfa"
+        }
+      ],
+      "errorCount": 16,
+      "warningCounts": {
+        "image_missing": 8,
+        "source_grants_preserved_new_permissions_not_added": 1
+      },
+      "changeCounts": {
+        "duration_from_current_course": 1,
+        "legacy_image_relative_path": 8
+      },
+      "errorGroups": [
+        {
+          "code": "duplicate_key",
+          "table": "sys_user",
+          "field": "phone",
+          "constraint": "",
+          "count": 3
+        },
+        {
+          "code": "forum_counter_mismatch",
+          "table": "t_forum_post",
+          "field": "comment_count",
+          "constraint": "",
+          "count": 1
+        },
+        {
+          "code": "schema_constraint",
+          "table": "sys_user",
+          "field": "",
+          "constraint": "",
+          "count": 2
+        },
+        {
+          "code": "schema_constraint",
+          "table": "t_course",
+          "field": "course_difficulty",
+          "constraint": "ck_t_course_course_difficulty_value",
+          "count": 10
+        }
+      ],
+      "imagesToCopy": 0
+    },
+    {
+      "mode": "csv",
+      "policy": "strict",
+      "sourceTimezone": "Asia/Shanghai",
+      "valid": false,
+      "completeSnapshot": false,
+      "recordCount": 938,
+      "counts": {
+        "sys_permission": 4,
+        "sys_role": 4,
+        "sys_role_permission": 8,
+        "sys_token_revocation": 0,
+        "sys_user": 4,
+        "sys_user_profile": 4,
+        "t_action": 434,
+        "t_action_category": 14,
+        "t_activity_event": 10,
+        "t_course": 210,
+        "t_course_category": 21,
+        "t_forum_comment": 10,
+        "t_forum_like": 0,
+        "t_forum_post": 5,
+        "t_slogan_info": 25,
+        "t_store": 155,
+        "t_store_course_schedule": 0,
+        "t_store_province": 7,
+        "y_user_action_favorite": 10,
+        "y_user_course_favorite": 10,
+        "y_user_store": 3
+      },
+      "sourceDigest": "3956ae8d1c750f09b81aa9eb63e2e148fbbb121b8e11207e399497ae3dee106f",
+      "sourceFiles": [
+        {
+          "path": "JoyFit_Sql_Csv/sys_permission.csv",
+          "sha256": "676fb211aa64ca88f39f1b13fd33178f9c8b07af8fdca8ba763b1a0e9c510d4d"
+        },
+        {
+          "path": "JoyFit_Sql_Csv/sys_role.csv",
+          "sha256": "eb17c8612d2e1be6e4e02719d06a46477086b0f44d5dff4cce3c3875b6aeea1b"
+        },
+        {
+          "path": "JoyFit_Sql_Csv/sys_role_permission.csv",
+          "sha256": "5847957da06dd437bd10b418b2d6cc7467b079967d6c1858f4fc31ee0d43dfbc"
+        },
+        {
+          "path": "JoyFit_Sql_Csv/sys_user.csv",
+          "sha256": "300eb44084fdbade8b95367a98fa3b5f0bac21eaa136ad7d74e4cf6dc09b335e"
+        },
+        {
+          "path": "JoyFit_Sql_Csv/sys_user_profile.csv",
+          "sha256": "9b3bea99b80e1c3e09f275017b0f7810852cb28f77fdf688a40cdad3a3697a2d"
+        },
+        {
+          "path": "JoyFit_Sql_Csv/t_slogan_info.csv",
+          "sha256": "b09c640744de330ace7da8d021c2884e104783e8a3db1c22b06c2a33623026f7"
+        },
+        {
+          "path": "JoyFit_Sql_Csv/t_activity_event.csv",
+          "sha256": "48884485a304e9f3d4f75d90a05a60d4ecabeb5ae1085c2971fe8a002cddbb8d"
+        },
+        {
+          "path": "JoyFit_Sql_Csv/t_store_province.csv",
+          "sha256": "693604c3965aacbd255282d6fbffd0ac3c4b15ef72a62494c97e3b3ff694fd59"
+        },
+        {
+          "path": "JoyFit_Sql_Csv/t_store.csv",
+          "sha256": "a1f1da5f982d4e29acb5d8913e9517fddd4db72171c86487fb3e03a7f0c0d643"
+        },
+        {
+          "path": "JoyFit_Sql_Csv/y_user_store.csv",
+          "sha256": "89ee21bc705963e0c845cef676f9233c043eceab888935343be7f423188b1807"
+        },
+        {
+          "path": "JoyFit_Sql_Csv/t_course_category.csv",
+          "sha256": "96d46eb40c1015b95171e3273095b2115ad98e913044ad4dcf46535dc1020cdc"
+        },
+        {
+          "path": "JoyFit_Sql_Csv/t_course.csv",
+          "sha256": "b03720ea16603b011a5a04c28e07b39d2ea95a2398f1c0c1ba32c49dcdbd79a8"
+        },
+        {
+          "path": "JoyFit_Sql_Csv/y_user_course_favorite.csv",
+          "sha256": "64f35e0b541b04e0c86f28b872e7a3f097256ddce68e82707c256035c5070207"
+        },
+        {
+          "path": "JoyFit_Sql_Csv/t_store_course_schedule.csv",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "JoyFit_Sql_Csv/t_action_category.csv",
+          "sha256": "42a53d9cca50f8b9ed1e1334f41ff775679e6b525669e93e77fd97e8c42b1b7b"
+        },
+        {
+          "path": "JoyFit_Sql_Csv/t_action.csv",
+          "sha256": "c188fb31f4a28fceb0ca91bdcb662761e6fd86a25b5001b15971261eb488c226"
+        },
+        {
+          "path": "JoyFit_Sql_Csv/y_user_action_favorite.csv",
+          "sha256": "2befc3af1827711af419ca48c6bbab3ca9ce54bc4c03574d5aec0846291ef55e"
+        },
+        {
+          "path": "JoyFit_Sql_Csv/t_forum_post.csv",
+          "sha256": "2233ad9c37a67d3af14353de9ba031050229f4e276f71f7d9dd90d50ea83e2be"
+        },
+        {
+          "path": "JoyFit_Sql_Csv/t_forum_comment.csv",
+          "sha256": "8e55d8b6e3442ec670d83e291ff33b2d474ebb70920fb7a0126057139f0ed627"
+        },
+        {
+          "path": "JoyFit_Sql_Csv/t_forum_like.csv",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "errorCount": 59,
+      "warningCounts": {
+        "csv_partial_source": 1,
+        "external_image_not_downloaded": 4,
+        "image_missing": 1,
+        "source_grants_preserved_new_permissions_not_added": 1
+      },
+      "changeCounts": {
+        "csv_empty_nullable_to_null": 1199,
+        "legacy_image_relative_path": 1
+      },
+      "errorGroups": [
+        {
+          "code": "database_foreign_key",
+          "table": "sys_user_profile",
+          "field": "",
+          "constraint": "",
+          "count": 2
+        },
+        {
+          "code": "database_foreign_key",
+          "table": "t_forum_comment",
+          "field": "",
+          "constraint": "",
+          "count": 5
+        },
+        {
+          "code": "database_foreign_key",
+          "table": "t_forum_post",
+          "field": "",
+          "constraint": "",
+          "count": 5
+        },
+        {
+          "code": "database_foreign_key",
+          "table": "y_user_action_favorite",
+          "field": "",
+          "constraint": "",
+          "count": 7
+        },
+        {
+          "code": "database_foreign_key",
+          "table": "y_user_course_favorite",
+          "field": "",
+          "constraint": "",
+          "count": 8
+        },
+        {
+          "code": "database_foreign_key",
+          "table": "y_user_store",
+          "field": "",
+          "constraint": "",
+          "count": 2
+        },
+        {
+          "code": "duplicate_key",
+          "table": "sys_user",
+          "field": "phone",
+          "constraint": "",
+          "count": 3
+        },
+        {
+          "code": "forum_counter_mismatch",
+          "table": "t_forum_post",
+          "field": "comment_count",
+          "constraint": "",
+          "count": 5
+        },
+        {
+          "code": "forum_counter_mismatch",
+          "table": "t_forum_post",
+          "field": "like_count",
+          "constraint": "",
+          "count": 5
+        },
+        {
+          "code": "orphan_reference",
+          "table": "t_forum_post",
+          "field": "user_id",
+          "constraint": "",
+          "count": 5
+        },
+        {
+          "code": "schema_constraint",
+          "table": "sys_user",
+          "field": "",
+          "constraint": "",
+          "count": 2
+        },
+        {
+          "code": "schema_constraint",
+          "table": "t_course",
+          "field": "course_difficulty",
+          "constraint": "ck_t_course_course_difficulty_value",
+          "count": 10
+        }
+      ],
+      "imagesToCopy": 45
+    },
+    {
+      "mode": "snapshot",
+      "policy": "sanitize-demo",
+      "sourceTimezone": "Asia/Shanghai",
+      "valid": false,
+      "completeSnapshot": true,
+      "recordCount": 1734,
+      "counts": {
+        "sys_permission": 4,
+        "sys_role": 4,
+        "sys_role_permission": 8,
+        "sys_token_revocation": 0,
+        "sys_user": 262,
+        "sys_user_profile": 259,
+        "t_action": 434,
+        "t_action_category": 14,
+        "t_activity_event": 0,
+        "t_course": 210,
+        "t_course_category": 21,
+        "t_forum_comment": 40,
+        "t_forum_like": 15,
+        "t_forum_post": 10,
+        "t_slogan_info": 25,
+        "t_store": 155,
+        "t_store_course_schedule": 1,
+        "t_store_province": 7,
+        "y_user_action_favorite": 4,
+        "y_user_course_favorite": 3,
+        "y_user_store": 258
+      },
+      "sourceDigest": "900e63b9029d0b4856260ae0b9010ae348d0a2362977c2d9771fee7a0d2d0b31",
+      "sourceFiles": [
+        {
+          "path": "JoyFit_Sql/seed_snapshot.sql",
+          "sha256": "3f3ad6de21edb29cd8940791fccf5f242094a3f70ac42094024128f3c3e60dfa"
+        }
+      ],
+      "errorCount": 11,
+      "warningCounts": {
+        "image_missing": 8,
+        "source_grants_preserved_new_permissions_not_added": 1
+      },
+      "changeCounts": {
+        "duplicate_phone_group_to_null": 3,
+        "duration_from_current_course": 1,
+        "legacy_image_relative_path": 8
+      },
+      "errorGroups": [
+        {
+          "code": "forum_counter_mismatch",
+          "table": "t_forum_post",
+          "field": "comment_count",
+          "constraint": "",
+          "count": 1
+        },
+        {
+          "code": "schema_constraint",
+          "table": "t_course",
+          "field": "course_difficulty",
+          "constraint": "ck_t_course_course_difficulty_value",
+          "count": 10
+        }
+      ],
+      "imagesToCopy": 0
+    }
+  ],
+  "defaultRuntimeDatabaseCreated": false,
+  "oldSourceWritten": false,
+  "realLegacyImportSucceeded": false,
+  "legacyPermissionsPolicy": "preserve-source:4 permission codes/8 grants; no V004 or demo-default widening",
+  "dependencyLocks": {
+    "backend/uv.lock": "4662504157b24d4c820361d34a09e4d8e8f5c6e2e6e0dd72b9c26d9a0ad1457d",
+    "frontend/package-lock.json": "de3b804e0f5f4d69825d665efcb2afd38c2b01841d0ca0dc7624e5784b500b9a"
+  },
+  "limitations": [
+    "真实旧全量导入被源冲突阻断",
+    "CSV不完整",
+    "HTTP认证尚未实现",
+    "缺图读取回退留步骤09",
+    "旧导入权限升级留步骤07",
+    "本步未重新依赖网络审计"
+  ]
+}
