@@ -1,6 +1,6 @@
 # JoyFit 新接口契约（步骤 01 冻结版）
 
-编制：2026-11-27（Asia/Shanghai）。旧源码基线：`D:\C_code\JoyFit_ml`，提交 `8706dd000d746414b1ecb05ebcc77cb9d6e3acce`。本文件定义新接口唯一规范；契约本身不代表已实现或已通过验收。步骤10完成后，健康、认证、本人资料/门店、图片上传/读取以及游客六模块16个GET均已实现；合计33/109个登记HTTP操作，实际验收范围及未验证边界见[STEP_10](development/logs/STEP_10.md)。权限码及角色默认授予见同目录权限契约，架构/数据实现见架构文档。后续改变须同步功能迁移矩阵、逐端点映射和当步日志，不能通过旧页面需求默改。
+编制：2026-11-27（Asia/Shanghai）。旧源码基线：`D:\C_code\JoyFit_ml`，提交 `8706dd000d746414b1ecb05ebcc77cb9d6e3acce`。本文件定义新接口唯一规范；契约本身不代表已实现或已通过验收。步骤11完成后，健康、认证、本人资料/门店、图片上传/读取、游客六模块及8个本人收藏操作均已实现；合计41/109个登记HTTP操作，实际验收范围及未验证边界见[STEP_11](development/logs/STEP_11.md)。权限码及角色默认授予见同目录权限契约，架构/数据实现见架构文档。后续改变须同步功能迁移矩阵、逐端点映射和当步日志，不能通过旧页面需求默改。
 
 ## 1. 事实来源与边界
 
@@ -139,7 +139,7 @@
 | GET /api/me/course-favorites/status | ids，同上 | {records:[{courseId,favorited:boolean}]} | R；同上 | E092 |
 | PUT /api/me/action-favorites/{actionId} | 无body | {actionId,favorited:true} | W(profile:favorite:write)；关系已存在仍200；目标不存在404 | E090 |
 | DELETE /api/me/action-favorites/{actionId} | 无body | {actionId,favorited:false} | W(profile:favorite:write)；关系不存在仍200，目标ID格式仍需合法 | E089 |
-| PUT /api/me/course-favorites/{courseId} | 无body | {courseId,favorited:true} | W(profile:favorite:write)；重复200；目标不存在404、目标停用409 | E094 |
+| PUT /api/me/course-favorites/{courseId} | 无body | {courseId,favorited:true} | W(profile:favorite:write)；重复200；目标不存在404、课程或分类停用409 | E094 |
 | DELETE /api/me/course-favorites/{courseId} | 无body | {courseId,favorited:false} | W(profile:favorite:write)；重复200 | E093 |
 | GET /api/me/forum/posts | page,size | Page<PostDetail> | P；postId DESC；本人内容含状态，不授予修改/审核能力 | E098 |
 | GET /api/me/forum/comments | page,size | Page<Comment> | P；commentId DESC | E095 |
@@ -147,6 +147,10 @@
 | GET /api/me/forum/like-status | postIds必传，逗号分隔1—200不重复正整数 | {records:[{postId,liked:boolean}]}，请求顺序 | R；未知/不可公开帖false | E096 |
 
 头像清空允许null；不能在个人资料接口修改会员等级/期限/角色/状态，不能把phone/password路径合并误解为店长有重置他人凭据权限。步骤09已接通持久上传归属：本人新上传且真实存在的规范本地图可绑定；他人上传或无归属证明的新绑定403，非法URL400、已获绑定授权但缺图404。本人当前已有绑定可保留兼容迁移图片，仍须通过安全路径和真实图片检查。教练本人能力沿用相同授权表达式，前端独立教练入口不构成新增教练专属课表。
+
+步骤11已实现上述8个动作/课程收藏操作：读取使用R，写入使用独立的profile:favorite:write，不隐含读权限；身份只取会话。收藏列表按favoriteId DESC真实分页，目标与关系同项返回；课程或分类停用后保留历史，状态接口仍返回真实关系，DELETE仍可清理。PUT在独立BEGIN IMMEDIATE内重验当前会话、权限及目标，即使已收藏，停用课程/分类仍409；有效重复PUT不改favoriteId/createdAt，DELETE未知合法目标仍200。
+
+收藏8操作均无body，任何非空请求体返回400；未声明或重复query同样400。列表page/size默认1/10，size最多200，使用严格ASCII十进制整数；状态ids为必填CSV，最多3999字符、1—200个数值不重复正整数，ID不超过9223372036854775807，无空格/空项，保持请求顺序；未知目标false。路径ID遵循相同数值边界。真实OpenAPI包含400/401/403及写锁503、目标404/课程409；不新增旧POST切换接口。
 
 ## 6. 游客六模块（步骤10；论坛写步骤12）
 

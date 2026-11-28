@@ -1,0 +1,184 @@
+{
+  "step": "11",
+  "date": "2026-11-29",
+  "timezone": "Asia/Shanghai",
+  "branch": "codex/fastapi-rebuild",
+  "parentCommit": "a8906915c68ca120ddbff222353f4bc3c067a81c",
+  "environment": {
+    "python": "3.12.10",
+    "uv": "0.13.10",
+    "location": "/private/tmp/joyfit-step07-locked-env",
+    "fastapi": "0.165.0",
+    "pydantic": "2.14.4",
+    "sqlalchemy": "2.1.9",
+    "alembic": "1.20.1",
+    "bcrypt": "5.0.0",
+    "httpx": "0.29.0",
+    "uvicorn": "0.54.0",
+    "lockedDependencies": true,
+    "dependencyLockChanged": false
+  },
+  "implementedOperations": [
+    "GET /api/me/action-favorites",
+    "GET /api/me/action-favorites/status",
+    "PUT /api/me/action-favorites/{actionId}",
+    "DELETE /api/me/action-favorites/{actionId}",
+    "GET /api/me/course-favorites",
+    "GET /api/me/course-favorites/status",
+    "PUT /api/me/course-favorites/{courseId}",
+    "DELETE /api/me/course-favorites/{courseId}"
+  ],
+  "implementedRegisteredOperations": 41,
+  "totalRegisteredOperations": 109,
+  "remainingRegisteredOperations": 68,
+  "database": {
+    "revision": "0003",
+    "tablesExcludingAlembicAndSQLiteInternal": 23,
+    "legacyBusinessTables": 20,
+    "constraints": 219,
+    "explicitIndexes": 34,
+    "migrationChanged": false,
+    "defaultRuntimeDatabaseTouched": false
+  },
+  "checks": [
+    {
+      "name": "Favorite HTTP and OpenAPI regression",
+      "command": "python -m pytest -q tests/test_favorites.py tests/test_app.py",
+      "workingDirectory": "backend",
+      "result": "passed",
+      "passed": 178,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 1,
+      "durationSeconds": 13.45
+    },
+    {
+      "name": "Final new favorite HTTP regression",
+      "command": "python -m pytest -q tests/test_favorites.py",
+      "workingDirectory": "backend",
+      "result": "passed",
+      "passed": 165,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 1,
+      "durationSeconds": 12.6
+    },
+    {
+      "name": "Favorite transaction and concurrency regression",
+      "command": "python -m pytest -q tests/test_favorite_transactions.py",
+      "workingDirectory": "backend",
+      "result": "passed",
+      "passed": 45,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 1,
+      "durationSeconds": 3.64,
+      "coverage": [
+        "Formal Alembic temporary file SQLite",
+        "Identity, expiry, revocation, auth version and exact grant checked after initial guard",
+        "Target status/category changes on independent connection checked inside write lock",
+        "BEGIN IMMEDIATE is first SQL; reject preexisting transaction",
+        "SQL and precommit failures fully roll back inserts/deletes",
+        "Two independent sessions/connections race repeated PUT or DELETE; unique relation and owner isolation",
+        "Opposite PUT/DELETE wait and produce serialized final target state",
+        "Bounded busy returns 503 without retry or partial writes"
+      ]
+    },
+    {
+      "name": "Full backend regression",
+      "command": "python -m pytest -q",
+      "workingDirectory": "backend",
+      "result": "passed",
+      "passed": 1292,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 3,
+      "durationSeconds": 81.46
+    },
+    {
+      "name": "Ruff lint and format",
+      "command": "python -m ruff check app tests migrations run.py ../scripts/verify_step11.py; python -m ruff format --check app tests migrations run.py ../scripts/verify_step11.py",
+      "workingDirectory": "backend",
+      "result": "passed",
+      "formattedFiles": 102
+    },
+    {
+      "name": "Strict mypy",
+      "command": "python -m mypy; python -m mypy ../scripts/verify_step11.py",
+      "workingDirectory": "backend",
+      "result": "passed",
+      "backendSourceFiles": 97,
+      "verificationScriptFiles": 1
+    },
+    {
+      "name": "Syntax compilation",
+      "command": "python -m compileall -q app tests migrations run.py",
+      "workingDirectory": "backend",
+      "result": "passed"
+    },
+    {
+      "name": "Existing dependency lock validation",
+      "command": "UV_PROJECT_ENVIRONMENT=/private/tmp/joyfit-step07-locked-env UV_CACHE_DIR=/private/tmp/joyfit-step07-uv-cache /private/tmp/joyfit-step07-review-env/bin/uv lock --check --offline --python /Library/Frameworks/Python.framework/Versions/3.12/bin/python3",
+      "workingDirectory": "backend",
+      "result": "passed",
+      "resolvedPackages": 40
+    },
+    {
+      "name": "Real Uvicorn HTTP and complete process restart",
+      "command": "/private/tmp/joyfit-step07-locked-env/bin/python scripts/verify_step11.py",
+      "workingDirectory": "project root",
+      "result": "passed",
+      "database": "Independent temporary formal Alembic SQLite; generated synthetic credentials and production BCrypt cost 12.",
+      "transport": "real local HTTP",
+      "browserVerified": false,
+      "coverage": [
+        "All eight favorite operations with four default roles",
+        "Anonymous/malformed session 401 and insufficient exact permission 403",
+        "Repeated PUT preserves relation ID and UTC createdAt; repeated DELETE returns false",
+        "Joined safe target/relationship, favoriteId descending SQL pages and huge empty page",
+        "Current owner isolation; deleting own missing relation preserves other user favorite",
+        "CSV 1..200 bounded unique positive IDs, input order, unknown false and invalid 400",
+        "Missing PUT target 404; disabled course/category 409; retain and remove historical favorite",
+        "Database current grants and independent read/write permissions",
+        "Full Uvicorn termination/recreation preserves relation ID/time and owner isolation",
+        "Only own Popen handles and temporary files cleaned"
+      ]
+    },
+    {
+      "name": "Independent read-only source review",
+      "result": "passed",
+      "coverage": [
+        "Precise permissions and trusted owner only",
+        "First SQL IMMEDIATE with fresh authentication inside lock",
+        "No duplicate relationship update or identifier/time reset",
+        "Safe schemas, real pagination and bounded batch status",
+        "Disabled history and idempotent unknown deletion",
+        "Explicit static status routing and input/OpenAPI consistency"
+      ]
+    },
+    {
+      "name": "Local IDE ignore rule",
+      "command": "git check-ignore -v .idea/misc.xml",
+      "workingDirectory": "project root",
+      "result": "passed",
+      "rule": "/.idea/",
+      "originalFilesPreserved": true
+    }
+  ],
+  "resolvedIssues": [
+    "First transaction run had 41 passed / 4 failed because test fixture used Permission.permission_id instead of actual primary key id; fixture corrected, final 45 and full 1292 passed.",
+    "Ordinary sandbox rejected local socket binding; exact isolated real-service command passed after tool authorization.",
+    "Script was first formatted using root 88-column defaults; reformatted from backend cwd with its 100-column configuration, final 102-file format check passed."
+  ],
+  "warnings": [
+    "Existing Starlette HTTPX TestClient deprecation.",
+    "Two existing deliberately forged JWT fixtures trigger key-length warnings."
+  ],
+  "limitations": [
+    "Favorites frontend interaction, current page status synchronization and stale response isolation remain steps 17/18.",
+    "No business frontend, browser, external map service or Windows verification.",
+    "No forum writes or counters implemented in step 11.",
+    "Course response keeps actual course status and categoryId; disabled category history remains, while public courses and new PUT require both enabled.",
+    "No schema/dependency/default runtime database changes or successful real legacy dirty-data import claimed."
+  ]
+}

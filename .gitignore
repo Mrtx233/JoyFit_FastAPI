@@ -69,6 +69,7 @@ test-results/
 blob-report/
 
 # Local editor and operating-system artifacts.
+/.idea/
 .DS_Store
 Thumbs.db
 Desktop.ini

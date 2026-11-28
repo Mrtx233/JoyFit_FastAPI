@@ -8,6 +8,7 @@ from fastapi import Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.auth import router as auth_router
+from app.api.favorites import router as favorites_router
 from app.api.health import router as health_router
 from app.api.index import router as index_router
 from app.api.me import router as me_router
@@ -51,6 +52,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     application.state.auth_rate_limiter = AuthRateLimiter()
     application.include_router(auth_router)
     application.include_router(me_router)
+    application.include_router(favorites_router)
     application.include_router(uploads_router)
     application.include_router(health_router)
     application.include_router(index_router)
