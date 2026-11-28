@@ -1,6 +1,6 @@
 # JoyFit 新接口契约（步骤 01 冻结版）
 
-编制：2026-11-27（Asia/Shanghai）。旧源码基线：`D:\C_code\JoyFit_ml`，提交 `8706dd000d746414b1ecb05ebcc77cb9d6e3acce`。本文件定义新接口唯一规范；契约本身不代表已实现或已通过验收。步骤12完成后，健康、认证、本人资料/门店、图片上传/读取、游客六模块、收藏及论坛本人读写均已实现；合计49/109个登记HTTP操作，实际验收范围及未验证边界见[STEP_12](development/logs/STEP_12.md)。权限码及角色默认授予见同目录权限契约，架构/数据实现见架构文档。后续改变须同步功能迁移矩阵、逐端点映射和当步日志，不能通过旧页面需求默改。
+编制：2026-11-27（Asia/Shanghai）。旧源码基线：`D:\C_code\JoyFit_ml`，提交 `8706dd000d746414b1ecb05ebcc77cb9d6e3acce`。本文件定义新接口唯一规范；契约本身不代表已实现或已通过验收。步骤13完成后，健康、认证、本人资料/门店、图片、游客六模块、收藏、论坛及店长本店信息/人员/会员期限均已实现；合计54/109个登记HTTP操作，实际验收范围及未验证边界见[STEP_13](development/logs/STEP_13.md)。权限码及角色默认授予见同目录权限契约，架构/数据实现见架构文档。后续改变须同步功能迁移矩阵、逐端点映射和当步日志，不能通过旧页面需求默改。
 
 ## 1. 事实来源与边界
 
@@ -206,6 +206,8 @@
 | POST /api/manager/store-course-schedules | ScheduleCreate | Schedule | M(manager:schedule:create)；400规则，404课程/教练不存在，403非本店教练，409冲突/停用资源 | E080 |
 | PATCH /api/manager/store-course-schedules/{scheduleId} | SchedulePatch | Schedule | M(manager:schedule:update)；同上，排除自身后校验 | E083 |
 | DELETE /api/manager/store-course-schedules/{scheduleId} | 无 | null | M(manager:schedule:delete)；本店真实排期删除（旧功能），不存在404；不影响任何预约表（本版没有预约） | E081 |
+
+步骤13已实现本节前5个店长操作：角色与精确权限分离，可信当前门店及当前人员按最大关联id确定，最新null不回退；人员列表/计数口径一致。写锁内重验会话、本店和会员目标，白名单PATCH保留未传/清空语义；真实文件库及服务重启验收见[STEP_13](development/logs/STEP_13.md)。排课另留步骤14。
 
 会员期限：若两者均非null，expireDate不得早于joinTime在上海的日期；允许清空，不自动收费/续费。管理员同字段规则。
 

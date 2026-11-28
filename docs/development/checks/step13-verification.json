@@ -1,0 +1,115 @@
+{
+  "step": "13",
+  "date": "2026-11-29",
+  "timezone": "Asia/Shanghai",
+  "branch": "codex/fastapi-rebuild",
+  "parentCommit": "424b18ec6e1bdc125057a47256227ce04aa04dca",
+  "environment": {
+    "python": "3.12.10",
+    "uv": "0.13.10",
+    "location": "/private/tmp/joyfit-step07-locked-env",
+    "fastapi": "0.165.0",
+    "pydantic": "2.14.4",
+    "sqlalchemy": "2.1.9",
+    "alembic": "1.20.1",
+    "bcrypt": "5.0.0",
+    "httpx": "0.29.0",
+    "uvicorn": "0.54.0",
+    "lockedDependencies": true,
+    "dependencyLockChanged": false
+  },
+  "implementedOperations": [
+    "GET /api/manager/store",
+    "PATCH /api/manager/store",
+    "GET /api/manager/store/users",
+    "GET /api/manager/store/user-counts",
+    "PUT /api/manager/members/{userId}/membership"
+  ],
+  "implementedRegisteredOperations": 54,
+  "totalRegisteredOperations": 109,
+  "remainingRegisteredOperations": 55,
+  "database": {
+    "revision": "0003",
+    "tablesExcludingAlembicAndSQLiteInternal": 23,
+    "legacyBusinessTables": 20,
+    "constraints": 219,
+    "explicitIndexes": 34,
+    "migrationChanged": false,
+    "defaultRuntimeDatabaseTouched": false
+  },
+  "checks": [
+    {
+      "command": "python -m pytest -q tests/test_manager.py tests/test_app.py",
+      "result": "passed",
+      "passed": 174,
+      "warnings": 1,
+      "durationSeconds": 16.79
+    },
+    {
+      "command": "python -m pytest -q tests/test_manager_transactions.py",
+      "result": "passed",
+      "passed": 33,
+      "warnings": 1,
+      "durationSeconds": 3.11
+    },
+    {
+      "command": "python -m pytest -q --tb=short",
+      "result": "passed",
+      "passed": 1705,
+      "warnings": 3,
+      "durationSeconds": 127.94
+    },
+    {
+      "command": "python -m ruff check app tests migrations run.py ../scripts/verify_step13.py; python -m ruff format --check app tests migrations run.py ../scripts/verify_step13.py",
+      "result": "passed",
+      "formattedFiles": 115
+    },
+    {
+      "command": "python -m mypy; python -m mypy ../scripts/verify_step13.py",
+      "result": "passed",
+      "backendSourceFiles": 110,
+      "verificationScriptFiles": 1
+    },
+    {
+      "command": "python -m compileall -q app tests migrations run.py",
+      "result": "passed"
+    },
+    {
+      "command": "uv lock --check --offline --python /Library/Frameworks/Python.framework/Versions/3.12/bin/python3",
+      "result": "passed",
+      "resolvedPackages": 40
+    },
+    {
+      "command": "python scripts/verify_step13.py",
+      "result": "passed",
+      "transport": "real Uvicorn HTTP and full process restart",
+      "coverage": [
+        "Five manager operations and role/current-store boundaries",
+        "SQL personnel page/count consistency",
+        "Real image upload, owner binding and read after restart",
+        "Membership two nullable fields, cross-store403, immutable level",
+        "Full restart persists store and membership; explicit null clears"
+      ]
+    },
+    {
+      "name": "Independent full source/test/script review",
+      "result": "passed"
+    }
+  ],
+  "resolvedIssues": [
+    "Initial207 targeted had82 failures from wrong test helper expectation that validation400 has null data; corrected to exact safe errors structure.",
+    "One remaining test helper mistook password input field name for leaked password; corrected safe metadata checks, final174 passed.",
+    "First full run cached earlier helper:1704passed/1failed; final full1705passed.",
+    "Ruff imports/port expression and SQLAlchemy2.1 Select generic annotation corrected without behavior change.",
+    "Exact isolated live script used tool-authorized local socket binding."
+  ],
+  "warnings": [
+    "Existing Starlette HTTPX TestClient deprecation.",
+    "Two existing deliberately forged JWT fixtures trigger key-length warnings."
+  ],
+  "limitations": [
+    "No frontend/browser/Windows verification.",
+    "Scheduling and admin remain14/15.",
+    "No schema/dependency/default runtime database change; legacy dirty import remains blocked."
+  ]
+}

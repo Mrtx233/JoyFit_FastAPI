@@ -12,6 +12,7 @@ from app.api.favorites import router as favorites_router
 from app.api.forum import router as forum_router
 from app.api.health import router as health_router
 from app.api.index import router as index_router
+from app.api.manager import router as manager_router
 from app.api.me import router as me_router
 from app.api.uploads import router as uploads_router
 from app.core.config import Settings
@@ -55,6 +56,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     application.include_router(me_router)
     application.include_router(favorites_router)
     application.include_router(forum_router)
+    application.include_router(manager_router)
     application.include_router(uploads_router)
     application.include_router(health_router)
     application.include_router(index_router)
