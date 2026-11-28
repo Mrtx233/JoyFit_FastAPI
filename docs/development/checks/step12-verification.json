@@ -1,0 +1,108 @@
+{
+  "step": "12",
+  "date": "2026-11-29",
+  "timezone": "Asia/Shanghai",
+  "branch": "codex/fastapi-rebuild",
+  "parentCommit": "66c6d23a9cb9d78de24f4a0a9d44d030618a22d6",
+  "environment": {
+    "python": "3.12.10",
+    "uv": "0.13.10",
+    "location": "/private/tmp/joyfit-step07-locked-env",
+    "fastapi": "0.165.0",
+    "pydantic": "2.14.4",
+    "sqlalchemy": "2.1.9",
+    "alembic": "1.20.1",
+    "bcrypt": "5.0.0",
+    "httpx": "0.29.0",
+    "uvicorn": "0.54.0",
+    "lockedDependencies": true,
+    "dependencyLockChanged": false
+  },
+  "implementedOperations": [
+    "GET /api/me/forum/posts",
+    "GET /api/me/forum/comments",
+    "GET /api/me/forum/likes",
+    "GET /api/me/forum/like-status",
+    "POST /api/forum/posts",
+    "POST /api/forum/posts/{postId}/comments",
+    "PUT /api/forum/posts/{postId}/like",
+    "DELETE /api/forum/posts/{postId}/like"
+  ],
+  "implementedRegisteredOperations": 49,
+  "totalRegisteredOperations": 109,
+  "remainingRegisteredOperations": 60,
+  "database": {
+    "revision": "0003",
+    "tablesExcludingAlembicAndSQLiteInternal": 23,
+    "legacyBusinessTables": 20,
+    "constraints": 219,
+    "explicitIndexes": 34,
+    "migrationChanged": false,
+    "defaultRuntimeDatabaseTouched": false
+  },
+  "checks": [
+    {
+      "command": "python -m pytest -q",
+      "result": "passed",
+      "passed": 1511,
+      "warnings": 3,
+      "durationSeconds": 109.32
+    },
+    {
+      "command": "python -m pytest -q tests/test_forum.py tests/test_forum_transactions.py tests/test_app.py",
+      "result": "passed",
+      "passed": 232,
+      "warnings": 1,
+      "durationSeconds": 19.57
+    },
+    {
+      "command": "python -m ruff check app tests migrations run.py ../scripts/verify_step12.py; python -m ruff format --check app tests migrations run.py ../scripts/verify_step12.py",
+      "result": "passed",
+      "formattedFiles": 108
+    },
+    {
+      "command": "python -m mypy; python -m mypy ../scripts/verify_step12.py",
+      "result": "passed",
+      "backendSourceFiles": 103,
+      "verificationScriptFiles": 1
+    },
+    {
+      "command": "python -m compileall -q app tests migrations run.py",
+      "result": "passed"
+    },
+    {
+      "command": "uv lock --check --offline --python /Library/Frameworks/Python.framework/Versions/3.12/bin/python3",
+      "result": "passed",
+      "resolvedPackages": 40
+    },
+    {
+      "command": "python scripts/verify_step12.py",
+      "result": "passed",
+      "transport": "real Uvicorn HTTP and full process restart",
+      "coverage": [
+        "Formal Alembic file SQLite and random BCrypt cost12 demo",
+        "Trusted authors, 401/400 and safe outputs",
+        "Six-level reply persistence, SQL owner paging and bounded like status",
+        "Idempotent likes/unlikes and exact counts",
+        "Full service restart preserves relationships and counters"
+      ]
+    },
+    {
+      "name": "Independent source review",
+      "result": "passed"
+    }
+  ],
+  "resolvedIssues": [
+    "Ordinary sandbox could not bind local socket; exact isolated live script succeeded with tool authorization.",
+    "DELETE like follows frozen public-parent requirement: hidden or missing post returns404."
+  ],
+  "warnings": [
+    "Existing Starlette HTTPX TestClient deprecation.",
+    "Two existing deliberately forged JWT fixtures trigger key-length warnings."
+  ],
+  "limitations": [
+    "No business frontend/browser/Windows verification.",
+    "Manager, scheduling and admin implementation remain steps13–15.",
+    "Existing legacy source conflicts remain; no default runtime database or schema changes."
+  ]
+}
