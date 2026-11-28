@@ -1,0 +1,74 @@
+{
+  "step": "06",
+  "date": "2026-11-28",
+  "timezone": "Asia/Shanghai",
+  "branch": "codex/fastapi-rebuild",
+  "parentCommit": "abeaac49e2404afd6853f33bdffc732306c2d664",
+  "environment": {
+    "python": "3.12.10",
+    "fastapi": "0.136.3",
+    "pydantic": "2.13.4",
+    "sqlalchemy": "2.0.50",
+    "bcrypt": "5.0.0",
+    "pyjwt": "2.13.0",
+    "projectLockedEnvironmentPresent": false,
+    "unavailableTools": ["pytest", "alembic", "ruff", "mypy", "uv"]
+  },
+  "checks": [
+    {
+      "name": "Python syntax compilation",
+      "command": "python3 -m compileall -q backend/app backend/tests",
+      "workingDirectory": "project root",
+      "result": "passed"
+    },
+    {
+      "name": "authentication HTTP integration smoke check",
+      "command": "PYTHONPATH=backend python3 here-document using the auth router and a temporary file SQLite database",
+      "database": "real temporary file SQLite using Base.metadata.create_all; WAL and foreign keys enabled by the project engine; Alembic not run",
+      "scope": [
+        "registers a fixed USER account and rejects casefolded username/phone conflicts",
+        "returns a uniform login failure and current database permissions on success",
+        "an injected registration write failure leaves no partial account and returns a sanitized 500",
+        "refresh consumes the old token once; repeated logout returns success",
+        "strict Bearer parsing rejects malformed headers",
+        "revocation remains effective after rebuilding the application against the same file"
+      ],
+      "result": "passed",
+      "limitation": "The temporary app explicitly mounted the production auth router and handlers; it did not import the full app factory because Alembic is unavailable."
+    },
+    {
+      "name": "BCrypt 2a-format login smoke check",
+      "command": "PYTHONPATH=backend python3 here-document using a known test password and bcrypt prefix 2a",
+      "database": "real temporary file SQLite and TestClient; temporary schema created from model metadata",
+      "scope": ["login accepts a known-password $2a$-format hash", "response does not disclose the hash or authVersion"],
+      "result": "passed",
+      "limitation": "The hash used the local bcrypt library with the 2a prefix; no Java runtime hash fixture was loaded."
+    },
+    {
+      "name": "independent-session refresh race and rollback smoke check",
+      "command": "PYTHONPATH=backend python3 here-document using two independent SQLAlchemy Sessions and a thread barrier",
+      "database": "real temporary file SQLite using the project engine; temporary schema created from model metadata",
+      "scope": [
+        "injected revocation insert failure leaves no revocation row",
+        "two simultaneous refresh attempts produce one token and one 401",
+        "exactly one old-token revocation is persisted"
+      ],
+      "result": "passed",
+      "limitation": "This was a standalone service smoke check, not the pytest test runner or an Alembic migration test."
+    },
+    {
+      "name": "pytest auth tests",
+      "command": "python3 -m pytest -q tests/test_auth.py",
+      "workingDirectory": "backend",
+      "result": "not_run",
+      "reason": "The current Python environment reports No module named pytest."
+    },
+    {
+      "name": "Ruff and mypy",
+      "command": "ruff check app tests; mypy",
+      "result": "not_run",
+      "reason": "Neither executable is installed in the current environment."
+    }
+  ],
+  "scope": "Step 06 auth code, tests, and documentation; no schema migration, dependency lock, old-project source, or default runtime database changed. Test BCrypt cost is reduced to 4 in automated fixtures and the standalone smoke harness; production code remains at cost 12."
+}

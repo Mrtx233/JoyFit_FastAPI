@@ -22,6 +22,13 @@ class Settings(BaseSettings):
     )
 
     jwt_secret: SecretStr = Field(repr=False)
+    jwt_ttl_seconds: int = Field(default=86400, ge=60, le=604800)
+    jwt_issuer: str = Field(default="joyfit", min_length=1, max_length=128)
+    jwt_audience: str = Field(default="joyfit-api", min_length=1, max_length=128)
+    auth_login_rate_limit: int = Field(default=10, ge=1, le=1000)
+    auth_login_rate_window_seconds: int = Field(default=300, ge=1, le=86400)
+    auth_register_rate_limit: int = Field(default=5, ge=1, le=1000)
+    auth_register_rate_window_seconds: int = Field(default=3600, ge=1, le=86400)
     host: str = "127.0.0.1"
     port: int = Field(default=8000, ge=1, le=65535)
     runtime_dir: Path = PROJECT_ROOT / "runtime"

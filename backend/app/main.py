@@ -7,11 +7,13 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.api.auth import router as auth_router
 from app.api.health import router as health_router
 from app.core.config import Settings
 from app.core.errors import install_exception_handlers
 from app.core.logging import configure_logging
 from app.core.openapi import install_api_openapi
+from app.core.rate_limit import AuthRateLimiter
 from app.db.engine import create_sqlite_engine
 from app.db.session import create_session_factory
 
@@ -38,6 +40,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     application.state.settings = configuration
     application.state.engine = engine
     application.state.session_factory = create_session_factory(engine)
+    application.state.auth_rate_limiter = AuthRateLimiter()
+    application.include_router(auth_router)
     application.include_router(health_router)
     install_exception_handlers(application)
     install_api_openapi(application)
