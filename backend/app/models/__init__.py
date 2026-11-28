@@ -1,4 +1,4 @@
-"""注册20张业务表、会话表及数据批次表，供Alembic和受控持久层使用。"""
+"""注册20张业务表及会话、数据批次、上传归属表，供Alembic和持久层使用。"""
 
 from app.models.accounts import Permission, Role, RolePermission, TokenRevocation, User, UserProfile
 from app.models.base import Base
@@ -8,6 +8,7 @@ from app.models.data_batch import DataBatch
 from app.models.favorites import ActionFavorite, CourseFavorite
 from app.models.scheduling import StoreCourseSchedule
 from app.models.stores import Province, Store, UserStore
+from app.models.uploads import UploadedImage
 
 __all__ = [
     "Action",
@@ -30,6 +31,7 @@ __all__ = [
     "Store",
     "StoreCourseSchedule",
     "TokenRevocation",
+    "UploadedImage",
     "User",
     "UserProfile",
     "UserStore",

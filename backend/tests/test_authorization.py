@@ -10,6 +10,7 @@ import jwt
 import pytest
 from fastapi import Depends, FastAPI
 from fastapi.testclient import TestClient
+from PIL import Image
 from sqlalchemy import Engine, delete, select
 from sqlalchemy.orm import Session
 
@@ -189,7 +190,6 @@ def authorization_app(settings: Settings) -> Iterator[tuple[TestClient, FastAPI]
     application.add_api_route(
         "/api/index/stores/{storeId}", future_public_endpoint, methods=["GET"]
     )
-    application.add_api_route("/avatar/{imageId}", future_public_endpoint, methods=["GET"])
     application.add_api_route("/avatar/{imageId}", future_public_endpoint, methods=["POST"])
     application.add_api_route("/future/business-route", future_public_endpoint, methods=["GET"])
 
@@ -524,8 +524,12 @@ def test_public_allowlist_matches_method_and_full_route_shape(
     assert client.get("/api/index/stores/export").status_code == 401
     assert client.get("/api/index/future-read").status_code == 401
     assert client.post("/api/index/slogans").status_code == 401
-    assert client.get("/avatar/example-image").status_code == 200
-    assert client.post("/avatar/example-image").status_code == 401
+    # 图片GET已由步骤09真实实现，不再用同路径空成功占位。
+    with Image.new("RGB", (1, 1)) as image:
+        image.save(settings.avatar_dir / "example-image.png")
+    assert client.get("/avatar/example-image.png").status_code == 200
+    assert client.get("/avatar/missing.png").status_code == 404
+    assert client.post("/avatar/example-image.png").status_code == 401
     assert client.get("/future/business-route").status_code == 401
     assert client.get("/docs").status_code == 200
     assert (

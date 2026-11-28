@@ -1,0 +1,152 @@
+{
+  "step": "09",
+  "date": "2026-11-28",
+  "timezone": "Asia/Shanghai",
+  "branch": "codex/fastapi-rebuild",
+  "parentCommit": "c36f31b2648569653c666a4e37ba3eef1b4e3ea3",
+  "environment": {
+    "python": "3.12.10",
+    "uv": "0.13.10",
+    "location": "/private/tmp/joyfit-step07-locked-env",
+    "fastapi": "0.165.0",
+    "pillow": "13.0.0",
+    "sqlalchemy": "2.1.9",
+    "alembic": "1.20.1",
+    "bcrypt": "5.0.0",
+    "httpx": "0.29.0",
+    "uvicorn": "0.54.0",
+    "lockedDependencies": true,
+    "dependencyLockChanged": false
+  },
+  "implementedOperations": [
+    "POST /api/uploads/images",
+    "GET /uploads/avatar/{imageId}",
+    "HEAD /uploads/avatar/{imageId}",
+    "GET /avatar/{imageId}",
+    "HEAD /avatar/{imageId}",
+    "PATCH /api/me/profile: persisted upload ownership binding"
+  ],
+  "database": {
+    "revision": "0003",
+    "tablesExcludingAlembicAndSQLiteInternal": 23,
+    "legacyBusinessTables": 20,
+    "constraints": 219,
+    "explicitIndexes": 34,
+    "newInfrastructure": "sys_uploaded_image"
+  },
+  "defaults": {
+    "maxImageBytes": 5242880,
+    "maxRequestBodyBytes": 5308416,
+    "maxEdge": 4096,
+    "maxPixels": 16000000,
+    "dailyUploadsPerUserUTC": 50,
+    "directoryBytes": 1073741824,
+    "directoryFiles": 20000,
+    "lockTimeoutSeconds": 5
+  },
+  "checks": [
+    {
+      "name": "Step 09 new regression",
+      "command": "python -m pytest -q tests/test_uploads.py tests/test_image_storage.py tests/test_upload_migrations.py tests/test_upload_transactions.py",
+      "workingDirectory": "backend",
+      "result": "passed",
+      "passed": 167,
+      "skipped": 0,
+      "database": "Formal Alembic-migrated independent temporary file SQLite; real images and directories; production TestClient app and independent spawn processes.",
+      "coverage": [
+        "84 HTTP/multipart/spool/configuration cases",
+        "44 image decoding/storage/locking cases",
+        "31 migration/CHECK/FK/UTC daily counting cases",
+        "8 independent-process quota/transaction/crash recovery cases"
+      ],
+      "durationSeconds": 12.09,
+      "warnings": 1
+    },
+    {
+      "name": "Full backend regression",
+      "command": "python -m pytest -q",
+      "workingDirectory": "backend",
+      "result": "passed",
+      "passed": 792,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 3,
+      "durationSeconds": 38.17
+    },
+    {
+      "name": "Ruff lint and format",
+      "command": "python -m ruff check app tests migrations run.py ../scripts/verify_step09.py; python -m ruff format --check app tests migrations run.py ../scripts/verify_step09.py",
+      "workingDirectory": "backend",
+      "result": "passed",
+      "formattedFiles": 86
+    },
+    {
+      "name": "Strict mypy",
+      "command": "python -m mypy; python -m mypy ../scripts/verify_step09.py",
+      "workingDirectory": "backend",
+      "result": "passed",
+      "backendSourceFiles": 81,
+      "verificationScriptFiles": 1
+    },
+    {
+      "name": "Syntax compilation",
+      "command": "python -m compileall -q app tests migrations run.py",
+      "workingDirectory": "backend",
+      "result": "passed"
+    },
+    {
+      "name": "Existing dependency lock validation",
+      "command": "UV_PROJECT_ENVIRONMENT=/private/tmp/joyfit-step07-locked-env UV_CACHE_DIR=/private/tmp/joyfit-step07-uv-cache /private/tmp/joyfit-step07-review-env/bin/uv lock --check --offline --python /Library/Frameworks/Python.framework/Versions/3.12/bin/python3",
+      "workingDirectory": "backend",
+      "result": "passed",
+      "resolvedPackages": 40
+    },
+    {
+      "name": "Real Uvicorn and complete process restart",
+      "command": "/private/tmp/joyfit-step07-locked-env/bin/python scripts/verify_step09.py",
+      "workingDirectory": "project root",
+      "result": "passed",
+      "database": "Isolated temporary Alembic file SQLite; strong generated secret and synthetic generated credentials; production BCrypt cost 12.",
+      "coverage": [
+        "Anonymous upload 401 and fake HTML 415",
+        "Real HTTP chunked body cap 413",
+        "PNG/JPEG decoding/reencoding and metadata removal",
+        "Untrusted filename and MIME ignored for output type",
+        "Canonical and legacy GET/HEAD aliases, accurate MIME/length, nosniff and ETag 304",
+        "Missing images return real 404",
+        "Own avatar binding 200 and other owner 403",
+        "Full Uvicorn process termination and recreation preserves avatar, previously unbound upload ownership and daily charge",
+        "Persisted daily quota 429 with Retry-After; actual directory file quota 507",
+        "Failed requests do not publish partial files or metadata; exact Popen handles and temporary data cleaned"
+      ]
+    },
+    {
+      "name": "Independent read-only review",
+      "result": "passed",
+      "coverage": [
+        "Lock then BEGIN IMMEDIATE before business queries; current principal and grants revalidated inside write transaction",
+        "Physical directory includes legacy and crash remnants; daily quota is persisted UTC half-open range",
+        "Ordinary publication/commit failures clean own files; ambiguous commit does not delete a committed file",
+        "New avatar binding checks owner, independent resource permission and actual safe image"
+      ]
+    }
+  ],
+  "resolvedIssues": [
+    "Initial upload HTTP regression found extension concatenation without a dot and request receive exceptions turning into 500; output extension fixed and request body now bounded before multipart parsing. Final HTTP/full checks passed.",
+    "Split GET and HEAD route registration to avoid duplicate OpenAPI operation IDs.",
+    "Directory fsync after publication could leave a file on ordinary failure; cleanup and file/directory fsync fault tests added.",
+    "First full run had 791 pass / 1 failure because an old authorization fixture shadowed the new real image route with a placeholder; fixture now uses a real PNG and keeps anonymous-read, missing-404 and protected-write assertions. Full rerun passed.",
+    "Sandbox denied local socket binding on the first real-service run; exact verification command completed via tool sandbox authorization. No default runtime data touched."
+  ],
+  "warnings": [
+    "Existing Starlette HTTPX TestClient deprecation.",
+    "Two existing intentionally forged JWT fixture cases trigger key-length warnings."
+  ],
+  "limitations": [
+    "No business frontend/browser verification; missing-image UI fallback and slow upload/account/form generation isolation remain frontend steps.",
+    "Windows lock and publication branch implemented but not executed on this macOS host; no portable Windows directory fsync API.",
+    "Hard process crash between file publication and DB commit may leave an orphan counted by actual directory quota, without new-binding ownership proof; no automatic deletion.",
+    "Downgrading 0003 drops persisted ownership and daily counts; production code rollback must preserve coherent database/image backups instead of direct downgrade.",
+    "No successful import of real legacy dirty data is claimed; no default runtime database or legacy project modified."
+  ]
+}

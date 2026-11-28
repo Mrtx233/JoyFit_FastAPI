@@ -10,12 +10,14 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.api.auth import router as auth_router
 from app.api.health import router as health_router
 from app.api.me import router as me_router
+from app.api.uploads import router as uploads_router
 from app.core.config import Settings
 from app.core.errors import install_exception_handlers
 from app.core.logging import configure_logging
 from app.core.openapi import install_api_openapi
 from app.core.rate_limit import AuthRateLimiter
 from app.core.security import default_auth_guard
+from app.core.upload_body import UploadBodyLimitMiddleware
 from app.db.engine import create_sqlite_engine
 from app.db.session import create_session_factory
 
@@ -48,9 +50,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     application.state.auth_rate_limiter = AuthRateLimiter()
     application.include_router(auth_router)
     application.include_router(me_router)
+    application.include_router(uploads_router)
     application.include_router(health_router)
     install_exception_handlers(application)
     install_api_openapi(application)
+    application.add_middleware(UploadBodyLimitMiddleware)
 
     if configuration.cors_origins:
         application.add_middleware(

@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-from pathlib import Path
-
 import bcrypt
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -31,6 +29,7 @@ from app.schemas.profile import (
     StoreRelation,
 )
 from app.services.auth import password_bytes, verify_password
+from app.services.uploads import validate_avatar_binding
 
 _PROFILE_FIELDS = frozenset({"gender", "birthday", "height_cm", "weight_kg", "avatar_url", "intro"})
 
@@ -75,27 +74,6 @@ def read_store_relations(session: Session, user_id: int, params: PageParams) -> 
     )
 
 
-def _validate_avatar_binding(
-    profile: UserProfile | None, value: str | None, avatar_dir: Path
-) -> None:
-    if value is None:
-        return
-    # 当前持久资料只证明本账号既有绑定；公开可读文件不证明可新绑定。
-    # 步骤09的上传服务将提供持久上传归属记录，再扩展新绑定验证。
-    if profile is None or profile.avatar_url != value:
-        raise ApiError(403)
-    filename = value.removeprefix("/uploads/avatar/")
-    root = avatar_dir.resolve()
-    candidate = avatar_dir / filename
-    if (
-        root != avatar_dir.absolute()
-        or candidate.is_symlink()
-        or candidate.resolve().parent != root
-        or not candidate.is_file()
-    ):
-        raise ApiError(404)
-
-
 def update_profile(
     session: Session, token: str, settings: Settings, payload: ProfilePatch
 ) -> ReauthProfile:
@@ -108,7 +86,7 @@ def update_profile(
         changes = payload.model_dump(exclude_unset=True)
 
         if "avatar_url" in changes:
-            _validate_avatar_binding(profile, payload.avatar_url, settings.avatar_dir)
+            validate_avatar_binding(session, user.user_id, profile, payload.avatar_url, settings)
         username_changed = "username" in changes and payload.username != user.username
         if "username" in changes:
             assert payload.username is not None

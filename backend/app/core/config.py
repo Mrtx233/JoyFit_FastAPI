@@ -29,6 +29,10 @@ class Settings(BaseSettings):
     auth_login_rate_window_seconds: int = Field(default=300, ge=1, le=86400)
     auth_register_rate_limit: int = Field(default=5, ge=1, le=1000)
     auth_register_rate_window_seconds: int = Field(default=3600, ge=1, le=86400)
+    upload_daily_limit: int = Field(default=50, ge=1, le=10000)
+    upload_max_bytes: int = Field(default=1024**3, ge=1, le=1024**4)
+    upload_max_files: int = Field(default=20000, ge=1, le=1000000)
+    upload_lock_timeout_seconds: float = Field(default=5, gt=0, le=30)
     host: str = "127.0.0.1"
     port: int = Field(default=8000, ge=1, le=65535)
     runtime_dir: Path = PROJECT_ROOT / "runtime"

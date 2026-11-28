@@ -71,9 +71,14 @@ def test_framework_errors_and_openapi(settings: Settings) -> None:
             "/api/me/password": {"put"},
             "/api/me/store": {"get"},
             "/api/me/store-relations": {"get"},
+            "/api/uploads/images": {"post"},
+            "/uploads/avatar/{imageId}": {"get", "head"},
+            "/avatar/{imageId}": {"get", "head"},
         }
         assert "503" in schema["paths"]["/api/health/ready"]["get"]["responses"]
-        for path_item in schema["paths"].values():
+        for path, path_item in schema["paths"].items():
+            if not path.startswith("/api/"):
+                continue
             for operation in path_item.values():
                 assert "422" not in operation["responses"]
                 assert "400" in operation["responses"]

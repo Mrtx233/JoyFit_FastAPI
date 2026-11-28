@@ -76,5 +76,5 @@ def test_upgrade_from_0001_preserves_business_rows(tmp_path: Path) -> None:
             (3, "USER", "合成原角色")
         ]
         assert connection.execute("SELECT * FROM sys_data_batch").fetchall() == []
-        assert connection.execute("SELECT version_num FROM alembic_version").fetchone() == ("0002",)
+        assert connection.execute("SELECT version_num FROM alembic_version").fetchone() == ("0003",)
         assert connection.execute("PRAGMA foreign_key_check").fetchall() == []
