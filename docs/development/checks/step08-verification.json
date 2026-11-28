@@ -1,0 +1,142 @@
+{
+  "step": "08",
+  "date": "2026-11-28",
+  "timezone": "Asia/Shanghai",
+  "branch": "codex/fastapi-rebuild",
+  "parentCommit": "9474b56cda7ce5641de47e37496e0af50187a638",
+  "environment": {
+    "python": "3.12.10",
+    "uv": "0.13.10",
+    "location": "/private/tmp/joyfit-step07-locked-env",
+    "fastapi": "0.165.0",
+    "pydantic": "2.14.4",
+    "sqlalchemy": "2.1.9",
+    "bcrypt": "5.0.0",
+    "httpx": "0.29.0",
+    "pyjwt": "2.15.1",
+    "alembic": "1.20.1",
+    "pytest": "9.2.0",
+    "ruff": "0.17.6",
+    "mypy": "2.4.1",
+    "lockedDependencies": true,
+    "dependencyLockChanged": false
+  },
+  "implementedOperations": [
+    "GET /api/me/profile",
+    "PATCH /api/me/profile",
+    "PUT /api/me/password",
+    "GET /api/me/store",
+    "GET /api/me/store-relations"
+  ],
+  "scope": [
+    "Current-session identity only; exact read/field permissions, null clearing, strict inputs and safe outputs.",
+    "Separate write Session; BEGIN IMMEDIATE before all business SQL, then live token/status/version/revocation/grant checks.",
+    "Atomic account/profile updates, casefold username and phone conflicts; username/password changes invalidate all old sessions through persisted auth_version.",
+    "Current store uses maximum relation ID including null unbinding; authoritative province join and stable self-only history pagination.",
+    "No migration, dependency, default permission, legacy project, default runtime database or frontend change."
+  ],
+  "checks": [
+    {
+      "name": "Step 08 HTTP and transaction regression",
+      "command": "/private/tmp/joyfit-step07-locked-env/bin/python -m pytest -q tests/test_me.py tests/test_profile_transactions.py",
+      "workingDirectory": "backend",
+      "result": "passed",
+      "passed": 142,
+      "warnings": 1,
+      "durationSeconds": 10.49,
+      "database": "Alembic-migrated independent temporary file SQLite; production TestClient app; independent Session/connection races and rollback injection.",
+      "coverage": [
+        "Four roles, read/write independence, role-specific grant misuse, phone-only versus mixed field authorization.",
+        "Missing profile, account-only update, first ordinary-profile creation, null/omitted/whitespace semantics and protected fields.",
+        "Strict dates, Shanghai current-day and UTC day-boundary validation, decimal precision/JSON numbers, UTF-8 text/password limits.",
+        "Latest/null store binding, authoritative province name, self-scoped pagination including page=10**30.",
+        "Casefold username and phone conflicts, same-name idempotence, all-session invalidation after app reconstruction.",
+        "Password spaces and 72-byte boundaries, real BCrypt, password/username concurrency single winner.",
+        "Guard-to-write revocation/disable/version/grant changes; account/profile/hash/version failure rollback.",
+        "Existing owned avatar retention/clear, unauthorized new binding denial, URL/path/symlink/missing file boundaries.",
+        "Real OpenAPI operation and validation-400 schemas."
+      ]
+    },
+    {
+      "name": "Full backend regression",
+      "command": "/private/tmp/joyfit-step07-locked-env/bin/python -m pytest -q",
+      "workingDirectory": "backend",
+      "result": "passed",
+      "passed": 625,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 3,
+      "durationSeconds": 23.6
+    },
+    {
+      "name": "Ruff lint",
+      "command": "/private/tmp/joyfit-step07-locked-env/bin/python -m ruff check app tests migrations run.py",
+      "workingDirectory": "backend",
+      "result": "passed"
+    },
+    {
+      "name": "Ruff format",
+      "command": "/private/tmp/joyfit-step07-locked-env/bin/python -m ruff format --check app tests migrations run.py",
+      "workingDirectory": "backend",
+      "result": "passed",
+      "files": 73
+    },
+    {
+      "name": "Strict mypy",
+      "command": "/private/tmp/joyfit-step07-locked-env/bin/python -m mypy",
+      "workingDirectory": "backend",
+      "result": "passed",
+      "sourceFiles": 69
+    },
+    {
+      "name": "Syntax compilation",
+      "command": "/private/tmp/joyfit-step07-locked-env/bin/python -m compileall -q app tests migrations run.py",
+      "workingDirectory": "backend",
+      "result": "passed"
+    },
+    {
+      "name": "Existing dependency lock validation",
+      "command": "UV_PROJECT_ENVIRONMENT=/private/tmp/joyfit-step07-locked-env UV_CACHE_DIR=/private/tmp/joyfit-step07-uv-cache /private/tmp/joyfit-step07-review-env/bin/uv lock --check --offline --project backend --python /Library/Frameworks/Python.framework/Versions/3.12/bin/python3",
+      "workingDirectory": "project root",
+      "result": "passed",
+      "resolvedPackages": 40
+    },
+    {
+      "name": "Real Uvicorn HTTP and full process restart",
+      "command": "PYTHONPATH=backend /private/tmp/joyfit-step07-locked-env/bin/python /private/tmp/joyfit-step08-service-smoke.py",
+      "workingDirectory": "project root",
+      "result": "passed",
+      "database": "Alembic temporary file SQLite; generated synthetic credentials and strong secret; production BCrypt cost 12.",
+      "coverage": [
+        "All five new endpoints over a real local HTTP socket.",
+        "Missing profile/store, profile persistence, rename and password change invalidate multiple old tokens.",
+        "Terminate and recreate the actual Uvicorn subprocess: old tokens still return 401; new credentials and profile persist.",
+        "Process cleanup by exact Popen handle; temporary database cleanup; no credentials printed."
+      ]
+    },
+    {
+      "name": "Final Shanghai boundary test after frozen-clock type correction",
+      "command": "/private/tmp/joyfit-step07-locked-env/bin/python -m pytest -q tests/test_me.py -k birthday_uses_shanghai_date",
+      "workingDirectory": "backend",
+      "result": "passed",
+      "passed": 2
+    }
+  ],
+  "resolvedIssues": [
+    "After initial 623-pass full run, adding a valid enormous-page test exposed SQLite OFFSET overflow; repository returns an empty page when offset is beyond total, and all tests were rerun.",
+    "Reused the project fixed Shanghai +08:00 timezone instead of depending on a system IANA database absent on some Windows installations.",
+    "Corrected a test-only configuration attribute and a frozen-clock subclass return annotation; no application data was affected.",
+    "Local socket binding required the tool sandbox authorization flow; the isolated real-service smoke then passed."
+  ],
+  "warnings": [
+    "Existing Starlette HTTPX TestClient deprecation notice.",
+    "Two pre-existing negative JWT fixture tests trigger key-length warnings for deliberately wrong algorithm/signature cases; production weak-secret refusal is unchanged."
+  ],
+  "limitations": [
+    "Step 09 has not created persistent upload ownership yet: new avatar binding is denied; current canonical owned binding retention and null clearing work.",
+    "No browser or business frontend verification; frontend reauthentication and upload generations remain later steps.",
+    "Synthetic fixtures and isolated services do not prove successful import of real legacy data.",
+    "Windows portability of the timezone calculation is addressed in code; this run used macOS, not a Windows installation.",
+    "BCrypt test fixtures use cost 4 for speed and assert production requests cost 12; the separate real service used cost 12."
+  ]
+}

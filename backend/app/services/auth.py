@@ -69,7 +69,7 @@ def _burn_password_check(password: bytes) -> None:
     bcrypt.hashpw(password, bcrypt.gensalt(rounds=12))
 
 
-def _verify_password(password: bytes, encoded_hash: str) -> bool:
+def verify_password(password: bytes, encoded_hash: str) -> bool:
     try:
         return bcrypt.checkpw(password, encoded_hash.encode("ascii"))
     except (UnicodeEncodeError, ValueError, TypeError):
@@ -224,7 +224,7 @@ def authenticate(session: Session, request: LoginRequest, settings: Settings) ->
     if user.status != 1:
         _burn_password_check(password)
         raise ApiError(401)
-    if not _verify_password(password, user.password):
+    if not verify_password(password, user.password):
         raise ApiError(401)
     return _issue_session(_snapshot(session, user), settings)
 

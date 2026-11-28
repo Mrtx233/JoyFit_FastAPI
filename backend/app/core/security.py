@@ -121,7 +121,13 @@ def _principal_from_request(
     if isinstance(cached, AuthenticatedUser):
         return cached
 
-    token = bearer_token(authorization)
+    principal = authenticate_user(session, bearer_token(authorization), settings)
+    request.state.authenticated_user = principal
+    return principal
+
+
+def authenticate_user(session: Session, token: str, settings: Settings) -> AuthenticatedUser:
+    """从当前事务重建可信身份；写服务在取得写锁后调用，不复用请求缓存。"""
     claims = decode_access_token(token, settings)
     user = session.get(User, claims.user_id)
     if (
@@ -147,8 +153,12 @@ def _principal_from_request(
         auth_version=user.auth_version,
         permissions=permission_codes_for_role(session, user.role_id),
     )
-    request.state.authenticated_user = principal
     return principal
+
+
+def check_access(user: AuthenticatedUser, rule: AccessRule) -> None:
+    if not _allows_rule(user, rule):
+        raise ApiError(403)
 
 
 def get_current_user(
@@ -235,8 +245,7 @@ def require_access(rule: AccessRule) -> Callable[..., AuthenticatedUser]:
     def dependency(
         current_user: Annotated[AuthenticatedUser, Depends(get_current_user)],
     ) -> AuthenticatedUser:
-        if not _allows_rule(current_user, rule):
-            raise ApiError(403)
+        check_access(current_user, rule)
         return current_user
 
     return dependency

@@ -17,3 +17,8 @@ def get_session(request: Request) -> Iterator[Session]:
     with factory() as session:
         # close() 回滚未提交事务；此依赖不会替 repository 偷偷 commit。
         yield session
+
+
+def get_write_session(request: Request) -> Iterator[Session]:
+    """独立于默认鉴权依赖的 Session，首条 SQL 由 service 写事务决定。"""
+    yield from get_session(request)

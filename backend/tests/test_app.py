@@ -67,6 +67,10 @@ def test_framework_errors_and_openapi(settings: Settings) -> None:
             "/api/auth/refresh": {"post"},
             "/api/auth/logout": {"post"},
             "/api/me": {"get"},
+            "/api/me/profile": {"get", "patch"},
+            "/api/me/password": {"put"},
+            "/api/me/store": {"get"},
+            "/api/me/store-relations": {"get"},
         }
         assert "503" in schema["paths"]["/api/health/ready"]["get"]["responses"]
         for path_item in schema["paths"].values():
