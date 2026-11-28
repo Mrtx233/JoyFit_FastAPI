@@ -187,9 +187,8 @@ def authorization_app(settings: Settings) -> Iterator[tuple[TestClient, FastAPI]
     application.add_api_route("/api/index/future-read", future_public_endpoint, methods=["GET"])
     application.add_api_route("/api/index/slogans", future_public_endpoint, methods=["POST"])
     application.add_api_route("/api/index/stores/export", future_public_endpoint, methods=["GET"])
-    application.add_api_route(
-        "/api/index/stores/{storeId}", future_public_endpoint, methods=["GET"]
-    )
+    # 新静态测试路由先于真实动态门店路由，验证白名单按已匹配模板而非形状放行。
+    application.router.routes.insert(0, application.router.routes.pop())
     application.add_api_route("/avatar/{imageId}", future_public_endpoint, methods=["POST"])
     application.add_api_route("/future/business-route", future_public_endpoint, methods=["GET"])
 
@@ -520,7 +519,8 @@ def test_public_allowlist_matches_method_and_full_route_shape(
     assert not is_public_route("POST", "/api/index/stores/{storeId}")
     assert not is_public_route("GET", "/api/index/future-read")
     assert client.get("/api/health/live").status_code == 200
-    assert client.get("/api/index/stores/12").status_code == 200
+    assert client.get("/api/index/stores/1").status_code == 200
+    assert client.get("/api/index/stores/12").status_code == 404
     assert client.get("/api/index/stores/export").status_code == 401
     assert client.get("/api/index/future-read").status_code == 401
     assert client.post("/api/index/slogans").status_code == 401

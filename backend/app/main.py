@@ -9,6 +9,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.auth import router as auth_router
 from app.api.health import router as health_router
+from app.api.index import router as index_router
 from app.api.me import router as me_router
 from app.api.uploads import router as uploads_router
 from app.core.config import Settings
@@ -52,6 +53,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     application.include_router(me_router)
     application.include_router(uploads_router)
     application.include_router(health_router)
+    application.include_router(index_router)
     install_exception_handlers(application)
     install_api_openapi(application)
     application.add_middleware(UploadBodyLimitMiddleware)

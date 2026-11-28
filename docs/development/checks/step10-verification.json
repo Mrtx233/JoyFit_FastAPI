@@ -1,0 +1,175 @@
+{
+  "step": "10",
+  "date": "2026-11-28",
+  "timezone": "Asia/Shanghai",
+  "branch": "codex/fastapi-rebuild",
+  "parentCommit": "38622fed192fa4c95fb554341ea19b131576e132",
+  "environment": {
+    "python": "3.12.10",
+    "uv": "0.13.10",
+    "location": "/private/tmp/joyfit-step07-locked-env",
+    "fastapi": "0.165.0",
+    "pydantic": "2.14.4",
+    "sqlalchemy": "2.1.9",
+    "alembic": "1.20.1",
+    "bcrypt": "5.0.0",
+    "httpx": "0.29.0",
+    "uvicorn": "0.54.0",
+    "lockedDependencies": true,
+    "dependencyLockChanged": false
+  },
+  "implementedOperations": [
+    "GET /api/index/slogans",
+    "GET /api/index/provinces",
+    "GET /api/index/stores",
+    "GET /api/index/stores/{storeId}",
+    "GET /api/index/action-categories",
+    "GET /api/index/actions",
+    "GET /api/index/actions/{actionId}",
+    "GET /api/index/course-categories",
+    "GET /api/index/courses",
+    "GET /api/index/courses/{courseId}",
+    "GET /api/index/activities",
+    "GET /api/index/activities/{eventId}",
+    "GET /api/index/forum/posts",
+    "GET /api/index/forum/posts/{postId}",
+    "GET /api/index/forum/posts/{postId}/comments",
+    "GET /api/index/forum/posts/{postId}/likes"
+  ],
+  "implementedRegisteredOperations": 33,
+  "totalRegisteredOperations": 109,
+  "remainingRegisteredOperations": 76,
+  "database": {
+    "revision": "0003",
+    "tablesExcludingAlembicAndSQLiteInternal": 23,
+    "legacyBusinessTables": 20,
+    "constraints": 219,
+    "explicitIndexes": 34,
+    "migrationChanged": false,
+    "defaultRuntimeDatabaseTouched": false
+  },
+  "checks": [
+    {
+      "name": "Public content regression",
+      "command": "python -m pytest -q tests/test_public_content.py",
+      "workingDirectory": "backend",
+      "result": "passed",
+      "passed": 225,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 1,
+      "durationSeconds": 13.56
+    },
+    {
+      "name": "Public forum regression",
+      "command": "python -m pytest -q tests/test_public_forum.py",
+      "workingDirectory": "backend",
+      "result": "passed",
+      "passed": 65,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 1,
+      "durationSeconds": 5.28
+    },
+    {
+      "name": "Authorization regression",
+      "command": "python -m pytest -q tests/test_authorization.py",
+      "workingDirectory": "backend",
+      "result": "passed",
+      "passed": 52,
+      "warnings": 1,
+      "durationSeconds": 5.43
+    },
+    {
+      "name": "Full backend regression",
+      "command": "python -m pytest -q",
+      "workingDirectory": "backend",
+      "result": "passed",
+      "passed": 1082,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 3,
+      "durationSeconds": 61.59
+    },
+    {
+      "name": "Ruff lint and format",
+      "command": "python -m ruff check app tests migrations run.py ../scripts/verify_step10.py; python -m ruff format --check app tests migrations run.py ../scripts/verify_step10.py",
+      "workingDirectory": "backend",
+      "result": "passed",
+      "formattedFiles": 96
+    },
+    {
+      "name": "Strict mypy",
+      "command": "python -m mypy; python -m mypy ../scripts/verify_step10.py",
+      "workingDirectory": "backend",
+      "result": "passed",
+      "backendSourceFiles": 91,
+      "verificationScriptFiles": 1
+    },
+    {
+      "name": "Syntax compilation",
+      "command": "python -m compileall -q app tests migrations run.py",
+      "workingDirectory": "backend",
+      "result": "passed"
+    },
+    {
+      "name": "Existing dependency lock validation",
+      "command": "UV_PROJECT_ENVIRONMENT=/private/tmp/joyfit-step07-locked-env UV_CACHE_DIR=/private/tmp/joyfit-step07-uv-cache /private/tmp/joyfit-step07-review-env/bin/uv lock --check --offline --python /Library/Frameworks/Python.framework/Versions/3.12/bin/python3",
+      "workingDirectory": "backend",
+      "result": "passed",
+      "resolvedPackages": 40
+    },
+    {
+      "name": "Real Uvicorn HTTP verification",
+      "command": "/private/tmp/joyfit-step07-locked-env/bin/python scripts/verify_step10.py",
+      "workingDirectory": "project root",
+      "result": "passed",
+      "database": "Independent temporary formal Alembic file SQLite, generated synthetic credentials and production BCrypt cost 12.",
+      "transport": "real local HTTP",
+      "browserVerified": false,
+      "coverage": [
+        "All 16 public GETs anonymously and with expired or malformed Authorization",
+        "Eight paginated collections, stable cross-page order and huge out-of-range page",
+        "Dictionary arrays, unknown and duplicate query rejection",
+        "Enabled slogans and both enabled course/category visibility",
+        "Closed stores, authoritative province name and numeric JSON coordinates",
+        "Action filters and literal percent, underscore and escape characters; ASCII case behavior",
+        "Past and cancelled activities displayed without signup endpoint",
+        "200 Unicode character post excerpts, separate full detail",
+        "Five-level flat comments retain cross-page parentId",
+        "Hidden post details, comments and likes return 404",
+        "Disabled historical author remains visible with safe nickname",
+        "Public response fields and invalid path/query 400",
+        "Own Popen process and isolated data cleanup"
+      ]
+    },
+    {
+      "name": "Independent read-only review",
+      "result": "passed",
+      "relatedTestsPassed": 355,
+      "coverage": [
+        "API visibility and strict inputs",
+        "Safe projections without private account/profile fields or N+1",
+        "Same-session WAL snapshot for parent visibility, count and records",
+        "No database commit or application mutation in reads",
+        "Default public route whitelist and protected static export/write regression"
+      ]
+    }
+  ],
+  "resolvedIssues": [
+    "First 221 public content cases had 174 pass / 47 fail because runtime Page retained TypeVar and lost concrete alias validation; runtime concrete Page schema and detail OpenAPI declarations fixed, final 225 and full 1082 passed.",
+    "Corrected SQLAlchemy 2.1 variadic Select/Row annotations and covariant sequence usage after 21 mypy errors.",
+    "Replaced authorization fixture's shadowing store GET placeholder with real route while preserving protected static export precedence.",
+    "Default sandbox refused local socket binding; exact isolated real-service command completed via tool authorization."
+  ],
+  "warnings": [
+    "Existing Starlette HTTPX TestClient deprecation.",
+    "Two existing deliberately forged JWT fixtures trigger key-length warnings."
+  ],
+  "limitations": [
+    "No frontend, browser, external map service or Windows verification in this step.",
+    "Favorites and forum writes/count consistency remain steps 11 and 12.",
+    "No dependency, schema migration, default runtime database, legacy source or imported production data changes.",
+    "Real legacy dirty-data conflicts remain unresolved; passing synthetic read tests does not claim successful full legacy import."
+  ]
+}

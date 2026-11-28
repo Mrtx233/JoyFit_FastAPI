@@ -1,6 +1,6 @@
-# JoyFit 后端（步骤09）
+# JoyFit 后端（步骤10）
 
-当前已实现应用工厂、安全配置、健康检查、SQLite持久层、正式Alembic、显式数据工具、认证与持久会话失效、细粒度授权、本人资料/凭据/门店查询，以及真实图片上传、兼容读取和持久配额。正式版本为0003，共23张业务/基础设施表、219个约束、34个显式索引；旧20张业务表不变，新增基础设施为sys_token_revocation、sys_data_batch和sys_uploaded_image，Alembic版本表与SQLite内部表另计。公共六模块等后续业务尚未实现；真实旧来源导入仍被严格预检阻断。
+当前已实现应用工厂、安全配置、健康检查、SQLite持久层、正式Alembic、显式数据工具、认证与持久会话失效、细粒度授权、本人资料/凭据/门店查询、真实图片上传/兼容读取/持久配额，以及公共六模块的16个匿名GET操作。109个登记端点中当前实现33个；公共内容按契约过滤、稳定分页、字典升序和详情可见性返回，携带过期或畸形Bearer仍按游客读取。正式版本为0003，共23张业务/基础设施表、219个约束、34个显式索引；旧20张业务表不变，新增基础设施为sys_token_revocation、sys_data_batch和sys_uploaded_image，Alembic版本表与SQLite内部表另计。论坛写入、收藏和其他会员/店长/管理员业务仍待后续步骤；真实旧来源导入仍被严格预检阻断。
 
 ## 安装与启动
 
@@ -41,7 +41,7 @@ python -c "import secrets; print(secrets.token_urlsafe(32))"
 
 ## 当前接口
 
-数据工具入口为`app.data_tools`，PowerShell包装为`scripts/Invoke-DataTool.ps1`；支持`init-catalog`、`init-demo`、默认dry-run的`import-legacy`。种子显式读取进程环境`JOYFIT_DEMO_PASSWORD`，首次4角色/24权限/47授权，重跑不覆盖密码或补撤权；旧导入只写新隔离库，不执行MySQL脚本。用法、空字段策略、来源时区、旧源冲突、权限保留和资源切换边界见[数据迁移说明](../docs/数据迁移说明.md)。接口唯一规范为[API契约](../docs/API_CONTRACT.md)；当前步骤的实际质量结果与限制见[STEP_09](../docs/development/logs/STEP_09.md)。
+数据工具入口为`app.data_tools`，PowerShell包装为`scripts/Invoke-DataTool.ps1`；支持`init-catalog`、`init-demo`、默认dry-run的`import-legacy`。种子显式读取进程环境`JOYFIT_DEMO_PASSWORD`，首次4角色/24权限/47授权，重跑不覆盖密码或补撤权；旧导入只写新隔离库，不执行MySQL脚本。用法、空字段策略、来源时区、旧源冲突、权限保留和资源切换边界见[数据迁移说明](../docs/数据迁移说明.md)。接口唯一规范为[API契约](../docs/API_CONTRACT.md)；当前步骤的实际质量结果与限制见[STEP_10](../docs/development/logs/STEP_10.md)。
 
 | 接口 | 当前真实状态 |
 | --- | --- |
@@ -53,6 +53,13 @@ python -c "import secrets; print(secrets.token_urlsafe(32))"
 | `GET /api/me/store`、`GET /api/me/store-relations` | 本人当前门店及稳定分页历史；当前按最大关联id，最新null不回退旧店 |
 | `POST /api/uploads/images` | 登录且具有`profile:upload`；唯一multipart文件字段`file`；上传成功返回图片信息，不自动绑定资料 |
 | `GET/HEAD /uploads/avatar/{imageId}`、`GET/HEAD /avatar/{imageId}` | 两路径公开读取同一目录；真实PNG/JPEG、正确Content-Type/长度、ETag及条件304；缺图/非法标识404 |
+| `GET /api/index/slogans`、`/provinces`、`/stores`、`/stores/{storeId}` | 标语只返回启用项；省份按ID升序；门店支持省份/类型筛选并保留停业展示，缺失详情404 |
+| `GET /api/index/action-categories`、`/actions`、`/actions/{actionId}` | 分类按ID升序；动作支持分类/难度/字面关键字筛选和稳定分页，缺失详情404 |
+| `GET /api/index/course-categories`、`/courses`、`/courses/{courseId}` | 只返回启用分类及其启用课程，支持分类/难度筛选；停用分类下课程详情404 |
+| `GET /api/index/activities`、`/activities/{eventId}` | 按创建时间倒序分页并如实展示文字状态、往期活动；不提供报名接口 |
+| `GET /api/index/forum/posts`、`/forum/posts/{postId}`、`/forum/posts/{postId}/comments`、`/forum/posts/{postId}/likes` | 帖子摘要/详情、评论及点赞分页；评论任意深度平铺保留parentId；隐藏父帖及子资源404 |
+
+公共列表使用数据库分页及固定稳定排序，统一返回`records/total/totalPages/page/size`；省份和分类为ID升序字典数组。未知/重复查询参数、非法ID及分页值统一400；公共GET不依赖登录，过期或畸形Bearer仍按游客读取。帖子列表只返回最多200字符excerpt，不包含全文、档案或无界评论/点赞数组；活动展示状态不构成报名功能。
 
 JSON接口统一使用`code/message/data/timestamp`，HTTP状态与code一致，timestamp为UTC Z；不返回物理路径、配置或诊断细节。输入错误统一400，真实OpenAPI不再声明默认422；未知路径404、错误方法405也采用安全envelope并保留Allow。图片成功GET/HEAD和304是二进制/缓存响应例外，HEAD与304不返回响应体；缺图不会被替换成成功图片或SPA页面，前端占位图将在对应前端步骤接入。
 
@@ -85,13 +92,14 @@ JSON接口统一使用`code/message/data/timestamp`，HTTP状态与code一致，
 & .venv/Scripts/python.exe -m ruff check app tests migrations run.py
 & .venv/Scripts/python.exe -m mypy
 & .venv/Scripts/python.exe -m pytest -q
+& .venv/Scripts/python.exe ../scripts/verify_step10.py
 ```
 
-测试显式注入合成测试密钥、独立临时运行目录和真实临时文件SQLite，不依赖本地`.env`、真实账户或运行业务库。除工厂、连接PRAGMA、迁移和模型约束外，还包含认证持久失效、字段授权、上传真实字节/重编码/路径、独立进程配额竞争、失败回滚及崩溃残留；真实服务、浏览器及平台验证分别记录。各项实际执行结果与未验证边界以对应步骤日志为准，不从测试文件数量推断验收结果。
+测试显式注入合成测试密钥、独立临时运行目录和真实临时文件SQLite，不依赖本地`.env`、真实账户或运行业务库。除工厂、连接PRAGMA、迁移和模型约束外，还包含认证持久失效、字段授权、上传真实字节/重编码/路径、独立进程配额竞争、失败回滚及崩溃残留；步骤10另外用锁定Python执行`../scripts/verify_step10.py`，通过真实Uvicorn/HTTPX覆盖16个公共GET、匿名和异常Token、筛选分页、隐藏对象、论坛深层评论及活动无报名边界。真实服务和浏览器验证分别记录；步骤10未做浏览器验证。各项实际执行结果与未验证边界以对应步骤日志为准，不从测试文件数量推断验收结果。
 
 ## 实测依赖与依据
 
-步骤02于2026-11-27核验Python 3.12.9、uv 0.13.10；步骤07—09在本机Python 3.12.10按现有锁恢复环境，精确命令见步骤日志。本工程选择Python 3.12系列；`pyproject.toml`的直接依赖精确固定，`uv.lock`锁定运行/开发全部传递依赖及分发哈希。`sync --locked`拒绝清单与锁不一致。不要手改lock或用未锁定的pip替换项目安装。构建后端Hatchling也固定版本。
+步骤02于2026-11-27核验Python 3.12.9、uv 0.13.10；步骤07—10在本机Python 3.12.10按现有锁恢复环境，精确命令见步骤日志。本工程选择Python 3.12系列；`pyproject.toml`的直接依赖精确固定，`uv.lock`锁定运行/开发全部传递依赖及分发哈希。`sync --locked`拒绝清单与锁不一致。不要手改lock或用未锁定的pip替换项目安装。构建后端Hatchling也固定版本。
 
 | 依赖 | 选用版本 | 当前用途 |
 | --- | --- | --- |
@@ -103,6 +111,6 @@ JSON接口统一使用`code/message/data/timestamp`，HTTP状态与code一致，
 | pytest / HTTPX | 9.2.0 / 0.29.0 | 工厂/HTTP测试 |
 | Ruff / mypy | 0.17.6 / 2.4.1 | 格式/静态/严格类型检查 |
 
-版本来自初次核验当日的PyPI官方元数据并已实际解析安装，不声称未来持续最新。上述包的Requires-Python都接受3.12；历史依赖核验见STEP_02，当前环境与测试结果见STEP_09日志。当前Starlette对TestClient使用HTTPX给出弃用提示；保留提示并记录，测试仍实际执行，后续升级测试传输需单独回归。
+版本来自初次核验当日的PyPI官方元数据并已实际解析安装，不声称未来持续最新。上述包的Requires-Python都接受3.12；历史依赖核验见STEP_02，当前环境与测试结果见STEP_10日志。步骤10真实服务脚本使用锁定Python 3.12.10、FastAPI 0.165.0、Pydantic 2.14.4、SQLAlchemy 2.1.9、HTTPX 0.29.0等。当前Starlette对TestClient使用HTTPX给出弃用提示；保留提示并记录，测试仍实际执行，后续升级测试传输需单独回归。
 
 官方机制依据：[uv项目锁定](https://docs.astral.sh/uv/concepts/projects/sync/)、[uv固定安装](https://docs.astral.sh/uv/getting-started/installation/)、[FastAPI lifespan](https://fastapi.tiangolo.com/advanced/events/)、[Pydantic settings](https://docs.pydantic.dev/latest/concepts/pydantic_settings/)。具体包版本还可在 `https://pypi.org/pypi/<包名>/<版本>/json` 核对。

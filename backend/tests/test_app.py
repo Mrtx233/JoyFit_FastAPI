@@ -74,6 +74,22 @@ def test_framework_errors_and_openapi(settings: Settings) -> None:
             "/api/uploads/images": {"post"},
             "/uploads/avatar/{imageId}": {"get", "head"},
             "/avatar/{imageId}": {"get", "head"},
+            "/api/index/slogans": {"get"},
+            "/api/index/provinces": {"get"},
+            "/api/index/stores": {"get"},
+            "/api/index/stores/{storeId}": {"get"},
+            "/api/index/action-categories": {"get"},
+            "/api/index/actions": {"get"},
+            "/api/index/actions/{actionId}": {"get"},
+            "/api/index/course-categories": {"get"},
+            "/api/index/courses": {"get"},
+            "/api/index/courses/{courseId}": {"get"},
+            "/api/index/activities": {"get"},
+            "/api/index/activities/{eventId}": {"get"},
+            "/api/index/forum/posts": {"get"},
+            "/api/index/forum/posts/{postId}": {"get"},
+            "/api/index/forum/posts/{postId}/comments": {"get"},
+            "/api/index/forum/posts/{postId}/likes": {"get"},
         }
         assert "503" in schema["paths"]["/api/health/ready"]["get"]["responses"]
         for path, path_item in schema["paths"].items():
