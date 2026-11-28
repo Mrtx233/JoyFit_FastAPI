@@ -7,7 +7,6 @@ from typing import Self, TypeVar
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-
 T = TypeVar("T")
 
 

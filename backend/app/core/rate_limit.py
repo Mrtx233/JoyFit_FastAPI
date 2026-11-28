@@ -67,11 +67,7 @@ class AuthRateLimiter:
             return None
 
     def _prune(self, current: float) -> None:
-        expired = [
-            key
-            for key, entry in self._windows.items()
-            if current >= entry.expires_at
-        ]
+        expired = [key for key, entry in self._windows.items() if current >= entry.expires_at]
         for key in expired:
             self._windows.pop(key, None)
 

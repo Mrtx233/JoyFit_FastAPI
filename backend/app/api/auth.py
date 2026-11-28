@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Annotated
+from typing import Annotated, cast
 
 from fastapi import APIRouter, Depends, Header, Request
 from sqlalchemy.orm import Session
@@ -10,6 +10,7 @@ from sqlalchemy.orm import Session
 from app.core.config import Settings
 from app.core.errors import ApiError
 from app.core.rate_limit import AuthRateLimiter
+from app.core.security import bearer_token
 from app.db.session import get_session
 from app.schemas.auth import AuthSession, LoginRequest, RegisterRequest, SafeUser
 from app.schemas.common import Envelope
@@ -21,14 +22,13 @@ from app.services.auth import (
     register_user,
 )
 
-
 router = APIRouter(prefix="/api/auth", tags=["auth"])
 SessionDependency = Annotated[Session, Depends(get_session)]
 AuthorizationHeader = Annotated[str | None, Header(alias="Authorization")]
 
 
 def _settings(request: Request) -> Settings:
-    return request.app.state.settings
+    return cast(Settings, request.app.state.settings)
 
 
 def _rate_limit(request: Request, scope: str) -> None:
@@ -45,22 +45,6 @@ def _rate_limit(request: Request, scope: str) -> None:
     retry_after = limiter.check(scope, key, limit=limit, window_seconds=window)
     if retry_after is not None:
         raise ApiError(429, headers={"Retry-After": str(retry_after)})
-
-
-def _bearer_token(value: str | None) -> str:
-    if value is None or len(value) > 8300:
-        raise ApiError(401)
-    scheme, separator, token = value.partition(" ")
-    if (
-        not separator
-        or scheme.casefold() != "bearer"
-        or not token
-        or token.strip() != token
-        or any(character.isspace() for character in token)
-        or not token.isascii()
-    ):
-        raise ApiError(401)
-    return token
 
 
 @router.post("/register", response_model=Envelope[SafeUser])
@@ -91,7 +75,7 @@ def refresh(
     session: SessionDependency,
     authorization: AuthorizationHeader = None,
 ) -> Envelope[AuthSession]:
-    token = _bearer_token(authorization)
+    token = bearer_token(authorization)
     settings = _settings(request)
     claims = decode_access_token(token, settings)
     result = refresh_session(session, token, claims, settings)
@@ -104,7 +88,7 @@ def logout(
     session: SessionDependency,
     authorization: AuthorizationHeader = None,
 ) -> Envelope[None]:
-    token = _bearer_token(authorization)
+    token = bearer_token(authorization)
     claims = decode_access_token(token, _settings(request))
     logout_session(session, token, claims)
     return Envelope(code=200, message="操作成功", data=None)

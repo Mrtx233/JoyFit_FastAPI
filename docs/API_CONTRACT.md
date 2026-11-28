@@ -1,12 +1,12 @@
 # JoyFit 新接口契约（步骤 01 冻结版）
 
-编制：2026-11-27（Asia/Shanghai）。性质：待实现契约，不是接口已运行或测试已通过的证明。旧源码基线：`D:\C_code\JoyFit_ml`，提交 `8706dd000d746414b1ecb05ebcc77cb9d6e3acce`。本文件是新接口唯一规范；权限码及角色默认授予见同目录权限契约，架构/数据实现见架构文档。后续改变须同步功能迁移矩阵、逐端点映射和当步日志，不能通过旧页面需求默改。
+编制：2026-11-27（Asia/Shanghai）。旧源码基线：`D:\C_code\JoyFit_ml`，提交 `8706dd000d746414b1ecb05ebcc77cb9d6e3acce`。本文件定义新接口唯一规范；契约本身不代表已实现或已通过验收。步骤07现有实现为 `/api/auth/*` 四个认证端点和 `GET /api/me` bootstrap；其他登记端点仍待对应步骤。权限码及角色默认授予见同目录权限契约，架构/数据实现见架构文档。后续改变须同步功能迁移矩阵、逐端点映射和当步日志，不能通过旧页面需求默改。
 
 ## 1. 事实来源与边界
 
 本契约根据旧 `JoyFit/src/main/java/com/joyfit/controller/` 全部 9 个 Controller 的 106 个显式 HTTP 映射、`domain/` 实体与 DTO/VO、`utils/InputValidator.java`、`service/ContentQueryService.java`、`service/impl/SysUserServiceImpl.java`、排课/用户门店/账号 Mapper 及 `JoyFit_Sql/schema.sql` 复核。完整逐端点迁移为 [legacy-endpoints.json](contracts/legacy-endpoints.json)。旧说明文档和界面按钮不构成额外实现证据。
 
-第一版覆盖游客六模块、会员本人能力、教练独立入口与本人资料、店长本店维护、管理员安全账号与八类主数据。没有活动报名、预约、支付、续费收费、签到、教练专属课表或消息推送 API。活动的文字状态是展示信息，不能制造报名成功。所有新端点的业务实现及运行验收均在后续对应步骤。
+第一版覆盖游客六模块、会员本人能力、教练独立入口与本人资料、店长本店维护、管理员安全账号与八类主数据。没有活动报名、预约、支付、续费收费、签到、教练专属课表或消息推送 API。活动的文字状态是展示信息，不能制造报名成功。各业务端点的实现及运行验收仍按后续对应步骤完成。
 
 ## 2. 全局 HTTP 与 JSON
 

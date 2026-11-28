@@ -17,7 +17,6 @@ from starlette.responses import Response
 
 from app.schemas.common import ErrorEnvelope, ErrorItem, ValidationErrorData
 
-
 ERROR_MESSAGES: dict[int, str] = {
     400: "请求参数无效",
     401: "需要登录",
@@ -176,9 +175,7 @@ def install_exception_handlers(application: FastAPI) -> None:
     @application.exception_handler(ApiError)
     async def api_error_handler(request: Request, exception: ApiError) -> JSONResponse:
         data = (
-            ValidationErrorData(errors=exception.errors)
-            if exception.errors is not None
-            else None
+            ValidationErrorData(errors=exception.errors) if exception.errors is not None else None
         )
         return _error_response(
             exception.status_code,

@@ -2,7 +2,7 @@ from typing import Literal
 
 from pydantic import BaseModel
 
-from app.schemas.common import Envelope
+from app.schemas.common import Envelope as Envelope
 
 
 class LiveStatus(BaseModel):

@@ -17,8 +17,7 @@ def transaction(session: Session, *, immediate: bool = False) -> Iterator[Sessio
     """提交或回滚一个工作单元，IMMEDIATE 必须在首次取连接时设置。"""
     if session.in_transaction():
         raise TransactionStateError(
-            "业务工作单元必须使用未开始事务的 Session；"
-            "鉴权查询后应更换 Session"
+            "业务工作单元必须使用未开始事务的 Session；鉴权查询后应更换 Session"
         )
 
     with session.begin():

@@ -29,18 +29,22 @@ def test_transaction_commits_and_rolls_back_the_whole_unit(
     migrated_database: tuple[Engine, Path],
 ) -> None:
     engine, _ = migrated_database
-    with Session(engine, autoflush=False, expire_on_commit=False) as session:
-        with transaction(session):
-            session.execute(text("INSERT INTO step05_probe(value) VALUES ('committed')"))
+    with (
+        Session(engine, autoflush=False, expire_on_commit=False) as session,
+        transaction(session),
+    ):
+        session.execute(text("INSERT INTO step05_probe(value) VALUES ('committed')"))
 
     with Session(engine) as session:
         assert session.scalar(text("SELECT count(*) FROM step05_probe")) == 1
 
-    with Session(engine, autoflush=False, expire_on_commit=False) as session:
-        with pytest.raises(RuntimeError, match="injected failure"):
-            with transaction(session):
-                session.execute(text("INSERT INTO step05_probe(value) VALUES ('rolled back')"))
-                raise RuntimeError("injected failure")
+    with (
+        Session(engine, autoflush=False, expire_on_commit=False) as session,
+        pytest.raises(RuntimeError, match="injected failure"),
+        transaction(session),
+    ):
+        session.execute(text("INSERT INTO step05_probe(value) VALUES ('rolled back')"))
+        raise RuntimeError("injected failure")
 
     with Session(engine) as session:
         assert session.scalars(text("SELECT value FROM step05_probe ORDER BY id")).all() == [
@@ -69,9 +73,11 @@ def test_immediate_mode_is_selected_before_the_first_business_sql(
     ) -> None:
         events.append(("sql", statement))
 
-    with Session(engine, autoflush=False, expire_on_commit=False) as session:
-        with transaction(session, immediate=True):
-            session.execute(text("INSERT INTO step05_probe(value) VALUES ('immediate')"))
+    with (
+        Session(engine, autoflush=False, expire_on_commit=False) as session,
+        transaction(session, immediate=True),
+    ):
+        session.execute(text("INSERT INTO step05_probe(value) VALUES ('immediate')"))
 
     assert events[0] == ("sql", "BEGIN IMMEDIATE")
     assert events[1] == ("begin", "IMMEDIATE")
@@ -84,7 +90,6 @@ def test_transaction_rejects_session_with_autobegun_transaction(
     engine, _ = migrated_database
     with Session(engine) as session:
         session.execute(text("SELECT 1"))
-        with pytest.raises(TransactionStateError):
-            with transaction(session, immediate=True):
-                pytest.fail("an already-used Session must not begin a write unit")
+        with pytest.raises(TransactionStateError), transaction(session, immediate=True):
+            pytest.fail("an already-used Session must not begin a write unit")
         session.rollback()

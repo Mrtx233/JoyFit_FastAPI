@@ -4,16 +4,18 @@ import logging
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI
+from fastapi import Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.auth import router as auth_router
 from app.api.health import router as health_router
+from app.api.me import router as me_router
 from app.core.config import Settings
 from app.core.errors import install_exception_handlers
 from app.core.logging import configure_logging
 from app.core.openapi import install_api_openapi
 from app.core.rate_limit import AuthRateLimiter
+from app.core.security import default_auth_guard
 from app.db.engine import create_sqlite_engine
 from app.db.session import create_session_factory
 
@@ -27,21 +29,25 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @asynccontextmanager
     async def lifespan(application: FastAPI) -> AsyncIterator[None]:
         configuration.create_runtime_directories()
-        logger.info(
-            "应用已启动；数据库就绪状态由健康探针核验，不自动执行迁移"
-        )
+        logger.info("应用已启动；数据库就绪状态由健康探针核验，不自动执行迁移")
         try:
             yield
         finally:
             engine.dispose()
             logger.info("应用已停止")
 
-    application = FastAPI(title="JoyFit API", version="0.1.0", lifespan=lifespan)
+    application = FastAPI(
+        title="JoyFit API",
+        version="0.1.0",
+        lifespan=lifespan,
+        dependencies=[Depends(default_auth_guard)],
+    )
     application.state.settings = configuration
     application.state.engine = engine
     application.state.session_factory = create_session_factory(engine)
     application.state.auth_rate_limiter = AuthRateLimiter()
     application.include_router(auth_router)
+    application.include_router(me_router)
     application.include_router(health_router)
     install_exception_handlers(application)
     install_api_openapi(application)

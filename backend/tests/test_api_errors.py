@@ -9,6 +9,7 @@ from sqlalchemy.exc import IntegrityError, OperationalError
 
 from app.core.config import Settings
 from app.core.errors import API_ERROR_STATUSES, ApiError
+from app.core.security import default_auth_guard
 from app.main import create_app
 from app.schemas.common import ApiModel, Page, PageParams
 
@@ -19,6 +20,12 @@ class ProbeBody(ApiModel):
 
 def _probe_app(settings: Settings) -> FastAPI:
     application = create_app(settings)
+
+    def allow_error_probe() -> None:
+        # 错误映射探针独立于认证；正式守卫由授权集成测试覆盖。
+        return None
+
+    application.dependency_overrides[default_auth_guard] = allow_error_probe
     router = APIRouter(prefix="/api/probe")
 
     @router.post("/{item_id}")
@@ -43,9 +50,7 @@ def _probe_app(settings: Settings) -> FastAPI:
 
     @router.get("/integrity")
     def integrity_probe() -> None:
-        raise IntegrityError(
-            "private SQL", {"password": "private-value"}, sqlite3.IntegrityError()
-        )
+        raise IntegrityError("private SQL", {"password": "private-value"}, sqlite3.IntegrityError())
 
     @router.get("/busy")
     def busy_probe() -> None:

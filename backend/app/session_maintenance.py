@@ -5,8 +5,10 @@ from __future__ import annotations
 import argparse
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Any, cast
 
 from sqlalchemy import delete
+from sqlalchemy.engine import CursorResult
 
 from app.core.transactions import transaction
 from app.db.engine import create_sqlite_engine
@@ -27,12 +29,14 @@ def prune_expired_revocations(database_path: Path, *, now: datetime | None = Non
     engine = create_sqlite_engine(path)
     try:
         factory = create_session_factory(engine)
-        with factory() as session:
-            with transaction(session, immediate=True):
-                result = session.execute(
+        with factory() as session, transaction(session, immediate=True):
+            result = cast(
+                CursorResult[Any],
+                session.execute(
                     delete(TokenRevocation).where(TokenRevocation.expires_at <= current)
-                )
-                removed = result.rowcount
+                ),
+            )
+            removed = result.rowcount
         return max(0, removed or 0)
     finally:
         engine.dispose()

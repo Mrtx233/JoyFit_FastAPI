@@ -59,9 +59,20 @@ def test_framework_errors_and_openapi(settings: Settings) -> None:
             if status == 405:
                 assert "GET" in response.headers["allow"]
         schema = client.get("/openapi.json").json()
-        assert set(schema["paths"]) == {"/api/health/live", "/api/health/ready"}
+        assert {path: set(item) for path, item in schema["paths"].items()} == {
+            "/api/health/live": {"get"},
+            "/api/health/ready": {"get"},
+            "/api/auth/register": {"post"},
+            "/api/auth/login": {"post"},
+            "/api/auth/refresh": {"post"},
+            "/api/auth/logout": {"post"},
+            "/api/me": {"get"},
+        }
         assert "503" in schema["paths"]["/api/health/ready"]["get"]["responses"]
-        assert all("422" not in item["get"]["responses"] for item in schema["paths"].values())
+        for path_item in schema["paths"].values():
+            for operation in path_item.values():
+                assert "422" not in operation["responses"]
+                assert "400" in operation["responses"]
 
 
 def test_cors_explicit_patch_preflight(settings: Settings) -> None:

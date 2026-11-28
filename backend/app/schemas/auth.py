@@ -10,7 +10,6 @@ from pydantic import Field, field_validator, model_validator
 
 from app.schemas.common import ApiModel
 
-
 _PHONE_PATTERN = re.compile(r"^1[3-9]\d{9}$")
 
 

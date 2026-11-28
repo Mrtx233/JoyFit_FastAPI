@@ -1,0 +1,132 @@
+{
+  "step": "07",
+  "date": "2026-11-28",
+  "timezone": "Asia/Shanghai",
+  "branch": "codex/fastapi-rebuild",
+  "parentCommit": "dff422925466db25905be41bb1a58e5361193f4e",
+  "environment": {
+    "python": "3.12.10",
+    "uv": "0.13.10",
+    "location": "/private/tmp/joyfit-step07-locked-env",
+    "fastapi": "0.165.0",
+    "pydantic": "2.14.4",
+    "sqlalchemy": "2.1.9",
+    "bcrypt": "5.0.0",
+    "httpx": "0.29.0",
+    "pyjwt": "2.15.1",
+    "alembic": "1.20.1",
+    "pytest": "9.2.0",
+    "ruff": "0.17.6",
+    "mypy": "2.4.1",
+    "projectLockedEnvironmentPresent": true,
+    "lockFileChanged": false
+  },
+  "database": "Independent temporary file SQLite databases migrated with project Alembic; WAL, foreign keys and request-scoped sessions. Default runtime database was not accessed.",
+  "reviewFixes": [
+    "Match public allowlist by method and matched route declaration template; a new sibling static route must not inherit a dynamic detail exemption.",
+    "Return envelopes from authorization test endpoints and isolate error-only probes from the authentication guard.",
+    "Update real OpenAPI operation assertions and attach registration failure injection to the HTTP application engine.",
+    "Repair pre-existing BCrypt fixture, wrapped-error expectation, unmigrated rate-limit test database and creator-engine database-path test errors.",
+    "Resolve backend format/import and strict type checks without schema, dependency-lock or later-stage business changes."
+  ],
+  "checks": [
+    {
+      "name": "Restore locked environment",
+      "command": "UV_PROJECT_ENVIRONMENT=/private/tmp/joyfit-step07-locked-env UV_CACHE_DIR=/private/tmp/joyfit-step07-uv-cache /private/tmp/joyfit-step07-review-env/bin/uv sync --locked --project backend --python /Library/Frameworks/Python.framework/Versions/3.12/bin/python3",
+      "workingDirectory": "project root",
+      "result": "passed",
+      "resolvedPackages": 40,
+      "installedPackages": 39
+    },
+    {
+      "name": "Validate existing lock",
+      "command": "UV_PROJECT_ENVIRONMENT=/private/tmp/joyfit-step07-locked-env UV_CACHE_DIR=/private/tmp/joyfit-step07-uv-cache /private/tmp/joyfit-step07-review-env/bin/uv lock --check --offline --project backend --python /Library/Frameworks/Python.framework/Versions/3.12/bin/python3",
+      "workingDirectory": "project root",
+      "result": "passed"
+    },
+    {
+      "name": "Authorization integration tests",
+      "command": "/private/tmp/joyfit-step07-locked-env/bin/python -m pytest -q tests/test_authorization.py",
+      "workingDirectory": "backend",
+      "result": "passed",
+      "passed": 52,
+      "warnings": 1,
+      "scope": [
+        "Four-role safe GET /api/me bootstrap; exact role and current database permission checks.",
+        "Read and write permissions are independent; revoked permission takes effect on the next request; admin has no implicit bypass.",
+        "Misassigned role-specific grants cannot extend shared self-access rules.",
+        "Latest association ID, null unbinding, current account role, own identity and cross-store member rejection.",
+        "Positive bounded ASCII object IDs; disabled account, stale version and persistent revocation rejection.",
+        "Logout remains effective on GET /api/me after application reconstruction.",
+        "Public route method/template allowlist; sibling static route defaults to protected; sanitized database errors."
+      ]
+    },
+    {
+      "name": "Authentication affected regression",
+      "command": "/private/tmp/joyfit-step07-locked-env/bin/python -m pytest -q tests/test_auth.py",
+      "workingDirectory": "backend",
+      "result": "passed",
+      "passed": 25,
+      "warnings": 3
+    },
+    {
+      "name": "Full backend regression",
+      "command": "/private/tmp/joyfit-step07-locked-env/bin/python -m pytest -q",
+      "workingDirectory": "backend",
+      "result": "passed",
+      "passed": 483,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 3,
+      "durationSeconds": 13.71
+    },
+    {
+      "name": "Ruff lint",
+      "command": "/private/tmp/joyfit-step07-locked-env/bin/python -m ruff check app tests migrations run.py",
+      "workingDirectory": "backend",
+      "result": "passed"
+    },
+    {
+      "name": "Ruff format",
+      "command": "/private/tmp/joyfit-step07-locked-env/bin/python -m ruff format --check app tests migrations run.py",
+      "workingDirectory": "backend",
+      "result": "passed",
+      "files": 68
+    },
+    {
+      "name": "Strict mypy",
+      "command": "/private/tmp/joyfit-step07-locked-env/bin/python -m mypy",
+      "workingDirectory": "backend",
+      "result": "passed",
+      "sourceFiles": 64
+    },
+    {
+      "name": "Python syntax compilation",
+      "command": "/private/tmp/joyfit-step07-locked-env/bin/python -m compileall -q app tests migrations run.py",
+      "workingDirectory": "backend",
+      "result": "passed"
+    },
+    {
+      "name": "Staged scope and documentation review",
+      "result": "passed",
+      "stagedFiles": 25,
+      "scope": "Complete staged changes, git diff --cached --check, UTF-8/LF and local documentation links; no runtime data, editor files, dependency changes, complete JWTs or private/API key markers staged."
+    }
+  ],
+  "resolvedFailures": [
+    "First full pytest run: 479 passed, 4 failed in pre-existing authentication fixtures/expectations. Fixed and rerun: 483 passed.",
+    "Initial lint/format and mypy errors repaired and checks rerun successfully.",
+    "Initial offline uv lock check selected unavailable repository-pinned Python 3.12.9; explicit installed 3.12.10 passed without changing the pin or lock."
+  ],
+  "warnings": [
+    "Starlette deprecates its HTTPX TestClient integration; existing locked dependencies retained.",
+    "Two JWT-negative tests intentionally construct wrong-algorithm or forged tokens with fixture keys that trigger length warnings; production secret validation remains enforced."
+  ],
+  "limitations": [
+    "HTTP integration uses TestClient, not a real Uvicorn service or browser.",
+    "Authorization test routes only exist in tests; later business endpoints still require explicit permission and ownership dependencies and in-write-transaction rechecks.",
+    "BCrypt test fixture uses cost 4 while verifying production requests cost 12; the $2a$ test is a format compatibility check, not a live Java process test.",
+    "Old source data import conflicts and later-stage frontend, upload, scheduling and admin workflows remain outside this step."
+  ],
+  "scope": "Step 07 authorization implementation and review, affected backend regression repairs and documentation. No database migration, dependency lock, old-project source, default runtime database, external publication or push changed."
+}

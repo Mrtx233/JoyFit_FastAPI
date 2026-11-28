@@ -17,9 +17,9 @@ from sqlalchemy.orm import Session
 from app.core.config import Settings
 from app.core.errors import ApiError
 from app.core.transactions import transaction
-from app.models import Permission, RolePermission, TokenRevocation, User
+from app.models import TokenRevocation, User
+from app.repositories.authorization import permission_codes_for_role
 from app.schemas.auth import AuthSession, LoginRequest, RegisterRequest, SafeUser
-
 
 JWT_ALGORITHM = "HS256"
 _REQUIRED_CLAIMS = [
@@ -91,20 +91,10 @@ def _safe_user(user: User) -> SafeUser:
     return SafeUser.model_validate(_safe_user_values(user))
 
 
-def _permissions(session: Session, role_id: int) -> list[str]:
-    statement = (
-        select(Permission.permission_code)
-        .join(RolePermission, RolePermission.permission_id == Permission.id)
-        .where(RolePermission.role_id == role_id)
-        .order_by(Permission.permission_code.asc())
-    )
-    return list(session.scalars(statement))
-
-
 def _snapshot(session: Session, user: User) -> _SessionSnapshot:
     return _SessionSnapshot(
         user=_safe_user_values(user),
-        permissions=_permissions(session, user.role_id),
+        permissions=sorted(permission_codes_for_role(session, user.role_id)),
         auth_version=user.auth_version,
     )
 
@@ -247,7 +237,7 @@ def _valid_user_and_permissions(
         raise ApiError(401)
     if session.get(TokenRevocation, token_digest(token)) is not None:
         raise ApiError(401)
-    return user, _permissions(session, user.role_id)
+    return user, sorted(permission_codes_for_role(session, user.role_id))
 
 
 def refresh_session(

@@ -6,13 +6,15 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from threading import Barrier
-from typing import Any
+from typing import Any, cast
 
 import bcrypt
 import jwt
 import pytest
+from fastapi import FastAPI
 from fastapi.testclient import TestClient
 from sqlalchemy import Engine, func, select
+from sqlalchemy.exc import OperationalError
 from sqlalchemy.orm import Session
 
 from app.core.config import Settings
@@ -53,9 +55,7 @@ def auth_database(settings: Settings) -> Iterator[tuple[Engine, Any]]:
 
 
 @pytest.fixture
-def auth_client(
-    settings: Settings, auth_database: tuple[Engine, Any]
-) -> Iterator[TestClient]:
+def auth_client(settings: Settings, auth_database: tuple[Engine, Any]) -> Iterator[TestClient]:
     application = create_app(settings)
     with TestClient(application) as client:
         yield client
@@ -81,7 +81,9 @@ def _login(
 ) -> str:
     response = client.post("/api/auth/login", json={"username": username, "password": password})
     assert response.status_code == 200
-    return response.json()["data"]["token"]
+    token = response.json()["data"]["token"]
+    assert isinstance(token, str)
+    return token
 
 
 def test_register_is_safe_casefolded_user_only_and_never_auto_logs_in(
@@ -105,9 +107,12 @@ def test_register_is_safe_casefolded_user_only_and_never_auto_logs_in(
         assert user is not None and user.auth_version == 1 and user.status == 1
         assert session.scalar(select(func.count()).select_from(TokenRevocation)) == 0
         assert session.scalar(select(func.count()).select_from(Permission)) == 24
-        assert session.scalar(select(func.count()).select_from(RolePermission).where(
-            RolePermission.role_id == 3
-        )) == 9
+        assert (
+            session.scalar(
+                select(func.count()).select_from(RolePermission).where(RolePermission.role_id == 3)
+            )
+            == 9
+        )
 
 
 @pytest.mark.parametrize(
@@ -168,11 +173,12 @@ def test_registration_write_failure_does_not_leave_a_partial_account(
         if "INSERT INTO sys_user" in statement:
             raise sqlite3.OperationalError("injected write failure")
 
-    event.listen(engine, "before_cursor_execute", fail_user_insert)
+    application_engine: Engine = cast(FastAPI, auth_client.app).state.engine
+    event.listen(application_engine, "before_cursor_execute", fail_user_insert)
     try:
         response = auth_client.post("/api/auth/register", json=_register_payload())
     finally:
-        event.remove(engine, "before_cursor_execute", fail_user_insert)
+        event.remove(application_engine, "before_cursor_execute", fail_user_insert)
 
     assert response.status_code == response.json()["code"] == 500
     assert "injected write failure" not in response.text
@@ -211,12 +217,18 @@ def test_registration_accepts_72_utf8_bytes_and_preserves_password_spaces(
         username="SpacedPassword", password="  six chars  ", phone="13800000006"
     )
     assert auth_client.post("/api/auth/register", json=spaced).status_code == 200
-    assert auth_client.post(
-        "/api/auth/login", json={"username": "SpacedPassword", "password": "  six chars  "}
-    ).status_code == 200
-    assert auth_client.post(
-        "/api/auth/login", json={"username": "SpacedPassword", "password": "six chars"}
-    ).status_code == 401
+    assert (
+        auth_client.post(
+            "/api/auth/login", json={"username": "SpacedPassword", "password": "  six chars  "}
+        ).status_code
+        == 200
+    )
+    assert (
+        auth_client.post(
+            "/api/auth/login", json={"username": "SpacedPassword", "password": "six chars"}
+        ).status_code
+        == 401
+    )
 
     engine, _ = auth_database
     with Session(engine) as session:
@@ -227,12 +239,8 @@ def test_registration_accepts_72_utf8_bytes_and_preserves_password_spaces(
 def test_login_errors_do_not_disclose_account_state_or_hash(auth_client: TestClient) -> None:
     assert auth_client.post("/api/auth/register", json=_register_payload()).status_code == 200
     responses = [
-        auth_client.post(
-            "/api/auth/login", json={"username": "missing", "password": "wrong"}
-        ),
-        auth_client.post(
-            "/api/auth/login", json={"username": "Step06Member", "password": "wrong"}
-        ),
+        auth_client.post("/api/auth/login", json={"username": "missing", "password": "wrong"}),
+        auth_client.post("/api/auth/login", json={"username": "Step06Member", "password": "wrong"}),
     ]
     for response in responses:
         assert response.status_code == response.json()["code"] == 401
@@ -247,7 +255,7 @@ def test_login_accepts_a_2a_bcrypt_hash_and_returns_database_permissions(
     assert auth_client.post("/api/auth/register", json=_register_payload()).status_code == 200
     engine, _ = auth_database
     test_password = b"Known Java format fixture password"
-    compat_hash = bcrypt.hashpw(test_password, bcrypt.gensalt(rounds=4, prefix=b"2a")).decode()
+    compat_hash = bcrypt.hashpw(test_password, bcrypt.gensalt(rounds=12, prefix=b"2a")).decode()
     assert compat_hash.startswith("$2a$")
     with Session(engine) as session:
         user = session.scalar(select(User).where(User.username_key == "step06member"))
@@ -306,9 +314,12 @@ def test_refresh_is_atomic_logout_is_repeatable_and_revocation_survives_new_app(
     )
     assert old_refresh.status_code == old_refresh.json()["code"] == 401
 
-    assert auth_client.post(
-        "/api/auth/logout", headers={"Authorization": f"Bearer {new_token}"}
-    ).status_code == 200
+    assert (
+        auth_client.post(
+            "/api/auth/logout", headers={"Authorization": f"Bearer {new_token}"}
+        ).status_code
+        == 200
+    )
     repeated_logout = auth_client.post(
         "/api/auth/logout", headers={"Authorization": f"Bearer {new_token}"}
     )
@@ -377,8 +388,9 @@ def test_refresh_storage_failure_rolls_back_and_never_returns_new_token(
 
     event.listen(engine, "before_cursor_execute", fail_revocation)
     try:
-        with factory() as session, pytest.raises(sqlite3.OperationalError):
+        with factory() as session, pytest.raises(OperationalError) as failure:
             refresh_session(session, old_token, claims, settings)
+        assert isinstance(failure.value.orig, sqlite3.OperationalError)
     finally:
         event.remove(engine, "before_cursor_execute", fail_revocation)
 
@@ -464,9 +476,7 @@ def test_refresh_and_logout_reject_non_strict_bearer_headers(auth_client: TestCl
 
     for value in invalid_headers:
         for path in ("refresh", "logout"):
-            response = auth_client.post(
-                f"/api/auth/{path}", headers={"Authorization": value}
-            )
+            response = auth_client.post(f"/api/auth/{path}", headers={"Authorization": value})
             assert response.status_code == response.json()["code"] == 401
 
 
@@ -500,6 +510,7 @@ def test_process_rate_limit_is_configured_bounded_and_returns_retry_after(
 ) -> None:
     settings.auth_login_rate_limit = 1
     settings.auth_login_rate_window_seconds = 30
+    migrate_database(settings.database_path)
     application = create_app(settings)
     with TestClient(application) as client:
         first = client.post("/api/auth/login", json={"username": "absent", "password": "wrong"})
@@ -511,7 +522,7 @@ def test_process_rate_limit_is_configured_bounded_and_returns_retry_after(
 
 
 def test_revocation_pruning_is_explicit_and_removes_only_expired_rows(
-    auth_database: tuple[Engine, Any], tmp_path: Path
+    auth_database: tuple[Engine, Any], settings: Settings, tmp_path: Path
 ) -> None:
     from app.session_maintenance import prune_expired_revocations
 
@@ -527,14 +538,7 @@ def test_revocation_pruning_is_explicit_and_removes_only_expired_rows(
         session.commit()
     with pytest.raises(FileNotFoundError):
         prune_expired_revocations(tmp_path / "missing.db", now=now)
-    database_path = _database_file(engine)
-    assert prune_expired_revocations(database_path, now=now) == 1
+    assert prune_expired_revocations(settings.database_path, now=now) == 1
     with Session(engine) as session:
         assert session.get(TokenRevocation, "a" * 64) is None
         assert session.get(TokenRevocation, "b" * 64) is not None
-
-
-def _database_file(engine: Engine) -> Path:
-    database_path = engine.url.database
-    assert isinstance(database_path, str)
-    return Path(database_path)
