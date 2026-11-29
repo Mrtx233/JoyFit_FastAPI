@@ -12,9 +12,11 @@ onMounted(() => void health.refresh())
   <section aria-labelledby="setup-heading">
     <div class="page-heading">
       <div>
-        <p class="eyebrow">STEP 03 / 持久层基础</p>
+        <p class="eyebrow">STEP 16 / 前端基础</p>
         <h1 id="setup-heading">服务连通性检查</h1>
-        <p class="page-description">当前仅提供前后端骨架，登录与业务功能尚未实现。</p>
+        <p class="page-description">
+          后端接口已实现；本阶段提供路由、会话与通用交互基础，服务状态以下方检查为准。
+        </p>
       </div>
       <ElButton
         type="primary"
@@ -28,7 +30,7 @@ onMounted(() => void health.refresh())
     </div>
 
     <ElAlert
-      title="当前为步骤 03，正式数据库迁移需显式执行。"
+      title="服务就绪状态来自真实接口，数据库迁移需显式执行。"
       description="未迁移时显示 503 / notReady；数据库与必要迁移核验通过后显示 200 / ready。"
       type="info"
       :closable="false"
@@ -39,6 +41,8 @@ onMounted(() => void health.refresh())
       <HealthStatusCard title="进程存活" endpoint="GET /api/health/live" :result="health.live" />
       <HealthStatusCard title="服务就绪" endpoint="GET /api/health/ready" :result="health.ready" />
     </div>
-    <p class="scope-note">登录、会员、教练、店长与管理员页面将在后续步骤按契约逐项实现。</p>
+    <p class="scope-note">
+      登录注册与公共业务页面在步骤17接入，会员、教练及管理工作台在步骤18—20接入。
+    </p>
   </section>
 </template>

@@ -1,0 +1,166 @@
+{
+  "step": "16",
+  "date": "2026-11-29 12:47",
+  "timezone": "Asia/Shanghai",
+  "branch": "codex/fastapi-rebuild",
+  "parentCommit": "a8ee8217115c667400cee8ad6f795f711f6c2e1a",
+  "environment": {
+    "python": "3.12.10",
+    "node": "v24.22.3",
+    "npm": "11.13.0",
+    "browser": "158.0.8127.38",
+    "existingSystemNode": "v24.11.1",
+    "existingSystemNpm": "11.6.2",
+    "install": "npm ci, original lock, 272 packages",
+    "lockChanged": false,
+    "frontendLockSha256": "de3b804e0f5f4d69825d665efcb2afd38c2b01841d0ca0dc7624e5784b500b9a"
+  },
+  "backend": {
+    "changed": false,
+    "registeredOperations": 109,
+    "revision": "0003",
+    "runtimeDatabaseTouched": false,
+    "fullBackendSuiteRerun": false
+  },
+  "frontend": {
+    "testFiles": 16,
+    "testsPassed": 203,
+    "baselineTests": 10,
+    "newTests": 193,
+    "routes": [
+      "/",
+      "/health",
+      "/session",
+      "/admin",
+      "/manager",
+      "/user",
+      "/coach",
+      "/forbidden"
+    ],
+    "loginRegisterFormsImplemented": false,
+    "roleBusinessWorkspacesImplemented": false
+  },
+  "checks": [
+    {
+      "command": "npm run test",
+      "result": "passed",
+      "files": 16,
+      "passed": 203,
+      "durationSeconds": 2.58,
+      "transport": "Vitest jsdom, Vue Test Utils, mocked HTTP and actual Axios local adapters; not real service"
+    },
+    {
+      "command": "npm run lint",
+      "result": "passed",
+      "maxWarnings": 0
+    },
+    {
+      "command": "npm run typecheck",
+      "result": "passed"
+    },
+    {
+      "command": "npm run format:check",
+      "result": "passed"
+    },
+    {
+      "command": "npm run build",
+      "result": "passed",
+      "modules": 1690,
+      "javascriptKb": 234.3,
+      "cssKb": 366.06
+    },
+    {
+      "command": "python -m ruff check/format --check scripts/verify_step16.py; mypy --follow-imports=silent scripts/verify_step16.py; compileall; node --check scripts/verify_step16_browser.mjs",
+      "result": "passed"
+    }
+  ],
+  "realBrowserVerification": {
+    "step": "16",
+    "transport": "real Uvicorn, Vite proxy and Playwright Chromium",
+    "result": "passed",
+    "networkMock": false,
+    "loginFormVerified": false,
+    "browser": {
+      "result": "passed",
+      "pageErrors": 0,
+      "checks": [
+        "Real live/ready 200 through Vite proxy and anonymous admin recovery",
+        "Four role entries, reload GET /api/me authority and route/HTTP403 preserve login",
+        "Two real tabs share storage and remove stale restricted content after account switch",
+        "Forged cached role/permissions cannot replace GET /api/me authority",
+        "Actual canvas PNG upload with module API and same-origin binary read",
+        "1366x900 and 390x844 screenshots with no horizontal overflow",
+        "Atomic refresh and logout make previous actual bearer sessions return HTTP401",
+        "Concurrent refresh and duplicate logout revoke the rotated session without reviving login"
+      ],
+      "screenshots": [
+        {
+          "name": "step16-desktop.png",
+          "width": 1366,
+          "height": 900,
+          "horizontalOverflow": false
+        },
+        {
+          "name": "step16-mobile.png",
+          "width": 390,
+          "height": 844,
+          "horizontalOverflow": false
+        }
+      ],
+      "networkMock": false,
+      "loginMethod": "real store module API; step17 login form not exercised",
+      "browserVersion": "158.0.8127.38",
+      "nodeVersion": "v24.22.3"
+    },
+    "artifactsPersisted": true
+  },
+  "visualQa": {
+    "screenshotsInspected": 2,
+    "viewports": [
+      "1366x900",
+      "390x844"
+    ],
+    "horizontalOverflow": false,
+    "clippingOrOverlapObserved": false,
+    "brandPreserved": true
+  },
+  "resolvedIssues": [
+    "Used compatible bundled Node and isolated pinned npm after ordinary sandbox network denial; original lock preserved",
+    "Fixed Axios asynchronous-interceptor queue gap by binding initiating session synchronously; added direct adapter regression",
+    "Separated asynchronous validation from actual mutation, with fresh original-session/form/upload checks",
+    "Added final upload-result acceptance checks, synchronous parent busy updates and unmount release",
+    "Kept deletion pagination fallback tied to original session/page/filter/request generation",
+    "Aborted requests on KeepAlive deactivation, explicit new requests only after activation",
+    "Corrected two Pinia promise-identity test assumptions using actual single network-call assertions and awaited both actions",
+    "Updated prior health-page stage assertion; replaced control-character regex with equivalent character-code checks",
+    "Corrected isolated component mocks (reactive drafts, disposed emitted history, anonymous/single-flight route fixture); behavior not relaxed",
+    "Rechecked original session and accepted image identity when upload hook resumes after synchronous subscribers",
+    "Serialized logout behind its exact in-flight refresh descendant, deduplicated logout and refused same-session new refresh",
+    "Bound unconfirmed logout UI warning to the actual cleared snapshot without old credentials or underlying error causes",
+    "Confirmed concurrent refresh and duplicate logout against real services; both original and rotated bearer sessions return 401"
+  ],
+  "limitations": [
+    "Step17 login/register forms and public business pages not implemented",
+    "Role business workspaces remain steps18-20",
+    "Step21 full business E2E not completed",
+    "Windows and external map not tested",
+    "Legacy real-source dirty-data import remains blocked",
+    "No dependency security re-audit; step02 historical dev-only audit findings retained",
+    "Browser module API login is not a user-facing form test"
+  ],
+  "resumeVerification": {
+    "startedWithUncommittedFiles": 52,
+    "initialTestsPassed": 190,
+    "addedRegressionTests": 13,
+    "finalTestsPassed": 203,
+    "concurrentRefreshLogoutRealBrowser": "passed",
+    "logoutFailureUiSnapshotRegression": "passed",
+    "scriptStaticChecks": "passed",
+    "finalFrontendGates": "passed",
+    "ordinarySandboxBrowserAttempt": "failed during service/proxy startup; exact authorized command passed",
+    "testTypeImportLintIssue": "fixed with type-only namespace; lint/typecheck/format/build passed",
+    "backendSuiteRerun": false,
+    "testFiles": 16,
+    "gitStaging": "ordinary sandbox denied index.lock; verified empty index and exact 52-file authorized staging passed"
+  }
+}

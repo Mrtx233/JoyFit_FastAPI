@@ -1,6 +1,6 @@
-# JoyFit 前端工程骨架
+# JoyFit 前端（步骤16）
 
-当前工程推进至步骤 03，前端继续使用步骤 02 建立的 Vue 3、TypeScript、Vite、Router、Pinia、Element Plus、Axios，以及真实健康接口的可视化读取。步骤 03 增加后端正式 SQLite 迁移和就绪检查；没有登录、注册或业务工作台，页面不以静态数据模拟业务成功。品牌名称、橙色与深色页头来自旧首页，不在本步重新设计业务 UI。
+当前已完成步骤16的前端基础：Vue Router四角色受限入口、Pinia权威会话恢复、同源Axios请求及通用分页/状态/图片/提交工具。`/`（`/health`别名）保留真实服务检查，`/session`可恢复、重新核验及退出当前会话；`/admin`、`/manager`、`/user`、`/coach`只显示当前服务器确认的安全身份与阶段范围。登录注册和公共业务页面在17、会员/教练工作台在18、店长在19、管理员在20接入；没有空登录路由、假统计或静态业务成功。沿用橙色/深色品牌，不重做业务UI。
 
 ## 环境与依赖
 
@@ -56,8 +56,42 @@ npm run dev
 
 - 浏览器默认请求同源相对路径 `/api`，可用 `VITE_API_BASE_PATH` 配置同源绝对路径，拒绝外部 URL。生产包不写入开发代理目标或 localhost。VITE_ 变量会进入浏览器，禁止写任何密钥。
 - 开发服务器通过不带 VITE_ 的 `JOYFIT_FRONTEND_HOST`、`JOYFIT_FRONTEND_PORT`、`JOYFIT_BACKEND_PROXY_TARGET` 配置，默认 127.0.0.1:5173 → 127.0.0.1:8000。代理覆盖 `/api`、`/avatar`、`/uploads/avatar`；同源请求无需默认打开跨域。
-- 页面进入与“重新检查”按钮实际读取 `/api/health/live` 和 `/api/health/ready`，请求有 10 秒超时。不会发送模拟值，也不会为了 HTTP 503 清会话或显示虚假正常。当前尚未实现任何会话功能。
+- 页面进入与“重新检查”按钮实际读取 `/api/health/live` 和 `/api/health/ready`，请求有 10 秒超时。不会发送模拟值，也不会为了 HTTP 503 清会话或显示虚假正常。会话能力见下节，健康读取明确使用public模式，不发送Bearer。
 - live 正确结构是 HTTP 200、code=200、data.status=ok；步骤 03 的 ready 在缺库、必要迁移或连接完整性未就绪时返回 HTTP 503、code=503、data.status=notReady，显式迁移且检查通过后返回 HTTP 200、code=200、data.status=ready。所有响应要求安全 message 与 UTC Z timestamp。
 - ready 的预期 503 是可显示的“尚未就绪”，网络失败或响应结构错误单独显示“检查失败”；两项读取分别落状态，检查期间禁用重复点击。
-- 健康端点的完整规范仍以 `../docs/API_CONTRACT.md` 为准。Vitest 的 Mock 结果不是实际运行证据；真实后端、Vite 代理与浏览器验收以对应步骤日志记录为准，步骤 02 的健康页验收不代表业务流程已经实现。
+- 健康端点的完整规范仍以 `../docs/API_CONTRACT.md` 为准。Vitest的Mock/本地Axios adapter结果与真实浏览器联调分别记录，实际命令与结果见[STEP_16](../docs/development/logs/STEP_16.md)；本步模块级登录调用不代表步骤17表单或完整业务流程已交付。
 - 依赖目录、构建产物和本地 .env 由仓库根忽略规则排除；package-lock.json、源码与安全示例必须入库。
+
+## 会话、路由与请求边界
+
+- Pinia `useSessionStore`是身份/权限的唯一真相；持久缓存仅含版本、Token和UTC到期时间，不保存可作授权依据的用户/角色/权限。恢复时必须通过真实`GET /api/me`，核验中和403/503失败时关闭受限内容；网络故障保留可重试凭据，401才清仍匹配的会话。
+- `capture/isCurrent/clearIfCurrent`绑定会话代次与Token，检查时同步收敛实际localStorage，覆盖storage事件尚未到达的窗口。跨标签换号、到期和权限/角色变化后不让旧受限内容继续留屏。存储被浏览器拒绝时只使用当前页内存，并明确提示无法跨页保存。
+- Axios在请求调用阶段同步绑定原会话；禁止外部URL、Basic认证和任意baseURL覆盖。响应先校验会话，再校验`code/message/data/timestamp`。旧成功/旧401/旧注销不能污染新账号，403保留登录；错误对象不包含原始Axios配置/响应、Token或密码，不自动重放写请求。
+- `requestData<T>({url:'/...',method,signal,sessionMode})`返回envelope.data；默认session模式，登录/注册和公共读取显式public。健康ready是唯一显式接收503/notReady的调用，其他503仍是错误。PATCH的undefined由JSON自然省略，显式null保持清空语义。
+- login/refresh只接收服务器安全Schema；bootstrap及同代刷新single-flight，不引入独立refresh-token或后台自动重试。注销成功/401正常结束；网络或其他失败仍只清匹配的本地会话并抛错，界面明确“本地退出，服务端注销未确认”，提示只绑定本次实际清理后的快照。退出会等待同会话已在途刷新并吊销该次明确的新Token；期间同会话新刷新拒绝409、重复退出合并，真正换号不受旧退出影响。
+- 路由先await权威bootstrap，再检查角色和精确权限；返回地址仅允许已注册内部目的地。`PermissionGate`显式支持角色及权限all/any，不给ADMIN通配授权；所有后端功能和对象归属校验仍由后端执行。
+
+## 通用交互使用约定
+
+`useLatestRequest`绑定会话和本次请求代数，取消旧请求并忽略其成功、错误和finally；卸载/KeepAlive失活会中止，重新激活不自动重放写操作。`usePagedQuery`只接受后端分页结构，筛选/size变化回第1页，删除末页后有界回退，不抓全量再切片。分页读取在缓存面板重新激活时由业务页面显式刷新。
+
+所有异步校验放入独立validate参数，真正task应立即发出带signal的请求；保存前即时上锁，校验后由工具再次检查原账号/表单/上传状态：
+
+```ts
+const upload = useImageUpload({ formKey, active })
+const save = useSubmitLock(formKey, upload.uploading)
+await save.run(
+  (signal) => requestData({ method: 'PATCH', url: '/me/profile', data: patch, signal }),
+  { validate: (signal) => validateForm(signal) },
+)
+```
+
+`useImageUpload`、`ImageUploadField`使用唯一FormData文件字段，不手写multipart Content-Type；客户端只预检PNG/JPEG和5 MiB，真实解码/重编码、像素和持久配额由后端负责。hook返回和组件绑定前均再次检查原会话与当前图片identity；结果须仍属于原账号、字段、活动表单和上传代数，上传未结束不能保存；上传成功只取得图片引用，不等于资料已保存。关闭/失活/卸载清理请求和父busy状态。`SafeImage`对缺图显示明确占位，不伪造上传成功；文本通过Vue插值转义，禁止v-html显示后端业务文本。
+
+`PageState`提供加载、错误重试、空数据状态，保留slot挂载以保留草稿；`AppPagination`仅发出合法page/size变化，增长列表由服务端分页。角色/公共页面在后续步骤消费这些工具，不把本步组件测试当作完整业务浏览器验收。
+
+## 本机步骤16环境与验收
+
+2026-11-29（Asia/Shanghai）系统Node24.11.1/npm11.6.2低于既有engines要求，本步使用已提供的Node24.22.3及忽略目录内固定npm11.13.0，`npm ci`按原锁安装272包；未修改package.json、唯一package-lock.json或全局运行时。两端依赖/运行产物仍忽略。上文2026-11-27审计结果为历史事实，本步没有重新执行npm audit或声称风险已消失。
+
+日常门禁保持`npm run test/lint/typecheck/format:check/build`。真实服务/浏览器验收脚本为根目录`scripts/verify_step16.py`，支持显式`--node`、`--playwright-module`、`--browser-executable`及`--artifacts-dir`；它只使用正式Alembic临时文件库、随机合成凭据和本脚本的进程句柄，不写默认运行库、不打印凭据。详细结果、失败修正与未验证边界以[STEP_16](../docs/development/logs/STEP_16.md)和[脱敏摘要](../docs/development/checks/step16-verification.json)为准。

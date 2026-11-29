@@ -20,6 +20,8 @@ function isHealthEnvelope(
 
 async function checkHealth(path: '/health/live' | '/health/ready'): Promise<HealthResponse> {
   const response = await http.get<unknown>(path, {
+    sessionMode: 'public',
+    allowNotReady: path === '/health/ready',
     validateStatus: (status) => status === 200 || (path === '/health/ready' && status === 503),
   })
   const expected = path === '/health/live' ? 'ok' : response.status === 503 ? 'notReady' : 'ready'

@@ -1,6 +1,6 @@
 # JoyFit · Vue + FastAPI + SQLite 重构
 
-本仓库用于逐步重构 JoyFit。当前完成步骤 **04：可复现演示种子、严格旧数据预检及隔离导入工具**。可建立清洁演示库；三种真实旧来源已完整dry-run并被脏数据阻断，未宣称全量导入成功。登录和业务HTTP流程尚未实现。
+本仓库用于逐步重构 JoyFit。当前完成步骤 **16：前端路由、会话、请求与通用组件**。步骤15已实现109个登记后端操作，步骤16接通权威会话恢复、四角色受限入口和可复用交互基础；登录注册与业务页面仍按17—20交付。三种真实旧来源完整dry-run仍被脏数据阻断，未全量导入运行库。
 
 ## 路径与工作方式
 
@@ -12,7 +12,7 @@
 
 ## 技术与范围
 
-已建立 Vue 3 + TypeScript + Vite + Vue Router + Pinia + Element Plus + Axios 前端，以及 FastAPI + Pydantic 2 后端骨架。SQLAlchemy 2、Alembic、SQLite 已覆盖20张业务表、会话吊销表和数据批次表，正式版本0002，版本表另计；设计与字段映射见[数据库设计](docs/数据库设计.md)。依赖说明见 [后端](backend/README.md) 与 [前端](frontend/README.md)，直接及传递依赖分别通过 `backend/uv.lock` 和唯一的 `frontend/package-lock.json` 固定。
+已建立 Vue 3 + TypeScript + Vite + Vue Router + Pinia + Element Plus + Axios 前端，以及 FastAPI + Pydantic 2 后端骨架。SQLAlchemy 2、Alembic、SQLite已覆盖20张业务表及会话吊销/数据批次/上传归属三张安全基础设施表，正式版本0003，版本表另计；设计与字段映射见[数据库设计](docs/数据库设计.md)。依赖说明见 [后端](backend/README.md) 与 [前端](frontend/README.md)，直接及传递依赖分别通过 `backend/uv.lock` 和唯一的 `frontend/package-lock.json` 固定。
 
 第一版覆盖游客六大模块、四角色入口、资料和头像、收藏、论坛、店长本店业务及排课、管理员账号和八类主数据。单角色编号固定为管理员 1、店长 2、会员 3、教练 4。活动报名、课程预约、支付、签到、消息推送和教练专属课表不在第一版。
 
@@ -38,7 +38,8 @@
 | [步骤 04 日志](docs/development/logs/STEP_04.md) / [数据迁移说明](docs/数据迁移说明.md) | 环境口令种子、严格SQL/CSV预检、隔离导入及真实旧数据阻断 |
 | [数据工具](scripts/Invoke-DataTool.ps1) | init-catalog、init-demo、默认dry-run的import-legacy |
 | [数据库设计](docs/数据库设计.md) | 旧字段映射、精度/时区策略、约束索引及迁移注意事项 |
-| [后端](backend/) / [前端](frontend/) | 应用工厂和明确标记阶段的健康页面；非业务完成证明 |
+| [后端](backend/) / [前端](frontend/) | 109个后端操作、前端权威会话与路由基础；业务页面和完整浏览器流程仍按阶段交付 |
+| [步骤16日志](docs/development/logs/STEP_16.md) | 路由/请求/会话竞态与通用组件、真实浏览器模块级联调 |
 | [开发安装](scripts/Install-Dev.ps1) | 项目内uv与前后端锁定安装 |
 | [后端检查](scripts/Test-Backend.ps1) / [真实服务冒烟](scripts/Test-Step02.ps1) | 格式/静态/类型/测试，以及独立端口和异地cwd的真实HTTP验证 |
 | [后续日志模板](docs/development/日志模板.md) | 后续每步必须填写的日志字段 |
@@ -46,7 +47,7 @@
 
 ## 开发安装和启动
 
-实测环境为 Windows、PowerShell 7.6.9、Python 3.12.9、Node 24.16.0、npm 11.13.0、Git 2.54.0.windows.1、uv 0.13.10。选择Python 3.12系列和满足所选Vite要求的Node 24；不要仅凭系统自带版本跳过兼容性检查。
+步骤02于2026-11-27实测环境为Windows、PowerShell 7.6.9、Python 3.12.9、Node 24.16.0、npm 11.13.0、Git 2.54.0.windows.1、uv 0.13.10。选择Python 3.12系列和满足所选Vite要求的Node 24；不要仅凭系统自带版本跳过兼容性检查。
 
 在项目根目录执行（脚本也支持从其他cwd用绝对路径执行）：
 
@@ -81,7 +82,7 @@ python -c "import secrets; print(secrets.token_urlsafe(32))"
 
 步骤 00 验收独立仓库、Git 先于文件创建、忽略/保留及UTF-8/LF规则。步骤 01 只读复核旧提交 `8706dd000d746414b1ecb05ebcc77cb9d6e3acce` 的源码和数据资产，核对106个旧HTTP映射及109个新版待实现端点、24权限和全量迁移去向。合成示例和旧测试声明数量均不是运行通过证明。
 
-步骤04已建立可供后续认证使用的四类演示账号，7个散列通过真实BCrypt校验；尚未实现登录HTTP或完整业务流程。后端386通过、1跳过（Windows无创建符号链接权限）、1项HTTPX弃用提示；前端10测试及格式/静态/类型/构建通过。三种旧来源完整dry-run均严格拒绝：重复手机号、base-full/CSV论坛作者孤儿、计数不一致及10条课程难度4。旧数据未导入运行库，CSV不当作完整快照；未运行旧应用/旧测试或外部地图。命令、清洁demo与安全边界见[STEP_04](docs/development/logs/STEP_04.md)。
+以下为步骤04的历史验收：当时已建立四类演示账号，7个散列通过真实BCrypt校验，尚未实现登录HTTP或完整业务流程。后端386通过、1跳过（Windows无创建符号链接权限）、1项HTTPX弃用提示；前端10测试及格式/静态/类型/构建通过。三种旧来源完整dry-run均严格拒绝：重复手机号、base-full/CSV论坛作者孤儿、计数不一致及10条课程难度4。旧数据未导入运行库，CSV不当作完整快照；未运行旧应用/旧测试或外部地图。命令、清洁demo与安全边界见[STEP_04](docs/development/logs/STEP_04.md)。
 
 可在 PowerShell 7 中复核工程基线（无需安装前后端依赖）：
 
@@ -107,4 +108,4 @@ HTTP冒烟默认独立端口18000/15173，从带中文和空格的异地cwd启�
 
 ## 下一步
 
-步骤 05：统一响应、校验、异常与事务基础。本轮在步骤04独立本地提交后停止；旧源冲突与权限升级不得自动套用演示清洗或默认授权。
+步骤 17：登录注册表单、公共六模块、地图失败降级与论坛。本轮完成步骤16验收和独立本地提交后停止；旧源冲突仍须严格处理，不自动套用演示清洗或补回已撤销权限。
