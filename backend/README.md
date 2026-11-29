@@ -124,3 +124,5 @@ JSON接口统一使用`code/message/data/timestamp`，HTTP状态与code一致，
 版本来自初次核验当日的PyPI官方元数据并已实际解析安装，不声称未来持续最新。上述包的Requires-Python都接受3.12；历史依赖核验见STEP_02，当前环境与测试结果见STEP_13日志。真实服务脚本使用锁定Python 3.12.10、FastAPI 0.165.0、Pydantic 2.14.4、SQLAlchemy 2.1.9、HTTPX 0.29.0等。当前Starlette对TestClient使用HTTPX给出弃用提示；保留提示并记录，测试仍实际执行，后续升级测试传输需单独回归。
 
 官方机制依据：[uv项目锁定](https://docs.astral.sh/uv/concepts/projects/sync/)、[uv固定安装](https://docs.astral.sh/uv/getting-started/installation/)、[FastAPI lifespan](https://fastapi.tiangolo.com/advanced/events/)、[Pydantic settings](https://docs.pydantic.dev/latest/concepts/pydantic_settings/)。具体包版本还可在 `https://pypi.org/pypi/<包名>/<版本>/json` 核对。
+
+步骤14排课验收命令为`PYTHONPATH=backend python scripts/verify_step14.py`（根目录）：真实临时Alembic文件库、本店排课五操作及会员课表、有效时长/结束快照、冲突/取消/恢复及完整进程重启；单元验收另覆盖独立双连接和有界busy503。实际结果见STEP_14。课程主数据变更对未来排期的保护在步骤15实现。

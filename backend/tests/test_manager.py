@@ -877,6 +877,8 @@ def test_manager_openapi_exact_operations_safe_outputs_and_real_400_contract(
         "/api/manager/store/users": {"get"},
         "/api/manager/store/user-counts": {"get"},
         "/api/manager/members/{userId}/membership": {"put"},
+        "/api/manager/store-course-schedules": {"get", "post"},
+        "/api/manager/store-course-schedules/{scheduleId}": {"get", "patch", "delete"},
     }
     for path, methods in operations.items():
         for method in methods:

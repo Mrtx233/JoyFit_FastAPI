@@ -207,7 +207,7 @@
 | PATCH /api/manager/store-course-schedules/{scheduleId} | SchedulePatch | Schedule | M(manager:schedule:update)；同上，排除自身后校验 | E083 |
 | DELETE /api/manager/store-course-schedules/{scheduleId} | 无 | null | M(manager:schedule:delete)；本店真实排期删除（旧功能），不存在404；不影响任何预约表（本版没有预约） | E081 |
 
-步骤13已实现本节前5个店长操作：角色与精确权限分离，可信当前门店及当前人员按最大关联id确定，最新null不回退；人员列表/计数口径一致。写锁内重验会话、本店和会员目标，白名单PATCH保留未传/清空语义；真实文件库及服务重启验收见[STEP_13](development/logs/STEP_13.md)。排课另留步骤14。
+步骤13已实现本节前5个店长操作：角色与精确权限分离，可信当前门店及当前人员按最大关联id确定，最新null不回退；人员列表/计数口径一致。写锁内重验会话、本店和会员目标，白名单PATCH保留未传/清空语义；真实文件库及服务重启验收见[STEP_13](development/logs/STEP_13.md)。步骤14已接入其余5个店长排课操作及本人课表，正式文件库双连接竞争、历史快照和真实服务重启验收见[STEP_14](development/logs/STEP_14.md)。
 
 会员期限：若两者均非null，expireDate不得早于joinTime在上海的日期；允许清空，不自动收费/续费。管理员同字段规则。
 

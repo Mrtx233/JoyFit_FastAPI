@@ -1,0 +1,94 @@
+{
+  "step": "14",
+  "date": "2026-11-29",
+  "timezone": "Asia/Shanghai",
+  "branch": "codex/fastapi-rebuild",
+  "parentCommit": "4b5c834862e77eb70da11cce786584dba7805d56",
+  "environment": {
+    "python": "3.12.10",
+    "location": "/private/tmp/joyfit-step07-locked-env",
+    "lockedDependencies": true,
+    "dependencyLockChanged": false
+  },
+  "implementedOperations": [
+    "GET /api/manager/store-course-schedules",
+    "POST /api/manager/store-course-schedules",
+    "GET /api/manager/store-course-schedules/{scheduleId}",
+    "PATCH /api/manager/store-course-schedules/{scheduleId}",
+    "DELETE /api/manager/store-course-schedules/{scheduleId}",
+    "GET /api/me/store-course-schedules"
+  ],
+  "implementedRegisteredOperations": 60,
+  "totalRegisteredOperations": 109,
+  "remainingRegisteredOperations": 49,
+  "database": {
+    "revision": "0003",
+    "migrationChanged": false,
+    "defaultRuntimeDatabaseTouched": false
+  },
+  "checks": [
+    {
+      "command": "python -m pytest -q tests/test_scheduling.py tests/test_app.py",
+      "passed": 217,
+      "durationSeconds": 23.33
+    },
+    {
+      "command": "python -m pytest -q --tb=short",
+      "result": "passed",
+      "passed": 1979,
+      "warnings": 3,
+      "durationSeconds": 167.45
+    },
+    {
+      "command": "python -m ruff check; python -m ruff format --check",
+      "result": "passed",
+      "formattedFiles": 121
+    },
+    {
+      "command": "python -m mypy",
+      "result": "passed",
+      "backendSourceFiles": 116
+    },
+    {
+      "command": "python -m mypy ../scripts/verify_step14.py",
+      "result": "passed"
+    },
+    {
+      "command": "python -m compileall -q backend/app backend/tests backend/migrations backend/run.py",
+      "result": "passed"
+    },
+    {
+      "command": "uv lock --check --offline",
+      "result": "passed",
+      "resolvedPackages": 40
+    },
+    {
+      "command": "PYTHONPATH=backend python scripts/verify_step14.py",
+      "result": "passed",
+      "transport": "real Uvicorn HTTP and full restart",
+      "coverage": [
+        "Six operations",
+        "Role, permission and latest-store boundaries",
+        "Duration/end snapshots and merged PATCH",
+        "Conflict409, cancelled slots reusable and reactivation protected",
+        "Member only active schedules and actual delete after restart"
+      ]
+    }
+  ],
+  "limitations": [
+    "Frontend/browser/Windows not verified",
+    "Admin future schedule guards remain step15",
+    "Existing legacy dirty source import remains blocked"
+  ],
+  "warnings": [
+    "Existing Starlette HTTPX deprecation",
+    "Two deliberately forged JWT fixtures trigger key-length warnings"
+  ],
+  "resolvedIssues": [
+    "Restored existing step14 draft and preserved initial changes",
+    "Updated test_app and manager OpenAPI exact route registries",
+    "Corrected unordered-query test assertion; no business behavior relaxed",
+    "First full1954passed/9failed and second1978passed/1failed loaded pre-fix tests; final complete1979passed",
+    "Exact isolated live script allowed local socket binding after sandbox rejection"
+  ]
+}
