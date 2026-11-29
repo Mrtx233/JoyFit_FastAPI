@@ -1,7 +1,7 @@
 import { computed, onScopeDispose, ref, watch } from 'vue'
 import { defineStore } from 'pinia'
 import * as auth from '../api/auth'
-import { ApiError, bindHttpSession, StaleSessionError } from '../api/http'
+import { ApiError, bindHttpSession, RequestCancelledError, StaleSessionError } from '../api/http'
 import type { AuthSession, SafeUser, SessionSnapshot } from '../types/session'
 
 export const SESSION_STORAGE_KEY = 'joyfit.session.v1'
@@ -164,12 +164,15 @@ export const useSessionStore = defineStore('session', () => {
     // 不再次读取存储；跨标签可能已换号，退出只能跟随本次明确接受的会话。
     return Object.freeze({ generation: generation.value, token: token.value })
   }
-  async function login(input: auth.LoginInput) {
+  async function login(input: auth.LoginInput, signal?: AbortSignal) {
     if (loginFlight) throw new ApiError(409, '登录请求正在处理中')
     const snapshot = capture()
     loginFlight = true
     try {
-      accept(await auth.login(input), snapshot)
+      if (signal?.aborted) throw new RequestCancelledError()
+      const result = await (signal ? auth.login(input, signal) : auth.login(input))
+      if (signal?.aborted) throw new RequestCancelledError()
+      return accept(result, snapshot)
     } finally {
       loginFlight = false
     }

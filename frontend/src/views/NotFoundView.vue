@@ -6,7 +6,7 @@ import { RouterLink } from 'vue-router'
   <section class="not-found" aria-labelledby="not-found-heading">
     <p class="eyebrow">404</p>
     <h1 id="not-found-heading">页面不存在</h1>
-    <p>请检查地址，或通过服务检查与当前会话入口继续。</p>
-    <RouterLink to="/">返回服务检查</RouterLink>
+    <p>请检查地址，或通过主导航继续浏览乐练内容。</p>
+    <RouterLink to="/">返回首页</RouterLink>
   </section>
 </template>

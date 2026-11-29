@@ -75,17 +75,30 @@ export function parseAuthSession(value: unknown): AuthSession {
   return { ...parseMe(value), token: value.token, expiresAt: value.expiresAt, tokenType: 'Bearer' }
 }
 export const getMe = async () => parseMe(await requestData<unknown>({ url: '/me', method: 'GET' }))
-export const login = async (data: LoginInput) =>
+export const login = async (data: LoginInput, signal?: AbortSignal) =>
   parseAuthSession(
-    await requestData<unknown>({ url: '/auth/login', method: 'POST', sessionMode: 'public', data }),
+    await requestData<unknown>({
+      url: '/auth/login',
+      method: 'POST',
+      sessionMode: 'public',
+      data: { username: data.username, password: data.password },
+      signal,
+    }),
   )
-export const register = async (data: RegisterInput) =>
+export const register = async (data: RegisterInput, signal?: AbortSignal) =>
   parseUser(
     await requestData<unknown>({
       url: '/auth/register',
       method: 'POST',
       sessionMode: 'public',
-      data,
+      data: {
+        username: data.username,
+        password: data.password,
+        confirmPassword: data.confirmPassword,
+        phone: data.phone,
+        realName: data.realName,
+      },
+      signal,
     }),
   )
 export const refresh = async () =>

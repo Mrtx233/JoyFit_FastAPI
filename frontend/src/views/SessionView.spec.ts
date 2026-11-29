@@ -73,7 +73,7 @@ describe('SessionView', () => {
   it('presents anonymous and unavailable states honestly with retry', async () => {
     const wrapper = await page()
     expect(wrapper.text()).toContain('当前未登录')
-    expect(wrapper.text()).toContain('步骤 17')
+    expect(wrapper.get('a[href="/login"]').text()).toBe('前往登录')
     store.phase = 'unavailable'
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('受限页面保持关闭')

@@ -35,7 +35,7 @@ function mountView() {
   return wrapper
 }
 
-describe('步骤16保留的健康页面（Vue Test Utils，接口Mock）', () => {
+describe('步骤17保留的健康页面（Vue Test Utils，接口Mock）', () => {
   beforeEach(() => {
     vi.mocked(getLiveHealth).mockReset().mockResolvedValue(live)
     vi.mocked(getReadyHealth).mockReset().mockResolvedValue(ready)
@@ -45,7 +45,7 @@ describe('步骤16保留的健康页面（Vue Test Utils，接口Mock）', () =>
   it('显示真实契约中的存活和未就绪状态，并明确尚无业务', async () => {
     const wrapper = mountView()
     await flushPromises()
-    expect(wrapper.text()).toContain('本阶段提供路由、会话与通用交互基础')
+    expect(wrapper.text()).toContain('公共内容与登录注册已接通')
     expect(wrapper.find('[data-state="healthy"]').text()).toContain('HTTP 200 · ok')
     expect(wrapper.find('[data-state="notReady"]').text()).toContain('HTTP 503 · notReady')
     expect(wrapper.find('[data-state="notReady"]').text()).toContain('尚未就绪')

@@ -12,11 +12,9 @@ onMounted(() => void health.refresh())
   <section aria-labelledby="setup-heading">
     <div class="page-heading">
       <div>
-        <p class="eyebrow">STEP 16 / 前端基础</p>
+        <p class="eyebrow">JOYFIT / 服务检查</p>
         <h1 id="setup-heading">服务连通性检查</h1>
-        <p class="page-description">
-          后端接口已实现；本阶段提供路由、会话与通用交互基础，服务状态以下方检查为准。
-        </p>
+        <p class="page-description">公共内容与登录注册已接通，服务状态以下方真实检查为准。</p>
       </div>
       <ElButton
         type="primary"
@@ -42,7 +40,7 @@ onMounted(() => void health.refresh())
       <HealthStatusCard title="服务就绪" endpoint="GET /api/health/ready" :result="health.ready" />
     </div>
     <p class="scope-note">
-      登录注册与公共业务页面在步骤17接入，会员、教练及管理工作台在步骤18—20接入。
+      会员、教练及管理工作台在步骤18—20接入；本页仅显示服务连通与数据库就绪状态。
     </p>
   </section>
 </template>

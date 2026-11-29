@@ -3,28 +3,20 @@ import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute, RouterLink } from 'vue-router'
 import { ElButton } from 'element-plus'
 import { LogoutUnconfirmedError, useSessionStore } from '../stores/session'
-import { isRoleId, roleHomes, roleLabels } from '../router/access'
-import { safeRedirect } from '../router/guards'
+import { isRoleId, roleLabels } from '../router/access'
+import { loginDestination, safeRedirect } from '../router/guards'
 
 const session = useSessionStore()
 const route = useRoute()
 const pending = ref(false)
 const notice = ref('')
-const destination = computed(() => {
-  const role = session.user?.roleId
-  if (!isRoleId(role)) return '/'
-  const requested = safeRedirect(route.query.redirect)
-  const requestedPath = requested?.split(/[?#]/, 1)[0]
-  if (
-    !requested ||
-    (requestedPath &&
-      Object.values(roleHomes).includes(requestedPath) &&
-      requestedPath !== roleHomes[role])
-  ) {
-    return roleHomes[role]
-  }
-  return requested
-})
+const destination = computed(() => loginDestination(route.query.redirect, session.user?.roleId))
+const loginLink = computed(() => ({
+  path: '/login',
+  query: safeRedirect(route.query.redirect)
+    ? { redirect: safeRedirect(route.query.redirect)! }
+    : {},
+}))
 const roleLabel = computed(() =>
   session.user && isRoleId(session.user.roleId) ? roleLabels[session.user.roleId] : '',
 )
@@ -93,14 +85,14 @@ onMounted(() => {
     <p v-else-if="session.phase === 'unavailable'" class="page-description" role="alert">
       暂时无法核验会话，受限页面保持关闭。请重试或先使用公开服务。
     </p>
-    <p v-else class="page-description">
-      当前未登录。登录与注册表单将在步骤 17 接入；本页提供会话恢复、重新核验和安全退出状态。
-    </p>
+    <p v-else class="page-description">当前未登录。请登录乐练账号，或注册普通会员账号。</p>
     <p v-if="session.storageAvailable === false" class="page-description" role="status">
       浏览器存储不可用，本次会话仅保留在当前页面；刷新后需要重新登录。
     </p>
     <p v-if="notice" role="alert" class="notice">{{ notice }}</p>
     <div class="session-actions">
+      <RouterLink v-if="session.phase === 'anonymous'" :to="loginLink">前往登录</RouterLink>
+      <RouterLink v-if="session.phase === 'anonymous'" to="/register">注册账号</RouterLink>
       <ElButton
         :loading="pending"
         :disabled="pending || session.phase === 'restoring'"
@@ -113,7 +105,7 @@ onMounted(() => {
         @click="logout"
         >退出当前会话</ElButton
       >
-      <RouterLink to="/">返回服务检查</RouterLink>
+      <RouterLink to="/">返回首页</RouterLink>
     </div>
   </section>
 </template>

@@ -1,6 +1,8 @@
-# JoyFit 前端（步骤16）
+# JoyFit 前端（步骤17）
 
-当前已完成步骤16的前端基础：Vue Router四角色受限入口、Pinia权威会话恢复、同源Axios请求及通用分页/状态/图片/提交工具。`/`（`/health`别名）保留真实服务检查，`/session`可恢复、重新核验及退出当前会话；`/admin`、`/manager`、`/user`、`/coach`只显示当前服务器确认的安全身份与阶段范围。登录注册和公共业务页面在17、会员/教练工作台在18、店长在19、管理员在20接入；没有空登录路由、假统计或静态业务成功。沿用橙色/深色品牌，不重做业务UI。
+当前已完成公共首页标语、门店、动作、课程、社区、活动六模块，真实登录注册、详情收藏和论坛发帖/评论/回复/点赞；沿用六导航、橙/深色品牌和原本地品牌图片。`/`为品牌首页，原工程健康页移到`/health`；`/login`、`/register`为真实表单，注册不自动登录，`/session`提供权威恢复/重试/退出。列表和详情路径为`/stores /actions /courses /activities /forum`及对应详情；所有增长列表读取后端当前页，不全量切片。
+
+`/admin`、`/manager`、`/user`、`/coach`仍是16的可信身份入口；业务工作台分别留18—20，未加入预约/报名/支付。17真实浏览器已使用DOM认证表单，完整跨角色业务E2E仍留21；实际命令、失败修正与边界见[STEP_17](../docs/development/logs/STEP_17.md)。
 
 ## 环境与依赖
 
@@ -59,7 +61,7 @@ npm run dev
 - 页面进入与“重新检查”按钮实际读取 `/api/health/live` 和 `/api/health/ready`，请求有 10 秒超时。不会发送模拟值，也不会为了 HTTP 503 清会话或显示虚假正常。会话能力见下节，健康读取明确使用public模式，不发送Bearer。
 - live 正确结构是 HTTP 200、code=200、data.status=ok；步骤 03 的 ready 在缺库、必要迁移或连接完整性未就绪时返回 HTTP 503、code=503、data.status=notReady，显式迁移且检查通过后返回 HTTP 200、code=200、data.status=ready。所有响应要求安全 message 与 UTC Z timestamp。
 - ready 的预期 503 是可显示的“尚未就绪”，网络失败或响应结构错误单独显示“检查失败”；两项读取分别落状态，检查期间禁用重复点击。
-- 健康端点的完整规范仍以 `../docs/API_CONTRACT.md` 为准。Vitest的Mock/本地Axios adapter结果与真实浏览器联调分别记录，实际命令与结果见[STEP_16](../docs/development/logs/STEP_16.md)；本步模块级登录调用不代表步骤17表单或完整业务流程已交付。
+- 健康端点的完整规范仍以 `../docs/API_CONTRACT.md` 为准。Vitest的Mock/本地Axios adapter结果与真实浏览器联调分别记录，实际命令与结果见[STEP_16](../docs/development/logs/STEP_16.md)；16历史模块级登录调用不代表表单验收；17另有实际注册/登录表单和公共业务流程证据。
 - 依赖目录、构建产物和本地 .env 由仓库根忽略规则排除；package-lock.json、源码与安全示例必须入库。
 
 ## 会话、路由与请求边界
@@ -88,10 +90,20 @@ await save.run(
 
 `useImageUpload`、`ImageUploadField`使用唯一FormData文件字段，不手写multipart Content-Type；客户端只预检PNG/JPEG和5 MiB，真实解码/重编码、像素和持久配额由后端负责。hook返回和组件绑定前均再次检查原会话与当前图片identity；结果须仍属于原账号、字段、活动表单和上传代数，上传未结束不能保存；上传成功只取得图片引用，不等于资料已保存。关闭/失活/卸载清理请求和父busy状态。`SafeImage`对缺图显示明确占位，不伪造上传成功；文本通过Vue插值转义，禁止v-html显示后端业务文本。
 
-`PageState`提供加载、错误重试、空数据状态，保留slot挂载以保留草稿；`AppPagination`仅发出合法page/size变化，增长列表由服务端分页。角色/公共页面在后续步骤消费这些工具，不把本步组件测试当作完整业务浏览器验收。
+`PageState`提供加载、错误重试、空数据状态，保留slot挂载以保留草稿；`AppPagination`仅发出合法page/size变化，增长列表由服务端分页。17公共与论坛页面已消费这些工具；18—20工作台继续复用。组件Mock不等于真实浏览器业务验收。
 
 ## 本机步骤16环境与验收
 
 2026-11-29（Asia/Shanghai）系统Node24.11.1/npm11.6.2低于既有engines要求，本步使用已提供的Node24.22.3及忽略目录内固定npm11.13.0，`npm ci`按原锁安装272包；未修改package.json、唯一package-lock.json或全局运行时。两端依赖/运行产物仍忽略。上文2026-11-27审计结果为历史事实，本步没有重新执行npm audit或声称风险已消失。
 
 日常门禁保持`npm run test/lint/typecheck/format:check/build`。真实服务/浏览器验收脚本为根目录`scripts/verify_step16.py`，支持显式`--node`、`--playwright-module`、`--browser-executable`及`--artifacts-dir`；它只使用正式Alembic临时文件库、随机合成凭据和本脚本的进程句柄，不写默认运行库、不打印凭据。详细结果、失败修正与未验证边界以[STEP_16](../docs/development/logs/STEP_16.md)和[脱敏摘要](../docs/development/checks/step16-verification.json)为准。
+
+## 步骤17公共内容与认证验收
+
+377项前端测试、lint/typecheck/format/build通过，原有依赖锁和工具环境沿用，无依赖升级或重新安全审计。新`api/auth.ts`只投影认证允许字段并支持AbortSignal；登录成功仅允许本次明确接受的会话快照继续跳转，离页或跨标签换号后旧结果不能覆盖身份。
+
+门店地图可选`VITE_AMAP_JS_KEY`（浏览器公开Key，会进入客户端包，禁止填服务端私钥）。不配置时无外部地图请求，继续展示地址、电话和有效坐标；加载脚本与SDK有超时/失败降级，真实外部Key/服务未验证。活动仅展示日期/原状态，取消及过期不制造报名成功。
+
+论坛摘要、正文、评论、点赞昵称分别分页。任意深度回复平铺保留parentId，本页父评论可锚点跳转，跨页显示父ID；契约没有单条评论GET，不臆造接口。标题/正文/昵称纯文本转义；发帖、评论、收藏和点赞同时受精确权限、原账号和原目标保护，403保留登录。个人历史、资料、头像与七天课表在18接入。
+
+真实验收脚本`scripts/verify_step17.py`使用正式Alembic临时文件库、六域各12条合成记录和十二级评论链，通过实际注册/登录DOM及真实HTTP完成业务操作，无网络Mock；四张截图与脱敏结果位于忽略`runtime/checks/step17`，入库摘要见[验证摘要](../docs/development/checks/step17-verification.json)。

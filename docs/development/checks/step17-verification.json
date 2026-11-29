@@ -1,0 +1,172 @@
+{
+  "step": "17",
+  "date": "2026-11-29 13:46",
+  "timezone": "Asia/Shanghai",
+  "branch": "codex/fastapi-rebuild",
+  "parentCommit": "51eef15b440b5aa0f2b2112e3f85dc941d1661cc",
+  "environment": {
+    "python": "3.12.10",
+    "node": "v24.22.3",
+    "npm": "11.13.0",
+    "browser": "158.0.8127.38",
+    "dependencyInstallOrUpgrade": false,
+    "frontendLockSha256": "de3b804e0f5f4d69825d665efcb2afd38c2b01841d0ca0dc7624e5784b500b9a"
+  },
+  "frontend": {
+    "testFiles": 28,
+    "testsPassed": 377,
+    "baselineTests": 203,
+    "newTests": 174,
+    "durationSeconds": 4.49,
+    "testTransport": "Vitest jsdom, Vue Test Utils, actual Pinia/Axios local boundaries and mocked HTTP/Map SDK; not real service",
+    "qualityGates": {
+      "lint": "passed zero warnings",
+      "typecheck": "passed",
+      "format": "passed",
+      "build": "passed"
+    },
+    "build": {
+      "modules": 1761,
+      "mainJavascriptKb": 273.31,
+      "mainCssKb": 368.31,
+      "durationMs": 309
+    },
+    "sixPublicModulesImplemented": true,
+    "loginRegisterFormsImplemented": true,
+    "roleBusinessWorkspacesImplemented": false,
+    "routes": [
+      "/",
+      "/health",
+      "/login",
+      "/register",
+      "/stores",
+      "/stores/:storeId",
+      "/actions",
+      "/actions/:actionId",
+      "/courses",
+      "/courses/:courseId",
+      "/activities",
+      "/activities/:activityId",
+      "/forum",
+      "/forum/posts/:postId"
+    ],
+    "sensitiveRequestFieldProjection": true
+  },
+  "backend": {
+    "changed": false,
+    "registeredOperations": 109,
+    "revision": "0003",
+    "runtimeDatabaseTouched": false,
+    "fullBackendSuiteRerun": false
+  },
+  "brandAsset": {
+    "path": "frontend/public/images/training-floor.jpg",
+    "source": "legacy existing local brand JPEG; no external download",
+    "bytes": 290749,
+    "sha256": "66a3050221cfcef0c3a518d899b8499c864279558b826cf9710f4d55a9d578b4"
+  },
+  "realBrowserVerification": {
+    "step": "17",
+    "transport": "real Uvicorn, Vite proxy and Playwright Chromium",
+    "result": "passed",
+    "networkMock": false,
+    "loginFormVerified": true,
+    "registerFormVerified": true,
+    "browser": {
+      "result": "passed",
+      "pageErrors": 0,
+      "checks": [
+        "Six public modules render real server pages; page two is fetched instead of slicing all records",
+        "Real province/type and literal keyword filters query the backend; empty matching sets stay honest",
+        "Real public details, closed store and cancelled activity remain informational; map without a key keeps address and coordinates usable",
+        "Actual registration form creates USER without auto-login; newly registered credentials work through the actual login form",
+        "Four actual login forms route by authoritative role, reload GET/me and keep login after real HTTP403",
+        "Action and course detail controls persist explicit PUT/DELETE favorite states through real APIs",
+        "Actual post form persists a post and renders HTML-looking content as inert text",
+        "Twelve-level comment chain remains reachable across server pages; a reply keeps its original parentId and post target",
+        "Real PUT/DELETE likes update authoritative counts and the separately loaded public nickname page",
+        "A second real tab logging out removes the first tab's restricted identity view"
+      ],
+      "screenshots": [
+        {
+          "name": "step17-home-desktop.png",
+          "width": 1366,
+          "height": 900,
+          "horizontalOverflow": false
+        },
+        {
+          "name": "step17-forum-desktop.png",
+          "width": 1366,
+          "height": 900,
+          "horizontalOverflow": false
+        },
+        {
+          "name": "step17-stores-mobile.png",
+          "width": 390,
+          "height": 844,
+          "horizontalOverflow": false
+        },
+        {
+          "name": "step17-login-mobile.png",
+          "width": 390,
+          "height": 844,
+          "horizontalOverflow": false
+        }
+      ],
+      "networkMock": false,
+      "loginMethod": "actual registration and login form DOM interactions",
+      "browserVersion": "158.0.8127.38",
+      "nodeVersion": "v24.22.3"
+    },
+    "artifactsPersisted": true
+  },
+  "visualQa": {
+    "screenshotsInspected": 4,
+    "viewports": [
+      "1366x900",
+      "390x844"
+    ],
+    "horizontalOverflow": false,
+    "clippingOrOverlapObserved": false
+  },
+  "map": {
+    "externalProviderVerified": false,
+    "noKeyRealBrowserFallback": "passed",
+    "externalRequestsWithoutKey": 0,
+    "failureTimeoutTests": "Mock SDK and script"
+  },
+  "scriptChecks": {
+    "ruff": "passed",
+    "format": "passed",
+    "strictMypy": "passed",
+    "compileall": "passed",
+    "nodeSyntax": "passed",
+    "scriptPrettier": "passed"
+  },
+  "limitations": [
+    "Role workspaces remain steps18-20",
+    "Complete business E2E remains step21",
+    "Windows and production delivery remain step22",
+    "External map key/service not verified",
+    "Legacy strict full data import remains blocked",
+    "No dependency security re-audit"
+  ],
+  "resolvedIssues": [
+    "Synchronous capture reconciliation cannot send stale auth/favorite/forum intent for a new account",
+    "Explicit authentication helper input projection",
+    "Aborted login response cannot become the active session",
+    "Map load and SDK timeout; layout-capable container before initialization",
+    "Unicode title length and canonical safe redirect encoding",
+    "Real browser fixture comment times corrected without changing production ordering",
+    "Safe pending-response rejection handling and stable native filter selectors"
+  ],
+  "preCommitReview": {
+    "files": 67,
+    "explicitScope": true,
+    "sourceAndAssetNoSymlinks": true,
+    "utf8LfLinksJson": "passed",
+    "privateKeyAndFullJwtProbes": "passed",
+    "backendAndLocksUnchanged": true,
+    "legacyBrandImageHashMatches": true
+  }
+}

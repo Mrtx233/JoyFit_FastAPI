@@ -30,7 +30,7 @@ const businessStep = computed(() => {
         此账号当前持有
         {{ session.permissions.length }} 项功能授权。所有业务请求仍由后端检查功能权限和对象归属。
       </p>
-      <p>本步骤交付路由与会话基础；此角色业务面板将在步骤 {{ businessStep }} 接入。</p>
+      <p>当前已接通公共页面和会话；此角色业务面板将在步骤 {{ businessStep }} 接入。</p>
       <RouterLink to="/session">查看或重新核验当前会话</RouterLink>
     </div>
   </section>

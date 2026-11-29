@@ -78,7 +78,25 @@ button:focus-visible {
 }
 .page-container {
   flex: 1;
+  min-width: 0;
   padding-block: 48px;
+}
+input,
+select,
+textarea {
+  max-width: 100%;
+}
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #ff986f;
+  outline-offset: 2px;
+}
+h1,
+h2,
+h3,
+p {
+  overflow-wrap: anywhere;
 }
 .page-heading {
   display: flex;

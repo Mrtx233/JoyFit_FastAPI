@@ -1,5 +1,5 @@
 import type { RouteMeta, RouteLocationNormalized, RouteLocationRaw } from 'vue-router'
-import { canAccess } from './access'
+import { canAccess, isRoleId, roleHomes } from './access'
 import type { AccessIdentity } from './access'
 
 interface Snapshot {
@@ -23,7 +23,26 @@ declare module 'vue-router' {
   }
 }
 
-const returnPaths = new Set(['/', '/health', '/admin', '/manager', '/user', '/coach'])
+const returnPaths = new Set([
+  '/',
+  '/health',
+  '/admin',
+  '/manager',
+  '/user',
+  '/coach',
+  '/stores',
+  '/actions',
+  '/courses',
+  '/activities',
+  '/forum',
+])
+function knownDestination(path: string) {
+  if (returnPaths.has(path)) return true
+  const match = /^\/(?:stores|actions|courses|activities|forum\/posts)\/([1-9][0-9]*)$/.exec(path)
+  return Boolean(
+    match?.[1] && match[1].length <= 19 && BigInt(match[1]) <= 9_223_372_036_854_775_807n,
+  )
+}
 
 /** Only registered internal destinations can survive a session recovery. */
 export function safeRedirect(value: unknown): string | null {
@@ -40,7 +59,7 @@ export function safeRedirect(value: unknown): string | null {
   )
     return null
   const path = value.split(/[?#]/, 1)[0]
-  if (!path || !returnPaths.has(path)) return null
+  if (!path || !knownDestination(path)) return null
   try {
     const parsed = new URL(value, 'https://joyfit.invalid')
     if (parsed.origin !== 'https://joyfit.invalid' || parsed.pathname !== path) return null
@@ -48,6 +67,18 @@ export function safeRedirect(value: unknown): string | null {
   } catch {
     return null
   }
+}
+
+export function loginDestination(value: unknown, roleId: unknown): string {
+  if (!isRoleId(roleId)) return '/'
+  const destination = safeRedirect(value)
+  const path = destination?.split(/[?#]/, 1)[0]
+  if (
+    !destination ||
+    (path && Object.values(roleHomes).includes(path) && path !== roleHomes[roleId])
+  )
+    return roleHomes[roleId]
+  return destination
 }
 
 export function isProtected(meta: RouteMeta): boolean {

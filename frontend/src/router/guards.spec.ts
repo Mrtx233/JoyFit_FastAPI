@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { createMemoryHistory, createRouter } from 'vue-router'
 import type { RouteLocationNormalized, RouteRecordRaw } from 'vue-router'
-import { createAccessGuard, safeRedirect } from './guards'
+import { createAccessGuard, loginDestination, safeRedirect } from './guards'
 import type { GuardSession } from './guards'
 import { canAccess, isRoleId, roleHomes } from './access'
 
@@ -39,12 +39,23 @@ function location(
 }
 
 describe('safe redirect destinations', () => {
-  it.each(['/', '/health', '/admin', '/manager', '/user', '/coach', '/user?page=2#profile'])(
-    'accepts registered internal destination %s',
-    (path) => {
-      expect(safeRedirect(path)).toBe(path)
-    },
-  )
+  it.each([
+    '/',
+    '/health',
+    '/admin',
+    '/manager',
+    '/user',
+    '/coach',
+    '/user?page=2#profile',
+    '/stores',
+    '/actions?keyword=%E8%AE%AD%E7%BB%83',
+    '/courses/7',
+    '/stores/9223372036854775807',
+    '/activities/1',
+    '/forum/posts/12?page=2#comments',
+  ])('accepts registered internal destination %s', (path) => {
+    expect(safeRedirect(path)).toBe(path)
+  })
   it.each([
     null,
     undefined,
@@ -64,8 +75,21 @@ describe('safe redirect destinations', () => {
     '/user\n',
     '/user path',
     '/user/' + 'a'.repeat(2050),
+    '/stores/0',
+    '/courses/-1',
+    '/actions/1e2',
+    '/activities/01',
+    '/forum/posts/9223372036854775808',
+    '/login?redirect=/user',
   ])('rejects unsafe or unknown destination %s', (path) => {
     expect(safeRedirect(path)).toBeNull()
+  })
+  it('登录成功仅回到安全公开内容或本人角色入口', () => {
+    expect(safeRedirect('/actions?keyword=训练')).toBe('/actions?keyword=%E8%AE%AD%E7%BB%83')
+    expect(loginDestination('/admin', 3)).toBe('/user')
+    expect(loginDestination('/forum/posts/12?page=2', 4)).toBe('/forum/posts/12?page=2')
+    expect(loginDestination('https://evil.invalid', 2)).toBe('/manager')
+    expect(loginDestination('/', '3')).toBe('/')
   })
 })
 
