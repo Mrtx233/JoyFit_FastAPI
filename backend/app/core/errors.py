@@ -55,13 +55,15 @@ class ApiError(Exception):
         self,
         status_code: int,
         *,
+        message: str | None = None,
         errors: list[ErrorItem] | None = None,
         headers: Mapping[str, str] | None = None,
     ) -> None:
         if status_code not in API_ERROR_STATUSES:
             raise ValueError("unsupported API error status")
         self.status_code = status_code
-        self.message = ERROR_MESSAGES[status_code]
+        # 仅接受服务端固定业务提示；调用方不得传入请求值或底层异常。
+        self.message = ERROR_MESSAGES[status_code] if message is None else message
         self.errors = errors
         self.headers = dict(headers or {})
         super().__init__(self.message)

@@ -1,0 +1,140 @@
+{
+  "step": "15",
+  "date": "2026-11-29 12:01",
+  "timezone": "Asia/Shanghai",
+  "branch": "codex/fastapi-rebuild",
+  "parentCommit": "4f5d1121a674b9ef8428c0fc1fed29f1adf87ba5",
+  "environment": {
+    "python": "3.12.10",
+    "location": "/private/tmp/joyfit-step07-locked-env",
+    "lockedDependencies": true,
+    "dependencyLockChanged": false
+  },
+  "implementedAdminOperations": {
+    "usersAndStatistics": 9,
+    "eightResourceCrud": 40
+  },
+  "implementedRegisteredOperations": 109,
+  "totalRegisteredOperations": 109,
+  "remainingRegisteredOperations": 0,
+  "newStepTests": 482,
+  "database": {
+    "revision": "0003",
+    "migrationChanged": false,
+    "defaultRuntimeDatabaseTouched": false
+  },
+  "checks": [
+    {
+      "command": "python -m pytest -q tests/test_admin_users.py tests/test_admin_content.py tests/test_admin_concurrency.py tests/test_app.py --tb=short",
+      "passed": 493,
+      "warnings": 1,
+      "durationSeconds": 115.17
+    },
+    {
+      "command": "python -m pytest -q --tb=short",
+      "result": "passed",
+      "passed": 2459,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 3,
+      "durationSeconds": 309.02,
+      "scopeNote": "Collected before two OpenAPI-only regression additions; affected checks rerun separately"
+    },
+    {
+      "command": "python -m pytest -q tests/test_admin_content.py --tb=short",
+      "result": "passed",
+      "passed": 197,
+      "warnings": 1,
+      "durationSeconds": 68.63,
+      "scopeNote": "After content PATCH documentation fix, includes one added actual OpenAPI test"
+    },
+    {
+      "command": "python -m pytest -q tests/test_admin_users.py::test_actual_openapi_nested_patch_fields_have_no_business_defaults tests/test_admin_users.py::test_actual_openapi_patch_objects_allow_omission_but_never_explicit_null",
+      "result": "passed",
+      "passed": 2,
+      "warnings": 1,
+      "durationSeconds": 1.24,
+      "scopeNote": "After nested user/profile PATCH documentation fix, includes one added actual OpenAPI test"
+    },
+    {
+      "command": "python -m ruff check/format --check; python -m mypy app/schemas/admin_users.py tests/test_admin_users.py",
+      "result": "passed",
+      "sourceFiles": 2,
+      "scopeNote": "Final account PATCH documentation change"
+    },
+    {
+      "command": "python -m ruff check; python -m ruff format --check",
+      "result": "passed",
+      "formattedFiles": 134
+    },
+    {
+      "command": "python -m mypy",
+      "result": "passed",
+      "backendSourceFiles": 129
+    },
+    {
+      "command": "python -m mypy --follow-imports=silent ../scripts/verify_step15.py",
+      "result": "passed"
+    },
+    {
+      "command": "python -m compileall -q app tests migrations run.py ../scripts/verify_step15.py",
+      "result": "passed"
+    },
+    {
+      "command": "UV_CACHE_DIR=/private/tmp/joyfit-step07-uv-cache uv lock --check --offline",
+      "result": "passed",
+      "resolvedPackages": 40
+    },
+    {
+      "command": "PYTHONPATH=backend python scripts/verify_step15.py",
+      "result": "passed",
+      "transport": "real Uvicorn HTTP and full restart",
+      "browserVerified": false,
+      "coverage": [
+        "Nine admin user/statistic operations",
+        "Eight resources and forty CRUD operations",
+        "Safe outputs and current-store filtering",
+        "Atomic batch rollback, casefold uniqueness and self/last-admin protection",
+        "Authority province and actual RESTRICT FK409",
+        "Future normal schedule guards, duration updates and conflict rollback",
+        "Deactivate/reactivate old-token invalidation survives full process restart"
+      ]
+    }
+  ],
+  "limitations": [
+    "Frontend/browser/Windows not verified",
+    "Existing legacy dirty-source import remains blocked",
+    "No runtime data migration or production deployment",
+    "Full suite collected before two final OpenAPI-only additions; affected suites checked separately"
+  ],
+  "warnings": [
+    "Existing Starlette HTTPX deprecation",
+    "Two deliberately forged JWT fixtures trigger key-length warnings"
+  ],
+  "resolvedIssues": [
+    "Preserved and reviewed existing step15 draft",
+    "Removed misleading PATCH-only placeholder defaults without changing runtime omission/null semantics",
+    "Isolated live script initially failed in ordinary sandbox; exact command authorization passed",
+    "Default uv cache write denied; reused existing private temporary cache for offline lock check",
+    "Two new account OpenAPI assertion failures traced to preexisting FastAPI null-default omission; fixed test expectation after minimal-app verification, targeted checks passed",
+    "Preflight reader assumptions fixed: NUL-delimited Git paths and actual OpenAPI refs for duplicated StorePatch class names; checks passed"
+  ],
+  "newStepTestFiles": {
+    "test_admin_users.py": 179,
+    "test_admin_content.py": 197,
+    "test_admin_concurrency.py": 106
+  },
+  "stagedPreflight": {
+    "fileCount": 24,
+    "stagedMatchesReviewedWorktree": true,
+    "utf8LfAndLocalLinks": "passed",
+    "jsonAndPythonSyntax": "passed",
+    "noSymlinksOrRuntimeArtifacts": "passed",
+    "privateKeyAndFullJwtProbe": "passed",
+    "fixedLiteralBusinessErrorMessages": "passed",
+    "cachedDiffCheck": "passed",
+    "actualOperationsMatchRegistry": 109,
+    "patchModelsWithoutMisleadingDefaults": 10,
+    "legacyAdminRowsEvidenceOnly": 47
+  }
+}

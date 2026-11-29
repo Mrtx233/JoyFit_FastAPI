@@ -247,6 +247,8 @@ status从1变0时，同一事务递增内部auth_version并停用；随后从0�
 
 禁止当前管理员停用自己（无论DELETE、单条PATCH或batch）。禁止任何操作导致最后一名启用ADMIN被停用/降权；串行写事务内按整批最终状态判断，不能逐项查旧状态而竞态放过。角色变更时重校关联与未来排期。跨ADMIN角色边界（升/降）同事务追加最新未绑定标记（y_user_store.store_id允许NULL，新版设计），原历史全部保留；先取MAX(id)再判断null，不能过滤null后复活旧店。ADMIN降为2/3/4后仍无店，必须另走有assign-store权限的绑定操作，角色PATCH不隐含绑定授权。
 
+步骤15已实现上表9操作。账号档案同事务；批改按最终状态检查最后管理员、重复唯一键及停用双权限，允许合法用户名/手机号交换；跨ADMIN空门店标记和当前关联保留历史。旧会话跨进程重启失效、写锁内复验、失败全回滚及独立连接并发已验收，详见[STEP_15](development/logs/STEP_15.md)。
+
 ## 9. 管理员八类主数据（步骤15）
 
 统一：列表query为page,size以及表明的筛选；详情无query；创建用Create字段，PATCH用同一白名单的部分字段且至少一项，绝不接收ID/审计字段。200分别为`Page<T>`、`T`、`T`、`T`、`null`。权限依次为D(admin:select)、D(admin:select)、D(admin:content:create)、D(admin:content:update)、D(admin:content:delete)。读取不存在404，关联不存在400/404，受引用删除409；所有数字布尔状态明确0/1。
@@ -276,6 +278,8 @@ status从1变0时，同一事务递增内部auth_version并停用；随后从0�
 | CourseCreate/Patch | courseName,categoryId | courseDifficulty?,durationMinutes?,maxParticipants?,scheduleInfo?,description?,status默认1 | durationMinutes/maxParticipants为1—10000整数或null；无courseImageUrl；有收藏/排期引用删除409；未来排期保护见7.1 |
 
 所有删除均检查真实外键引用，不通过级联清空收藏/人员历史来伪装成功。停用与物理删除是两个明确业务动作：账号删除永远停用；有status的主数据可PATCH停用；动作和动作分类没有status，不制造字段代替引用保护。修改课程categoryId也检查其未来正常排期的有效性，不能把有未来正常排期的课程转入停用分类绕过停用保护，冲突409整体回滚。省份名称变化在事务中以权威省份更新/派生门店展示，禁止客户端自行提交provinceName。
+
+步骤15已实现八资源40操作，实际OpenAPI与登记一致；PATCH文档不暴露内部省略占位值。图片新绑定验证当前操作者持久上传归属，账号头像则验证目标账号归属；外链仅存字符串不下载。正式文件库及真实HTTP已验收真实外键409、省份权威名称、未来正常排期保护与时长整体重算/冲突回滚；历史、已开始和取消排期快照保持原值。见[STEP_15](development/logs/STEP_15.md)及[脱敏摘要](development/checks/step15-verification.json)。
 
 ## 10. 图片、静态读取与健康检查（步骤02/09/22）
 

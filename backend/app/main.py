@@ -7,6 +7,8 @@ from contextlib import asynccontextmanager
 from fastapi import Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.api.admin_content import router as admin_content_router
+from app.api.admin_users import router as admin_users_router
 from app.api.auth import router as auth_router
 from app.api.favorites import router as favorites_router
 from app.api.forum import router as forum_router
@@ -59,6 +61,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     application.include_router(forum_router)
     application.include_router(manager_router)
     application.include_router(scheduling_router)
+    application.include_router(admin_users_router)
+    application.include_router(admin_content_router)
     application.include_router(uploads_router)
     application.include_router(health_router)
     application.include_router(index_router)
