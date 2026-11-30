@@ -63,6 +63,23 @@ beforeEach(() => {
 })
 
 describe('上传结果的组件最终接收边界', () => {
+  it('选择文件时capture同步收敛新账号，不调用上传工具发送旧文件', async () => {
+    const { wrapper, input, update, uploaded } = mountField()
+    const capture = session.capture
+    session.capture = () => {
+      session.generation += 1
+      session.token = 'new-account'
+      return capture()
+    }
+    upload.upload.mockResolvedValueOnce(image)
+    await input.trigger('change')
+    await flushPromises()
+    expect(upload.upload).not.toHaveBeenCalled()
+    expect(update).not.toHaveBeenCalled()
+    expect(uploaded).not.toHaveBeenCalled()
+    wrapper.unmount()
+  })
+
   it.each(['account', 'form', 'closed', 'disabled', 'new-result', 'unmount'] as const)(
     'hook已认可结果后、组件await恢复前发生%s，不绑定旧结果',
     async (change) => {

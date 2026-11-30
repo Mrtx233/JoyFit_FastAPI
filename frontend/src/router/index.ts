@@ -114,13 +114,13 @@ export function createAppRouter(
       {
         path: '/user',
         name: 'user',
-        component: WorkspaceView,
+        component: () => import('../views/personal/MemberWorkspaceView.vue'),
         meta: { title: '会员入口', requiresAuth: true, roles: [3] },
       },
       {
         path: '/coach',
         name: 'coach',
-        component: WorkspaceView,
+        component: () => import('../views/personal/CoachWorkspaceView.vue'),
         meta: { title: '教练入口', requiresAuth: true, roles: [4] },
       },
       {

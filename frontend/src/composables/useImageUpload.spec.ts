@@ -37,9 +37,55 @@ const file = () => new File(['synthetic-image-bytes'], 'synthetic.png', { type: 
 beforeEach(() => {
   session = fakeSession()
   vi.clearAllMocks()
+  vi.mocked(uploadImage).mockReset()
 })
 
 describe('useImageUpload上下文隔离', () => {
+  it.each([1, 2])('第%d次capture同步换号时不发送旧文件上传请求', async (captureCall) => {
+    const scope = effectScope()
+    const upload = scope.run(() => useImageUpload({ formKey: 'original-form' }))!
+    vi.mocked(uploadImage).mockResolvedValueOnce(image())
+    const capture = session.capture
+    let calls = 0
+    session.capture = () => {
+      calls += 1
+      if (calls === captureCall) {
+        session.generation += 1
+        session.token = 'new-account'
+      }
+      return capture()
+    }
+    await expect(upload.upload(file())).resolves.toBeUndefined()
+    expect(uploadImage).not.toHaveBeenCalled()
+    scope.stop()
+  })
+
+  it.each(['form', 'closed', 'disabled'] as const)(
+    '请求登记的capture同步改变%s时不发送旧表单文件',
+    async (change) => {
+      const scope = effectScope()
+      const formKey = ref('original-form')
+      const active = ref(true)
+      const disabled = ref(false)
+      const upload = scope.run(() => useImageUpload({ formKey, active, disabled }))!
+      vi.mocked(uploadImage).mockResolvedValueOnce(image())
+      const capture = session.capture
+      let calls = 0
+      session.capture = () => {
+        calls += 1
+        if (calls === 2) {
+          if (change === 'form') formKey.value = 'new-form'
+          else if (change === 'closed') active.value = false
+          else disabled.value = true
+        }
+        return capture()
+      }
+      await expect(upload.upload(file())).resolves.toBeUndefined()
+      expect(uploadImage).not.toHaveBeenCalled()
+      scope.stop()
+    },
+  )
+
   it('服务器返回前阻止保存，成功仅返回上传引用', async () => {
     const scope = effectScope()
     const upload = scope.run(() => useImageUpload({ formKey: 'avatar-a' }))!

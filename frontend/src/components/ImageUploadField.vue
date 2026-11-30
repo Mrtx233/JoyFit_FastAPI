@@ -33,12 +33,22 @@ onBeforeUnmount(() => {
   emit('busy-change', false)
 })
 async function selectFile(event: Event) {
+  const initiatingGeneration = session.generation
+  const formKey = props.formKey
   const input = event.target as HTMLInputElement
   const file = input.files?.[0]
   input.value = ''
-  if (!file) return
+  if (!file || !mounted || !props.active || props.disabled) return
   const snapshot = session.capture()
-  const formKey = props.formKey
+  if (
+    snapshot.generation !== initiatingGeneration ||
+    !session.isCurrent(snapshot) ||
+    !mounted ||
+    !props.active ||
+    props.disabled ||
+    props.formKey !== formKey
+  )
+    return
   const result = await upload.upload(file)
   if (
     mounted &&

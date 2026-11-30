@@ -99,6 +99,9 @@ function project<T>(value: unknown, schema: Rules): T {
     throw new ApiError(0, '公共内容响应不符合API契约')
   return Object.fromEntries(Object.keys(schema).map((key) => [key, value[key]])) as T
 }
+export function parsePublicItem<K extends CatalogKind>(kind: K, value: unknown): CatalogItems[K] {
+  return project<CatalogItems[K]>(value, rules[kind])
+}
 function page<T>(
   value: unknown,
   schema: Rules,

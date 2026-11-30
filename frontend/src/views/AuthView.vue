@@ -156,6 +156,9 @@ async function submit() {
             : '当前已有登录会话。登录其他账号会切换当前会话。'
         }}
       </p>
+      <p v-if="route.query.reason === 'credentials-updated'" class="scope-note" role="status">
+        账号凭据已更新，请使用新凭据重新登录。
+      </p>
       <div v-if="registered" role="status" class="registration-success">
         <p>注册成功，请登录。</p>
         <p>新账号为普通会员；门店及会员期限由有权人员另行维护。</p>

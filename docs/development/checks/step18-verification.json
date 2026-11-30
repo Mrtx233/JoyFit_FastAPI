@@ -1,0 +1,122 @@
+{
+  "step": "18",
+  "date": "2026-11-30 18:25",
+  "timezone": "Asia/Shanghai",
+  "branch": "codex/fastapi-rebuild",
+  "parentCommit": "940a7283811fb7b0d7018ebdaae6c2bd5d8995bd",
+  "status": "passed",
+  "environment": {
+    "python": "3.12.10",
+    "node": "v24.22.3",
+    "npm": "11.13.0",
+    "dependencyInstallOrUpgrade": false
+  },
+  "frontend": {
+    "testFiles": 35,
+    "testsPassed": 461,
+    "durationSeconds": 5.35,
+    "transport": "Vitest jsdom, Vue Test Utils and Mock HTTP; not real service",
+    "lint": "passed",
+    "typecheck": "passed",
+    "format": "passed",
+    "build": "passed",
+    "buildModules": 1784,
+    "buildDurationMs": 351,
+    "scheduleBoundaryTestsPassed": 10,
+    "profileComponentTestsPassed": 33,
+    "uploadContextTestsPassed": 40
+  },
+  "backend": {
+    "changed": false,
+    "targetedTestsPassed": 584,
+    "durationSeconds": 55.23,
+    "warnings": 1,
+    "fullSuiteRerun": false,
+    "defaultRuntimeDatabaseTouched": false
+  },
+  "browser": {
+    "result": "passed",
+    "networkMock": false,
+    "screenshotsInspected": 4,
+    "horizontalOverflow": false,
+    "clippingOrOverlapObserved": false
+  },
+  "laterSteps": {
+    "19": "not_started",
+    "20": "not_started",
+    "21": "not_started"
+  },
+  "scriptChecks": {
+    "ruff": "passed using backend config",
+    "format": "passed using backend config",
+    "strictMypy": "passed",
+    "compileall": "passed",
+    "nodeSyntax": "passed",
+    "prettier": "passed"
+  },
+  "realBrowserVerification": {
+    "step": "18",
+    "transport": "real Alembic SQLite, Uvicorn, Vite proxy and Playwright Chromium",
+    "result": "passed",
+    "networkMock": false,
+    "fixtures": {
+      "favoriteTotalPerKind": 11,
+      "schedulesInSevenDays": 36
+    },
+    "browser": {
+      "result": "passed",
+      "pageErrors": 0,
+      "checks": [
+        "Actual member login opens the member workspace and current store from real APIs",
+        "Real PATCH saves only changed personal fields and persists explicit null clearing",
+        "Real PNG upload is reencoded, readable and bound by a separate authorized profile save",
+        "Both favorite lists use server pages and real DELETE; deleting the last page falls back to the surviving page",
+        "Seven Shanghai calendar days render current-store schedules across real 20-item server pages without booking controls",
+        "Posts, comments, likes and store-relation history are read through four real paginated personal APIs and rendered as safe text",
+        "Username change requires a fresh real login and the previous token is rejected with HTTP401",
+        "Password form changes real BCrypt credentials, revokes the old session and accepts the new password through the login form",
+        "Coach login has its own workspace, edits only the coach's profile and shares current-store schedules without a private coach timetable",
+        "A real second tab logging out removes the old restricted personal workspace"
+      ],
+      "screenshots": [
+        {
+          "name": "step18-member-schedule-desktop.png",
+          "width": 1366,
+          "height": 900,
+          "horizontalOverflow": false
+        },
+        {
+          "name": "step18-member-favorites-mobile.png",
+          "width": 390,
+          "height": 844,
+          "horizontalOverflow": false
+        },
+        {
+          "name": "step18-coach-schedule-desktop.png",
+          "width": 1366,
+          "height": 900,
+          "horizontalOverflow": false
+        },
+        {
+          "name": "step18-coach-schedule-mobile.png",
+          "width": 390,
+          "height": 844,
+          "horizontalOverflow": false
+        }
+      ],
+      "networkMock": false,
+      "loginMethod": "actual login form DOM interactions",
+      "browserVersion": "158.0.8127.38",
+      "nodeVersion": "v24.22.3"
+    },
+    "artifactsPersisted": true
+  },
+  "resolvedIssues": [
+    "setup initialization order",
+    "final authorization and original session/form target binding",
+    "credential reauthentication versus real App guard navigation race",
+    "clear existing avatar with profile:update independently of upload permission",
+    "synchronous account switch cannot send an old file for the new account",
+    "Shanghai midnight and focus restore reset paginated schedule window"
+  ]
+}
