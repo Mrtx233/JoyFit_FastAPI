@@ -1,0 +1,160 @@
+{
+  "step": "19",
+  "date": "2026-11-30 19:40",
+  "timezone": "Asia/Shanghai",
+  "branch": "codex/fastapi-rebuild",
+  "parentCommit": "394b293a46df0c92742850d6e5ff960d55865623",
+  "status": "passed",
+  "environment": {
+    "python": "3.12.10",
+    "node": "v24.22.3",
+    "npm": "11.13.0",
+    "dependencyInstallOrUpgrade": false
+  },
+  "frontend": {
+    "testFiles": 42,
+    "testsPassed": 575,
+    "durationSeconds": 6.28,
+    "transport": "Vitest jsdom, Vue Test Utils and Mock HTTP; not real service",
+    "lint": "passed",
+    "typecheck": "passed",
+    "format": "passed",
+    "build": "passed",
+    "buildModules": 1804,
+    "buildDurationMs": 390,
+    "apiTestsPassed": 45,
+    "scheduleAndChoiceTestsPassed": 35,
+    "postFullSuiteStoreLabelCorrection": {
+      "newTests": 2,
+      "targetedStoreTestsPassed": 13,
+      "typecheck": "passed",
+      "targetedLintAndFormat": "passed",
+      "fullSuiteRepeated": false
+    }
+  },
+  "backend": {
+    "changed": false,
+    "targetedTestsPassed": 398,
+    "durationSeconds": 44.82,
+    "warnings": 1,
+    "fullSuiteRerun": false,
+    "defaultRuntimeDatabaseTouched": false
+  },
+  "browser": {
+    "result": "passed",
+    "networkMock": false,
+    "screenshotsInspected": 6,
+    "horizontalOverflow": false,
+    "clippingOrOverlapObserved": false,
+    "scope": "full-permission manager DOM workflows; cross-store checks call real frontend requestData"
+  },
+  "scriptChecks": {
+    "ruff": "passed using backend cwd/config",
+    "format": "passed using backend cwd/config",
+    "strictMypy": "passed",
+    "compileall": "passed",
+    "nodeSyntax": "passed",
+    "prettier": "passed"
+  },
+  "realBrowserVerification": {
+    "step": "19",
+    "transport": "real Alembic SQLite, Uvicorn, Vite proxy and Playwright Chromium",
+    "result": "passed",
+    "networkMock": false,
+    "fixtures": {
+      "activePeople": {
+        "total": 12,
+        "members": 11,
+        "coaches": 1
+      },
+      "allPeople": {
+        "total": 14,
+        "members": 12,
+        "coaches": 2
+      },
+      "inactivePeople": {
+        "total": 2,
+        "members": 1,
+        "coaches": 1
+      },
+      "schedulesInSevenDays": 36
+    },
+    "browser": {
+      "result": "passed",
+      "pageErrors": 0,
+      "checks": [
+        "Actual manager login opens the current-store workspace and never offers a store or province selector",
+        "Current-store PATCH persists an allowed field and explicit null clearing through a fresh GET",
+        "A real reencoded PNG is uploaded, separately bound to the current store and read from persistent storage",
+        "Current-store people use real server pages, exclude former and unbound members, and count enabled members and coaches consistently",
+        "Role and account-status filters reset server pagination and status totals stay consistent with the corresponding list",
+        "The real current-store membership form sets and explicitly clears both dates without credential or role controls",
+        "Current-store schedules use real 20-item pages and never include another store's schedules",
+        "Real POST and detail-backed PATCH persist a schedule with the server's duration and end-time snapshot",
+        "A conflicting real schedule returns HTTP409 and the interface displays the failure while retaining the session",
+        "Real cancel, restore and DELETE requests change only the selected current-store schedule",
+        "Real frontend requests to another store's member and schedule receive HTTP403 without clearing login or changing session generation",
+        "Manager phone edits use only PATCH /me/profile with the phone field and preserve explicit null clearing for the current identity",
+        "The manager's real password PUT revokes the old token with HTTP401 and the new password succeeds through the actual login form"
+      ],
+      "screenshots": [
+        {
+          "name": "step19-store-desktop.png",
+          "width": 1366,
+          "height": 900,
+          "horizontalOverflow": false
+        },
+        {
+          "name": "step19-people-mobile.png",
+          "width": 390,
+          "height": 844,
+          "horizontalOverflow": false
+        },
+        {
+          "name": "step19-schedule-editor-desktop.png",
+          "width": 1366,
+          "height": 900,
+          "horizontalOverflow": false
+        },
+        {
+          "name": "step19-schedule-editor-mobile.png",
+          "width": 390,
+          "height": 844,
+          "horizontalOverflow": false
+        },
+        {
+          "name": "step19-schedule-desktop.png",
+          "width": 1366,
+          "height": 900,
+          "horizontalOverflow": false
+        },
+        {
+          "name": "step19-schedule-mobile.png",
+          "width": 390,
+          "height": 844,
+          "horizontalOverflow": false
+        }
+      ],
+      "networkMock": false,
+      "loginMethod": "actual login form DOM interactions",
+      "browserVersion": "158.0.8127.38",
+      "nodeVersion": "v24.22.3"
+    },
+    "artifactsPersisted": true
+  },
+  "resolvedIssues": [
+    "read-only store detail visibility",
+    "write permission restoration reloads a trusted form",
+    "schedule editor and delete confirmation bind original session/page/target",
+    "choice picker rejects old form/page responses and DOM selections",
+    "write-only schedule PATCH covers all allowed fields without implicit GET",
+    "cross-midnight schedule end date is visible",
+    "store type labels reuse existing business vocabulary"
+  ],
+  "limits": [
+    "write-only and synchronous race flows use component tests, not live permission mutation in browser",
+    "full backend suite and full business E2E remain step21",
+    "Windows delivery remains step22",
+    "strict real legacy data import remains blocked by source conflicts"
+  ]
+}

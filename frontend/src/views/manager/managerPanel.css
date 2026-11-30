@@ -1,0 +1,157 @@
+.manager-panel {
+  min-width: 0;
+  padding: clamp(18px, 3vw, 30px);
+  border: 1px solid #e3e4e9;
+  border-radius: 10px;
+  background: #fff;
+}
+.manager-panel h2 {
+  margin: 4px 0 20px;
+}
+.panel-heading {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+}
+.scope-note {
+  color: #686873;
+  line-height: 1.7;
+}
+.store-image {
+  max-width: 240px;
+  max-height: 160px;
+  object-fit: contain;
+}
+.store-details {
+  display: grid;
+  gap: 16px;
+}
+.store-details div {
+  display: grid;
+  gap: 5px;
+}
+.store-details dt {
+  font-weight: 600;
+}
+.store-details dd {
+  margin: 0;
+  color: #686873;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.error-note {
+  color: #a12e23;
+}
+.success-note {
+  color: #247346;
+}
+.manager-form,
+.membership-form {
+  display: grid;
+  gap: 18px;
+  margin-top: 20px;
+}
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.field {
+  display: grid;
+  gap: 7px;
+  font-weight: 600;
+  min-width: 0;
+}
+.field input:not([type='checkbox']),
+.field select,
+.field textarea,
+.filters select {
+  width: 100%;
+  border: 1px solid #cfd0d7;
+  border-radius: 5px;
+  padding: 10px;
+  background: #fff;
+  font: inherit;
+  font-weight: 400;
+}
+.field :disabled {
+  color: #73737c;
+  background: #f4f4f6;
+}
+.field-check {
+  font-size: 13px;
+  font-weight: 400;
+}
+.primary-button {
+  justify-self: start;
+  padding: 11px 18px;
+  border: 0;
+  border-radius: 5px;
+  color: #fff;
+  background: #cf4f22;
+  cursor: pointer;
+}
+.quiet-button {
+  padding: 8px 12px;
+  border: 1px solid #cdced5;
+  border-radius: 5px;
+  color: #33333b;
+  background: #fff;
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 16px;
+  margin: 20px 0;
+}
+.filters label {
+  display: grid;
+  gap: 7px;
+}
+.counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 14px 16px;
+  border-radius: 6px;
+  background: #faf9f8;
+}
+.people-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.people-list li {
+  padding: 18px 0;
+  border-bottom: 1px solid #e6e6eb;
+}
+.people-list h3 {
+  margin: 0 0 8px;
+}
+.people-list p {
+  margin: 6px 0;
+  color: #686873;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.membership-editor {
+  margin-top: 28px;
+  border-top: 1px solid #e6e6eb;
+  padding-top: 24px;
+}
+@media (max-width: 760px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+  .panel-heading {
+    align-items: start;
+    flex-direction: column;
+  }
+}

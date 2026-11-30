@@ -50,4 +50,18 @@ describe('步骤17真实路由表', () => {
     expect(session.user?.roleId).toBe(4)
     expect(session.phase).toBe('authenticated')
   })
+  it('店长入口解析本店业务工作台，其他角色不能进入', async () => {
+    const session = identity(2)
+    const router = createAppRouter(createMemoryHistory(), () => session)
+    await router.push('/manager')
+    expect(router.currentRoute.value.name).toBe('manager')
+    expect(router.currentRoute.value.matched[0]?.components?.default).toBe(
+      (await import('../views/manager/ManagerWorkspaceView.vue')).default,
+    )
+    session.user = { roleId: 3, status: 1 }
+    await router.push('/user')
+    await router.push('/manager')
+    expect(router.currentRoute.value.name).toBe('forbidden')
+    expect(session.phase).toBe('authenticated')
+  })
 })

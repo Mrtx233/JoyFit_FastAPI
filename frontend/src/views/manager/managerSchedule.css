@@ -1,0 +1,172 @@
+.manager-schedule-panel {
+  background: #fff;
+  border: 1px solid #e3e4e9;
+  border-radius: 10px;
+  padding: clamp(18px, 3vw, 30px);
+  min-width: 0;
+}
+.schedule-heading,
+.row-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.schedule-heading {
+  justify-content: space-between;
+}
+h2 {
+  margin: 4px 0 18px;
+}
+h3 {
+  margin: 0 0 9px;
+}
+.scope-note,
+.schedule-list p {
+  color: #666;
+  line-height: 1.7;
+}
+.schedule-filters,
+.schedule-form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 20px 0;
+}
+label {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+  min-width: 0;
+}
+input,
+select {
+  width: 100%;
+  border: 1px solid #cfd0d7;
+  border-radius: 5px;
+  padding: 10px;
+  font: inherit;
+  font-weight: 400;
+  background: #fff;
+}
+button {
+  border: 1px solid #cfd0d7;
+  border-radius: 5px;
+  padding: 9px 13px;
+  background: #fff;
+  cursor: pointer;
+  font: inherit;
+}
+button:disabled,
+input:disabled,
+select:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+.primary-button {
+  background: #cf4f22;
+  color: #fff;
+  border-color: #cf4f22;
+}
+.schedule-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 12px;
+}
+.schedule-list li {
+  border: 1px solid #e4e5ea;
+  border-radius: 6px;
+  padding: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.schedule-list small {
+  color: #777;
+  font-size: 12px;
+  font-weight: 400;
+}
+.schedule-list p {
+  margin: 5px 0;
+}
+.schedule-list h3,
+.schedule-list p {
+  overflow-wrap: anywhere;
+}
+.schedule-list li > div {
+  min-width: 0;
+}
+.schedule-editor,
+.known-schedule {
+  border-top: 1px solid #e4e5ea;
+  margin-top: 24px;
+  padding-top: 22px;
+  display: grid;
+  gap: 14px;
+}
+.known-patch-form,
+.known-patch-field {
+  display: grid;
+  gap: 12px;
+}
+.known-patch-form {
+  margin-top: 12px;
+}
+.known-patch-form h4,
+.known-patch-form p {
+  margin: 0;
+}
+.known-patch-fields,
+.known-timing-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.known-patch-fields {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.known-patch-timing {
+  grid-column: 1 / -1;
+}
+.patch-field-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.patch-field-toggle input {
+  width: auto;
+}
+.known-patch-form > button {
+  justify-self: start;
+}
+.delete-confirm {
+  border: 1px solid #dca078;
+  background: #fff5ee;
+  border-radius: 6px;
+  padding: 16px;
+  margin-top: 18px;
+}
+.error-note {
+  color: #a12e23;
+}
+.success-note {
+  color: #247346;
+}
+@media (max-width: 760px) {
+  .schedule-filters,
+  .schedule-form-grid,
+  .known-patch-fields,
+  .known-timing-grid {
+    grid-template-columns: 1fr;
+  }
+  .schedule-list li {
+    align-items: start;
+    flex-direction: column;
+  }
+}

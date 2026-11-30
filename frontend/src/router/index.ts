@@ -108,7 +108,7 @@ export function createAppRouter(
       {
         path: '/manager',
         name: 'manager',
-        component: WorkspaceView,
+        component: () => import('../views/manager/ManagerWorkspaceView.vue'),
         meta: { title: '店长入口', requiresAuth: true, roles: [2] },
       },
       {
